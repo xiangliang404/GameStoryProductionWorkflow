@@ -2,7 +2,8 @@
 
 [简体中文](VERSION.md) · **[English](VERSION.en.md)** · [Русский](VERSION.ru.md) · [한국어](VERSION.ko.md) · [日本語](VERSION.ja.md)
 
-- **Current version**: V4.22 (**pending user confirmation**: public disclaimer and thanks — materials lookup only; infringement is the user's responsibility; copyright stays with original game companies; feedback via developer 向量's QQ 1129338573; thanks to Girls' Frontline / Punishing: Gray Raven players and UP creators. Does not confirm V4.21 or V4–V4.19)
+- **Current version**: V4.23 (**pending user confirmation**: GitHub About / README intro for Evidence-Sourced Game Plot Commentary Workflow — human-led, evidence-scoped; startup order and on-demand tools; no topic-setting, no auto-upload; Chinese sidebar ≤350 chars; topics powershell/documentation/workflow/i18n/game-story. Does not confirm V4.22, V4.21, or V4–V4.19)
+- **Previous version**: V4.22 (**pending user confirmation**: public disclaimer and thanks — materials lookup only; infringement is the user's responsibility; copyright stays with original game companies; feedback via developer 向量's QQ 1129338573; thanks to Girls' Frontline / Punishing: Gray Raven players and UP creators. Does not confirm V4.21 or V4–V4.19)
 - **Previous version**: V4.21 (**pending user confirmation**: Arknights/Endfield refusal; PBKDF2 unlock; SHA256 integrity. Not anti-decompile DRM.)
 - **Previous version**: V4.20 (**confirmed** by user at 2026-12-05 15:38 Asia/Shanghai（UTC+8）; display name **Evidence-Sourced Game Plot Commentary Workflow** / ZH 有据剧情解说工作流; layperson mermaid flowchart in README family; repo id stays GameStoryProductionWorkflow / GSPW. Confirming this does not confirm V4–V4.19)
 - **Previous version**: V4.19 (language select + five-language docs) / V4.18 / … see Chinese `VERSION.md`.

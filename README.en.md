@@ -5,13 +5,19 @@ At start, first choose and confirm the UI language (简体中文 / English / Р�
 
 **Display name:** Evidence-Sourced Game Plot Commentary Workflow ｜ **Technical / repo name:** GameStoryProductionWorkflow (GSPW)
 
+## About
+
+Turn game plots, PVs, web pages, and screenshots into evidence-sourced story commentary and scripts. Evidence-Sourced Game Plot Commentary Workflow helps you register materials and evidence, then retrieve, draft, and compare only inside an agreed scope—you discover meaning and give the final judgment, and the AI stops when evidence is thin. Startup confirms language first, then first-run guide, backup consent, habits, and direction; on demand: image attribution, cover suggestions, memory search, and source tracing. It does not pick your topic or auto-upload a finished video; copyright stays with the original game companies, and infringement is the user's responsibility.
+
+> The GitHub sidebar About uses a shorter Chinese blurb (≤350 characters) with the same meaning.
+
 Turn game plots, PVs, web pages, and screenshots into carefully sourced story commentary and scripts. You discover meaning and give the final judgment; the AI registers, retrieves, drafts, and challenges within scope, and stops when evidence is thin. It is not a game-story generator and does not auto-publish a finished video.
 
 用游戏剧情、PV、网页和截图，做出考据严谨的剧情解说与文案。
 
 Превращайте игровой сюжет, PV, веб-страницы и скриншоты в тщательно выверенные сюжетные комментарии и тексты.
 
-Current version: **V4.22** (pending user confirmation: public disclaimer and thanks). Previous V4.21 still pending; V4.20 confirmed display name and flowchart (does not confirm V4–V4.19).
+Current version: **V4.23** (pending user confirmation: GitHub About). Previous V4.22 still pending; V4.20 confirmed display name and flowchart (does not confirm V4.22, V4.21, or V4–V4.19).
 
 This is an inspectable, step-by-step AI workflow. You discover meaning, make the choices, and give the final judgment. The AI registers materials, researches them in batches, retrieves original text, compares sources and suggestions, and stops to ask you when the evidence is not enough. It is not a game engine and not a video editor. It will not choose your episode topic for you, and it will not present unverified wording as official original text.
 
