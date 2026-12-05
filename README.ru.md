@@ -17,7 +17,7 @@
 
 Turn game plots, PVs, web pages, and screenshots into carefully sourced story commentary and scripts.
 
-Текущая версия: **V4.23** (ожидает подтверждения: GitHub About). V4.22 ещё ожидает; V4.20 подтверждена ранее (не подтверждает V4.22, V4.21 или V4–V4.19).
+Текущая версия: **V4.23** (подтверждено пользователем 2026-12-05 16:33 Asia/Shanghai（UTC+8）: GitHub About). V4–V4.19, V4.21 и V4.22 подтверждены тем же пакетом; V4.20 уже подтверждена 2026-12-05 15:38.
 
 Корневые README и основные операционные руководства доступны на китайском, английском, русском, корейском и японском. Китайское введение — [`README.md`](README.md); английское — [`README.en.md`](README.en.md). Подробные руководства: [`使用指南.md`](使用指南.md) / [`使用指南.en.md`](使用指南.en.md) / [`使用指南.ru.md`](使用指南.ru.md); новичковый гайд [`新手引导.md`](新手引导.md) / [`.en`](新手引导.en.md) / [`.ru`](新手引导.ru.md); запуск [`启动工作流.md`](启动工作流.md) / [`.en`](启动工作流.en.md) / [`.ru`](启动工作流.ru.md); правила [`AGENTS.md`](AGENTS.md) / [`.en`](AGENTS.en.md) / [`.ru`](AGENTS.ru.md); навык [`SKILL.md`](SKILL.md) / [`.en`](SKILL.en.md) / [`.ru`](SKILL.ru.md); уведомление [`NOTICE-来源说明.md`](NOTICE-来源说明.md) / [`.en`](NOTICE-来源说明.en.md) / [`.ru`](NOTICE-来源说明.ru.md). Многие глубокие шаблоны и журналы итераций по-прежнему только на китайском.
 
@@ -154,4 +154,4 @@ git clone https://github.com/xiangliang404/GameStoryProductionWorkflow.git
 
 Проект выпускается по лицензии MIT. Сохраняйте [`LICENSE`](LICENSE) и [`NOTICE-来源说明.md`](NOTICE-来源说明.md). Не описывайте этот проект как оригинальное изобретение названных выше рамки совместной работы или архитектурных идей и не выдумывайте непроверенные цифры просмотров или досмотров. «Коммерческий уровень» здесь означает проверяемые шаги, поля, приёмочные ограничения и учёт версий.
 
-> V4.23 pending: GitHub About. V4.22 disclaimer still pending — see [`声明.ru.md`](声明.ru.md).
+> V4.23 / V4.22 confirmed at 2026-12-05 16:33 Asia/Shanghai（UTC+8）. Disclaimer: [`声明.ru.md`](声明.ru.md).

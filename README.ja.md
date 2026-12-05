@@ -16,7 +16,7 @@
 
 Turn game plots, PVs, web pages, and screenshots into carefully sourced story commentary and scripts.
 
-現行バージョン: **V4.23**（ユーザー確認待ち: GitHub About）。前の V4.22 は未確認; V4.20 は表示名と流れ図確認済み（V4.22・V4.21・V4–V4.19 ではない）。
+現行バージョン: **V4.23**（ユーザー確認済み 2026-12-05 16:33 Asia/Shanghai（UTC+8）: GitHub About）。V4–V4.19・V4.21・V4.22 も同バッチで確認; V4.20 は 2026-12-05 15:38 に表示名と流れ図確認済み。
 
 ## 一目でわかる流れ
 
@@ -77,4 +77,4 @@ git clone https://github.com/xiangliang404/GameStoryProductionWorkflow.git
 
 個人の使用ログと本機の検証記録はアップロードしていません。
 
-> V4.22 pending: public disclaimer — see [`声明.ja.md`](声明.ja.md).
+> V4.22 confirmed at 2026-12-05 16:33 Asia/Shanghai（UTC+8）. Disclaimer: [`声明.ja.md`](声明.ja.md).

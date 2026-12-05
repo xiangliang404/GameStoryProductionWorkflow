@@ -17,7 +17,7 @@ Turn game plots, PVs, web pages, and screenshots into carefully sourced story co
 
 Превращайте игровой сюжет, PV, веб-страницы и скриншоты в тщательно выверенные сюжетные комментарии и тексты.
 
-Current version: **V4.23** (pending user confirmation: GitHub About). Previous V4.22 still pending; V4.20 confirmed display name and flowchart (does not confirm V4.22, V4.21, or V4–V4.19).
+Current version: **V4.23** (confirmed by user at 2026-12-05 16:33 Asia/Shanghai（UTC+8）: GitHub About). V4–V4.19, V4.21, and V4.22 confirmed in the same batch; V4.20 was already confirmed at 2026-12-05 15:38 (display name and flowchart).
 
 This is an inspectable, step-by-step AI workflow. You discover meaning, make the choices, and give the final judgment. The AI registers materials, researches them in batches, retrieves original text, compares sources and suggestions, and stops to ask you when the evidence is not enough. It is not a game engine and not a video editor. It will not choose your episode topic for you, and it will not present unverified wording as official original text.
 
