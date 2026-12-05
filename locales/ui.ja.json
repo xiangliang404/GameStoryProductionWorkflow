@@ -34,6 +34,21 @@
     "stepFirstRun": "0. 初回インポート？初心者ガイドを読む",
     "stepBackup": "0.4 バックアップとログの可否を尋ねる（情形 O）",
     "stepHabit": "0.45 日常の習慣とプロセス（情形 P）",
-    "stepDirection": "0.5 利用方向を選ぶ（情形 L）"
+    "stepDirection": "0.5 利用方向を選ぶ（情形 L）",
+    "stepContentPolicy": "コンテンツ方針は既定ON（明日方舟/終末地は拒否；解除は Start-ContentPolicy.ps1）"
+  },
+  "contentPolicy": {
+    "refuseTitle": "コンテンツ方針：拒否",
+    "refuseBody": "本ワークフローは「明日方舟」「明日方舟：終末地」および Arknights / Endfield の明確な別名に関する質問・コマンド・素材を既定で拒否します。停止し、これ以上の検索・下書き・分析は行いません。解除は scripts/Start-ContentPolicy.ps1 -Unlock（正しいパスワードと確認が必要）。再ロックは -Relock（パスワード不要）。",
+    "lockedStatus": "コンテンツ拒否：ON（既定でロック）",
+    "unlockedStatus": "コンテンツ拒否：一時OFF（セッション解除済み；-Relock で再ロック）",
+    "badPassword": "パスワードが正しくないため解除しませんでした。",
+    "lockout": "失敗が多すぎるため解除入口を一時ロックしました。しばらくしてから再試行してください。",
+    "needConfirm": "解除を確認してください（Y/確認）。未確認では解除しません。",
+    "unlockedOk": "コンテンツ方針をこのセッションで解除しました（logs/ に保存）。",
+    "relockedOk": "コンテンツ方針を再ロックしました。",
+    "integrityWarn": "完全性チェックでマニフェストとの不一致が見つかりました。正当な変更後は Update-IntegrityManifest.ps1 を実行してください。回避不能な DRM ではありません。",
+    "banner": "コンテンツ方針は既定 ON：Arknights / Endfield の明確な別名は拒否されます。Start-ContentPolicy.ps1 を参照。",
+    "statusHint": "状態：scripts/Start-ContentPolicy.ps1 -ShowStatus"
   }
 }

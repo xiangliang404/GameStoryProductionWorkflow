@@ -38,3 +38,7 @@ license: MIT
 ## 전달 시
 
 실제로 끝낸 단계·근거·미확인 항목을 말하세요. 후보를 확정처럼 쓰지 마세요.
+
+## Content policy (V4.21 pending)
+
+Refuse clear Arknights/Endfield aliases immediately. `scripts/Start-ContentPolicy.ps1`. Not DRM.

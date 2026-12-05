@@ -34,6 +34,21 @@
     "stepFirstRun": "0. 第一次导入？先看新手引导",
     "stepBackup": "0.4 询问是否开启备份与日志（情形 O）",
     "stepHabit": "0.45 日常习惯与流程（情形 P）",
-    "stepDirection": "0.5 选择使用方向（情形 L）"
+    "stepDirection": "0.5 选择使用方向（情形 L）",
+    "stepContentPolicy": "内容策略默认开启（明日方舟/终末地相关直接拒绝；解锁见 Start-ContentPolicy.ps1）"
+  },
+  "contentPolicy": {
+    "refuseTitle": "内容策略：已拒绝",
+    "refuseBody": "本工作流默认拒绝处理「明日方舟」与「明日方舟：终末地」及相关明确别名（含 Arknights / Endfield）的提问、命令或材料。已停止，不再继续检索、起草或分析。如需解除，请运行 scripts/Start-ContentPolicy.ps1 -Unlock（须正确口令并确认）。重新锁定可用 -Relock（无需口令）。",
+    "lockedStatus": "内容拒绝：开启（默认锁定）",
+    "unlockedStatus": "内容拒绝：暂时关闭（本机会话已解锁；可用 -Relock 重新锁定）",
+    "badPassword": "口令不正确，未解锁。",
+    "lockout": "失败次数过多，已暂时锁定解锁入口。请稍后再试。",
+    "needConfirm": "请确认是否解锁内容策略（Y/确认）。未确认则不解锁。",
+    "unlockedOk": "已解锁内容策略（会话级，写入 logs/）。",
+    "relockedOk": "已重新锁定内容策略。",
+    "integrityWarn": "完整性检查发现关键文件与清单不一致。若为合法修改，请运行 Update-IntegrityManifest.ps1。这不是不可绕过的保护。",
+    "banner": "内容策略默认开启：涉及「明日方舟 / 明日方舟：终末地」等明确别名时将直接拒绝。详见 Start-ContentPolicy.ps1。",
+    "statusHint": "查看状态：scripts/Start-ContentPolicy.ps1 -ShowStatus"
   }
 }

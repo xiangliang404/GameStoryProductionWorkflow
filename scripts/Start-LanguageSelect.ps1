@@ -40,6 +40,9 @@ if (-not (Test-Path -LiteralPath $localeLib)) { Write-Host 'FAIL: missing Locale
 # Dot-source without running Locale's own SelfTest param binder issues: call via & with no SelfTest
 . $localeLib
 
+$cpLib = Join-Path $PSScriptRoot 'ContentPolicy.ps1'
+$igLib = Join-Path $PSScriptRoot 'Integrity.ps1'
+
 function Open-LanguagePanel {
   $panel = Join-Path $repoRoot 'packs\language-select\panel.html'
   if (-not (Test-Path -LiteralPath $panel)) { throw '缺少面板 packs/language-select/panel.html' }
@@ -77,6 +80,21 @@ if ($SelfTest) {
   exit 0
 }
 
+
+if (-not $SelfTest) {
+  if (Test-Path -LiteralPath $igLib) {
+    . $igLib
+    try { $null = Invoke-GspwIntegrityCheck -ProjectRoot $ProjectRoot -WarnOnly } catch { Write-Host ('完整性检查异常：' + $_.Exception.Message) }
+  }
+  if (Test-Path -LiteralPath $cpLib) {
+    . $cpLib
+    try {
+      $uiCp = Get-GspwContentPolicyUiStrings -ProjectRoot $ProjectRoot
+      if ($uiCp -and $uiCp.banner) { Write-Host $uiCp.banner }
+    } catch { }
+  }
+}
+
 if ($OpenPanel) {
   Open-LanguagePanel | Out-Null
   if (-not $Select -and -not $Interactive -and -not $UseLast -and -not $ShowStatus) { exit 0 }
@@ -107,5 +125,7 @@ if ($null -eq $result) {
 }
 
 Write-Host ('OK language={0} path={1}' -f $result.Code, $result.StatePath)
+Write-Host '内容策略默认开启：涉及「明日方舟 / 明日方舟：终末地」等明确别名时将直接拒绝。解锁见 scripts/Start-ContentPolicy.ps1。'
+Write-Host '启动时会核对关键文件完整性清单（可提示；不是反编译保护）。'
 Write-Host '下一步（仅在语言已确认后）：新手引导 → 备份询问（情形 O）→ 习惯与流程（情形 P）→ 方向选择（情形 L）。'
 exit 0

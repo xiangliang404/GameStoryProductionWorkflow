@@ -90,6 +90,20 @@ if (-not $SkipLanguageCheck -and -not $SelfTest) {
   }
 }
 
+# --- Content policy banner (refusal gate; integrity only on language select) ---
+if (-not $SelfTest) {
+  $cpLib2 = Join-Path $PSScriptRoot 'ContentPolicy.ps1'
+  if ([string]::IsNullOrWhiteSpace($PSScriptRoot)) { $cpLib2 = Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) 'ContentPolicy.ps1' }
+  if (Test-Path -LiteralPath $cpLib2) {
+    . $cpLib2
+    try {
+      $uiCp = Get-GspwContentPolicyUiStrings -ProjectRoot $ProjectRoot
+      if ($uiCp -and $uiCp.banner) { Write-Host $uiCp.banner }
+    } catch { }
+  }
+}
+
+
 if ($SelfTest) {
   Write-Host "==== Start-BackupConsent SelfTest ===="
   Write-Host "SELFTEST：虚构数据，覆盖默认未开启、拒绝不写日志、开启后记录、用语开启不回填、新对话再问、密钥与整章截断、关键词不编造、路径与文件名、新手引导门禁、WhatIf 不写项目。写出 UTF-8 BOM 且中文回读不乱。"

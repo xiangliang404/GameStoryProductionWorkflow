@@ -337,6 +337,20 @@ if (-not $SkipLanguageCheck -and -not $SelfTest) {
   }
 }
 
+# --- Content policy banner (refusal gate; integrity only on language select) ---
+if (-not $SelfTest) {
+  $cpLib2 = Join-Path $PSScriptRoot 'ContentPolicy.ps1'
+  if ([string]::IsNullOrWhiteSpace($PSScriptRoot)) { $cpLib2 = Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) 'ContentPolicy.ps1' }
+  if (Test-Path -LiteralPath $cpLib2) {
+    . $cpLib2
+    try {
+      $uiCp = Get-GspwContentPolicyUiStrings -ProjectRoot $ProjectRoot
+      if ($uiCp -and $uiCp.banner) { Write-Host $uiCp.banner }
+    } catch { }
+  }
+}
+
+
 if ($SelfTest) {
   Write-Info "SelfTest：只用虚构数据，覆盖单选与多选、写入记录、UTF-8 BOM、中文回读不乱。不访问真实站点。"
   Write-Info "读完后先选方向再开始。不得替人定主题。新手引导仍优先。多选不放开解说引用禁令。面板不是 Unity/IMA 官方插件。"

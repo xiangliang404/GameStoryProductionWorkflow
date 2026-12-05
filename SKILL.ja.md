@@ -38,3 +38,7 @@ license: MIT
 ## 引き渡し時
 
 実際に終えた手順・根拠・未確認を述べる。候補を確定のように書かない。
+
+## Content policy (V4.21 pending)
+
+Refuse clear Arknights/Endfield aliases immediately. `scripts/Start-ContentPolicy.ps1`. Not DRM.

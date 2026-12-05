@@ -1,0 +1,29 @@
+﻿{
+  "schema": "gspw-content-policy/v1",
+  "displayName": "有据剧情解说工作流 / Evidence-Sourced Game Plot Commentary Workflow",
+  "locked": true,
+  "refuseOn": true,
+  "blockedLabels": [
+    "明日方舟",
+    "明日方舟：终末地",
+    "明日方舟终末地",
+    "Arknights",
+    "Endfield",
+    "Arknights: Endfield",
+    "Arknights Endfield"
+  ],
+  "matchNotes": "Match clear aliases only. Do not block bare 方舟 or company name 鹰角 alone unless the text is clearly about these two games.",
+  "verifier": {
+    "alg": "PBKDF2-HMAC-SHA256",
+    "iterations": 600000,
+    "salt_b64": "yc1301nIHT4e5M01x+PICA==",
+    "hash_b64": "ckK1E96hJDODV5uJoO2L6AoC8bmhbwLn8p5VCUPsXX0=",
+    "dkLen": 32
+  },
+  "limits": {
+    "maxFailures": 5,
+    "lockoutSeconds": 900
+  },
+  "honesty": "This is an inspectable SOP gate, not DRM. Editing source can bypass checks. A short numeric unlock PIN remains offline-guessable even when only a hash is shipped. Integrity checks detect accidental edits; they do not make the workflow undecompilable.",
+  "runtimeStateHint": "Ephemeral unlock session and failure counters live under logs/content-policy-runtime.json (gitignored). Relock does not require the unlock secret."
+}

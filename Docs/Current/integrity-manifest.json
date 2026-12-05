@@ -1,0 +1,82 @@
+﻿{
+    "schema":  "gspw-integrity-manifest/v1",
+    "generatedAt":  "2026-12-05T07:56:16.9495740Z",
+    "note":  "SHA256 of critical scripts/policy. Regenerate with scripts/Update-IntegrityManifest.ps1 after legitimate edits. Not DRM; checker itself can be edited.",
+    "files":  [
+                  {
+                      "path":  "Docs/Current/content-policy.json",
+                      "sha256":  "b9b5c03fb09c530e391ffd58cd0530649790a6c6f0f22dbfc12c6908245a1d5a",
+                      "bytes":  1230
+                  },
+                  {
+                      "path":  "scripts/ContentPolicy.ps1",
+                      "sha256":  "ccf68e28d39edd5b438a44d167548777064d245017da75b17fbfa1eb823aa899",
+                      "bytes":  18964
+                  },
+                  {
+                      "path":  "scripts/Start-ContentPolicy.ps1",
+                      "sha256":  "882c2c136e54432b6a0112fc88e00efafd75e6557f6b2133c9ef8cb338161181",
+                      "bytes":  3233
+                  },
+                  {
+                      "path":  "scripts/Integrity.ps1",
+                      "sha256":  "aa1dfac73c2d8396ab89182fca68ea3f86cd5b411127201a72b7040f9d9e98d0",
+                      "bytes":  7917
+                  },
+                  {
+                      "path":  "scripts/Start-IntegrityCheck.ps1",
+                      "sha256":  "26800d403ad41608a8d10124686208b04909d4458b35eec89acb6d193b847420",
+                      "bytes":  1494
+                  },
+                  {
+                      "path":  "scripts/Update-IntegrityManifest.ps1",
+                      "sha256":  "b4deef8e3964b72af9bb8607070d05a16fd2da0dd8f495679f68748014d48b59",
+                      "bytes":  1807
+                  },
+                  {
+                      "path":  "scripts/Locale.ps1",
+                      "sha256":  "9eb8e6f5ffdaaa021a0bea881ad4bae587ad22812d20b0eabed96641b3d26359",
+                      "bytes":  13622
+                  },
+                  {
+                      "path":  "Locale.ps1",
+                      "sha256":  "d05ff7fe2b7afbf409351fa7be96c895fded06dda13dd26227b67135122a8a25",
+                      "bytes":  13625
+                  },
+                  {
+                      "path":  "scripts/Start-LanguageSelect.ps1",
+                      "sha256":  "64de367294a05533a61de1c500fa623be79e692534c11c42cf6276006ae0f7e2",
+                      "bytes":  5956
+                  },
+                  {
+                      "path":  "Start-LanguageSelect.ps1",
+                      "sha256":  "64de367294a05533a61de1c500fa623be79e692534c11c42cf6276006ae0f7e2",
+                      "bytes":  5956
+                  },
+                  {
+                      "path":  "scripts/Start-FirstRunGuide.ps1",
+                      "sha256":  "bfd2c0082fd1f1c8b1effabd938409e9e711d1cca618385f162ac76c3ccc1d8d",
+                      "bytes":  11125
+                  },
+                  {
+                      "path":  "scripts/Start-BackupConsent.ps1",
+                      "sha256":  "d40f79b7c311e6330ae87ac86d9055d8524b9128c49e78f3b9614d4dfae0271a",
+                      "bytes":  8390
+                  },
+                  {
+                      "path":  "scripts/Start-HabitProcess.ps1",
+                      "sha256":  "36ab5802cf14b4aa2e9961c5c8be0add05c064c181f9eb22d8901fe25d4062de",
+                      "bytes":  9305
+                  },
+                  {
+                      "path":  "scripts/Start-DirectionPicker.ps1",
+                      "sha256":  "483388a6f9a9cac18c72961250ef89cc6331d1ad53cddba6534a5e01567ee0b9",
+                      "bytes":  25254
+                  },
+                  {
+                      "path":  "scripts/EncodingUtils.ps1",
+                      "sha256":  "e6d80fb53260d01ceb22b10d309d724ff15da3e1a7858656538410e5ab4da020",
+                      "bytes":  9910
+                  }
+              ]
+}

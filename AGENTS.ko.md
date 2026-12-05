@@ -23,3 +23,5 @@ version: V4.19
 ## 핵심 금지（요약）
 
 열지 않은 자료를 확인했다고 주장 금지. 해설 인용은 짧은 발췌+위치만. 자동 업로드·IMA 자동 되쓰기 금지. 비밀키 기록 금지. 완료 단계 ≠ 成片 인용 가능 ≠ 주제 결정.
+
+Content policy (V4.21 pending): refuse clear Arknights/Endfield aliases immediately; unlock via `scripts/Start-ContentPolicy.ps1`. Integrity manifest is advisory, not DRM.

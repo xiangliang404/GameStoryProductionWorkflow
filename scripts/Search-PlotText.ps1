@@ -362,6 +362,19 @@ Write-Info ('Time:   ' + (Get-Date).ToString('yyyy-MM-dd HH:mm:ss') + ' Asia/Sha
 Write-Info '按记忆检索、打分、再请你确认（情形 Q）。按需使用，不是每次启动都要问的步骤。'
 Write-Info '完成检索不等于已校对，也不等于可引用进成片。不得编造官方原文。本面板不是 Unity/IMA 官方插件。运行检索不得自动启动使用日志会话。建议的下一步必须是工作流步骤，不是解读主题。'
 
+
+# --- Content policy gate (Arknights / Endfield refusal) ---
+if (-not $SelfTest) {
+  $cpLib = Join-Path $here 'ContentPolicy.ps1'
+  if (Test-Path -LiteralPath $cpLib) {
+    . $cpLib
+    $probe = (@($Query, $Phrase, $Select) -join ' ').Trim()
+    if (-not [string]::IsNullOrWhiteSpace($probe)) {
+      if (-not (Assert-GspwContentAllowed -Text $probe -ProjectRoot $ProjectRoot)) { exit 4 }
+    }
+  }
+}
+
 if ($SelfTest) {
   if (Invoke-SearchSelfTest) { exit 0 } else { exit 1 }
 }

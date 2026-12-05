@@ -11,7 +11,7 @@ Turn game plots, PVs, web pages, and screenshots into carefully sourced story co
 
 Превращайте игровой сюжет, PV, веб-страницы и скриншоты в тщательно выверенные сюжетные комментарии и тексты.
 
-Current version: **V4.20** (confirmed by user at 2026-12-05 15:38 Asia/Shanghai（UTC+8）: display name and flowchart; does not confirm V4–V4.19).
+Current version: **V4.21** (pending user confirmation: content policy + integrity). Previous V4.20 confirmed display name and flowchart (does not confirm V4–V4.19).
 
 This is an inspectable, step-by-step AI workflow. You discover meaning, make the choices, and give the final judgment. The AI registers materials, researches them in batches, retrieves original text, compares sources and suggestions, and stops to ask you when the evidence is not enough. It is not a game engine and not a video editor. It will not choose your episode topic for you, and it will not present unverified wording as official original text.
 
@@ -63,6 +63,8 @@ flowchart TD
 - **Classify scattered images and write attribution**: For a pile of loose images, record time, website or group, the credited publisher, and the related event. Unverified items are marked unconfirmed or to-be-filled; sources are never invented.
 - **Script reverse-lookup and cover advice**: From an already written video script, look up public wiki pages for settings and character appearances, then suggest cover elements, composition, and color. You can also compare several cover versions, this episode's keywords, and public heat or audience information actually seen on Bilibili or Douyin. These are packaging suggestions only: the workflow will not pick the finished-video cover for you, and it does not produce a finished cover.
 - **Hand off to other AI tools**: Generate handoff notes for tools such as IMA, DeepSeek, Doubao, or Ernie. This is not an official plugin for those products, and it cannot write back into their notes automatically.
+- **Content policy (ON by default)**: Clear Arknights / Endfield (明日方舟 / 明日方舟：终末地) topics are refused immediately. Unlock via `scripts/Start-ContentPolicy.ps1` (password + confirm); relock needs no password. Inspectable SOP—not anti-decompile DRM.
+- **Integrity manifest**: Startup can verify `Docs/Current/integrity-manifest.json`. Regenerate after legitimate edits. Editing the checker bypasses it.
 - **Validation and logs**: Scripts can check that the workflow documents and samples are complete. Conversation backup and usage logs are off by default and start only if you explicitly turn them on.
 
 The full feature guide is [`使用指南.md`](使用指南.md) (Chinese). The current version notes are in [`VERSION.md`](VERSION.md).

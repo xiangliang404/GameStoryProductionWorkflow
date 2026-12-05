@@ -49,3 +49,7 @@ license: MIT
 ## При сдаче результата
 
 Сначала скажите, какой шаг вы реально завершили, на чём основано и что ещё 「待补」 или 「未确认」. Не выдавайте кандидатов за окончательные выводы и не преувеличивайте, будто процесс уже опубликовал или смонтировал готовый ролик.
+
+## Content policy (V4.21 pending)
+
+Refuse clear Arknights/Endfield aliases immediately. `scripts/Start-ContentPolicy.ps1`. Not DRM.

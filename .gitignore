@@ -1,4 +1,4 @@
-# Personal session logs and backup consent — do not publish
+﻿# Personal session logs and backup consent — do not publish
 /logs/
 
 # Local validation transcripts may contain machine paths
@@ -25,3 +25,8 @@ Desktop.ini
 .idea/
 *.swp
 *~
+# Local UI language confirmation (machine-specific)
+Docs/Current/ui-language.json
+# Content-policy unlock session / failure counters (never commit)
+logs/content-policy-runtime.json
+Docs/Current/content-policy-runtime.json

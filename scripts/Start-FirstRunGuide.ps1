@@ -129,6 +129,20 @@ if (-not $SkipLanguageCheck -and -not $SelfTest) {
   }
 }
 
+# --- Content policy banner (refusal gate; integrity only on language select) ---
+if (-not $SelfTest) {
+  $cpLib2 = Join-Path $PSScriptRoot 'ContentPolicy.ps1'
+  if ([string]::IsNullOrWhiteSpace($PSScriptRoot)) { $cpLib2 = Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) 'ContentPolicy.ps1' }
+  if (Test-Path -LiteralPath $cpLib2) {
+    . $cpLib2
+    try {
+      $uiCp = Get-GspwContentPolicyUiStrings -ProjectRoot $ProjectRoot
+      if ($uiCp -and $uiCp.banner) { Write-Host $uiCp.banner }
+    } catch { }
+  }
+}
+
+
 if ($SelfTest) {
   Write-Info "SelfTest：只用虚构占位，不进入真实作品分析，不调用外部模型。"
   $work = Join-Path ([System.IO.Path]::GetTempPath()) ("gspw-firstrun-selftest-" + (Get-Date -Format 'yyyyMMdd-HHmmss'))

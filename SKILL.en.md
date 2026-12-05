@@ -49,3 +49,7 @@ Do not skip steps, and do not merge them into one question:
 ## At delivery
 
 State which step you actually finished, what the evidence is, and what remains 「待补」 or 「未确认」. Do not treat candidates as settled conclusions, and do not exaggerate that the workflow already published or produced a finished piece.
+
+## Content policy (V4.21 pending)
+
+If a question, command, job card, direction, or title clearly involves Arknights / Endfield (明日方舟 / 明日方舟：终末地), **refuse and stop immediately**. Unlock only via successful `scripts/Start-ContentPolicy.ps1 -Unlock`. Integrity: `scripts/Start-IntegrityCheck.ps1`. Not anti-decompile DRM.

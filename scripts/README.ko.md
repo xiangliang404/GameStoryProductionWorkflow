@@ -25,3 +25,5 @@ GameStoryProductionWorkflow용 PowerShell 5.1 도우미입니다. UTF-8 BOM으�
 powershell -File .\scripts\Start-LanguageSelect.ps1 -SelfTest
 powershell -File .\scripts\Locale.ps1 -SelfTest
 ```
+
+- `Start-ContentPolicy.ps1` / `Integrity.ps1` — V4.21 content policy + integrity (pending).

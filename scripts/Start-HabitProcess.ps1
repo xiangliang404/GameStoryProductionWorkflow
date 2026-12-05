@@ -87,6 +87,20 @@ if (-not $SkipLanguageCheck -and -not $SelfTest) {
   }
 }
 
+# --- Content policy banner (refusal gate; integrity only on language select) ---
+if (-not $SelfTest) {
+  $cpLib2 = Join-Path $PSScriptRoot 'ContentPolicy.ps1'
+  if ([string]::IsNullOrWhiteSpace($PSScriptRoot)) { $cpLib2 = Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) 'ContentPolicy.ps1' }
+  if (Test-Path -LiteralPath $cpLib2) {
+    . $cpLib2
+    try {
+      $uiCp = Get-GspwContentPolicyUiStrings -ProjectRoot $ProjectRoot
+      if ($uiCp -and $uiCp.banner) { Write-Host $uiCp.banner }
+    } catch { }
+  }
+}
+
+
 if ($SelfTest) {
   Write-Host '==== Start-HabitProcess SelfTest ===='
   Write-Host 'SELFTEST：虚构数据。请先输入你的日常习惯与流程。未回答前不得默默选定方案。本面板不是 Unity/IMA 官方插件。不得替人定主题。写出 UTF-8 BOM。'

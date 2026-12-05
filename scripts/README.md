@@ -49,3 +49,5 @@ V4.16 增加情形 Q「按记忆检索、打分、再请你确认」：按需使
 V4.17 增加情形 R「散图分类与归属文档」：按需使用，不是每次启动都要问的步骤。脚本：ImageAttribution.ps1、Register-ImageAttributionBatch.ps1（`-ImageDir` `-BatchId` `-HintText` `-WhatIf` `-SelfTest` `-OpenPanel`）、Set-ImageAttributionPick.ps1（确认这条事件 / 换一个事件查询）。脚本不调用模型，不访问网络；只出清单与归属骨架。完成散图归属不等于已校对，也不等于可引用进成片。不得编造归属或事件。证据不足标未确认或待补。运行登记不得自动启动使用日志会话。本面板不是 Unity/IMA 官方插件。
 
 V4.18 增加情形 S「文案反查与封面建议」：按需使用，不是每次启动都要问的步骤。脚本：CoverAdvice.ps1、Register-CoverAdviceBatch.ps1（`-Mode CopyReverse|CoverCompare|Both|Auto` `-CopyFile` `-CopyText` `-CoverDir` `-Keywords` `-BatchId` `-HintText` `-WhatIf` `-SelfTest` `-OpenPanel`）、Set-CoverAdvicePick.ps1（确认这个封面 / 确认这条设定 / 换一个查询）。脚本不调用模型，不访问网络；只出清单与建议骨架。完成封面建议不等于已校对，不等于可引用进成片，也不等于已制作封面。不得编造官方原文。不得编造角色形象或官方配色。证据不足标未确认或待补。热度只记录实际看到的公开可见指标。工作流不剪辑、不导出成品封面。运行登记不得自动启动使用日志会话。本面板不是 Unity/IMA 官方插件。
+- `Start-ContentPolicy.ps1` / `ContentPolicy.ps1` — 情形 T：内容策略。默认拒绝明日方舟/终末地及明确别名；`-ShowStatus` / `-CheckText` / `-Unlock` / `-Relock` / `-SelfTest`。口令不入库。会话状态在 `logs/`。
+- `Start-IntegrityCheck.ps1` / `Integrity.ps1` / `Update-IntegrityManifest.ps1` — 关键文件 SHA256 清单核对与更新。不是 DRM。

@@ -34,6 +34,21 @@
     "stepFirstRun": "0. First import? Read the beginner guide",
     "stepBackup": "0.4 Ask about backup & logging (情形 O)",
     "stepHabit": "0.45 Daily habit & process (情形 P)",
-    "stepDirection": "0.5 Choose a direction (情形 L)"
+    "stepDirection": "0.5 Choose a direction (情形 L)",
+    "stepContentPolicy": "Content policy ON by default (Arknights/Endfield refused; unlock via Start-ContentPolicy.ps1)"
+  },
+  "contentPolicy": {
+    "refuseTitle": "Content policy: refused",
+    "refuseBody": "This workflow refuses questions, commands, or materials clearly about Arknights / Arknights: Endfield (and 明日方舟 / 明日方舟：终末地). Stopped—no further research, drafting, or analysis. To lift the lock, run scripts/Start-ContentPolicy.ps1 -Unlock with the correct password and confirmation. Relock with -Relock (no password).",
+    "lockedStatus": "Content refusal: ON (locked by default)",
+    "unlockedStatus": "Content refusal: temporarily OFF (session unlocked; -Relock to lock again)",
+    "badPassword": "Incorrect password; not unlocked.",
+    "lockout": "Too many failures; unlock is temporarily locked out. Try again later.",
+    "needConfirm": "Confirm unlock (Y/yes). Without confirmation, unlock does not proceed.",
+    "unlockedOk": "Content policy unlocked for this session (stored under logs/).",
+    "relockedOk": "Content policy locked again.",
+    "integrityWarn": "Integrity check found mismatches vs the manifest. After legitimate edits, run Update-IntegrityManifest.ps1. This is not unbypassable DRM.",
+    "banner": "Content policy is ON by default: clear Arknights / Endfield aliases are refused. See Start-ContentPolicy.ps1.",
+    "statusHint": "Status: scripts/Start-ContentPolicy.ps1 -ShowStatus"
   }
 }

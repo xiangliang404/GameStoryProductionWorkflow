@@ -320,6 +320,20 @@ Write-Info ("Time:   " + (Get-Date).ToString('yyyy-MM-dd HH:mm:ss') + ' Asia/Sha
 Write-Info ("Method: " + $Method + "  MaxRetries: $MaxRetries  Interval: $RequestIntervalSec")
 Write-Info "原文整理选项（情形 I）。走完下载不等于已校对完整。不能自动上传。"
 
+
+# --- Content policy gate ---
+if (-not $SelfTest) {
+  $cpLibGate = Join-Path $PSScriptRoot 'ContentPolicy.ps1'
+  if ([string]::IsNullOrWhiteSpace($PSScriptRoot)) { $cpLibGate = Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) 'ContentPolicy.ps1' }
+  if (Test-Path -LiteralPath $cpLibGate) {
+    . $cpLibGate
+    $probe = (@($Title, $Scope, $Url, $ChapterId, $TitleList, $UrlList) -join ' ').Trim()
+    if (-not [string]::IsNullOrWhiteSpace($probe)) {
+      if (-not (Assert-GspwContentAllowed -Text $probe -ProjectRoot $ProjectRoot)) { exit 4 }
+    }
+  }
+}
+
 if($SelfTest){
   Write-Info "SELFTEST：只用虚构 example.invalid / 虚境回响占位，不访问真实站点，不调用模型，不能自动上传。"
   $phraseMiss = Test-SelfTestPhrases

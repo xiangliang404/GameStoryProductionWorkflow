@@ -107,3 +107,5 @@ version: V4.16
 ## 12. Граница архитектуры (кратко)
 
 Права записи — `Docs/Architecture/写入权限与证据边界.md`. Command/Event — только понятия точек записи и смены состояния. Каталоги записи для 情形 M/N/O/P/Q/R/S — как в китайском/английском оригинале (`intake/derived/source-trace/`, `workspace/`, `knowledge/glossary/`, `logs/usage/`, `habits/`, `memory-search/`, `image-attribution/`, `cover-advice/`). Не перезаписывать intake/raw. Мёртвую конфигурацию удалять или править документы. Переходные практики — с условиями снятия.
+
+Content policy (V4.21 pending): refuse clear Arknights/Endfield aliases immediately; unlock via `scripts/Start-ContentPolicy.ps1`. Integrity manifest is advisory, not DRM.
