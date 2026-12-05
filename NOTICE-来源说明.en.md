@@ -31,3 +31,7 @@ Every process, template, role, and script in this repository is an executable wo
 ## 5. Public repository scope
 
 When this repository is published publicly, it **does not include** the `MiniAiWorkflow-main` or 「框架搭建」 source trees, nor the author’s personal usage logs or local validation records. The relative paths above describe where those materials lived on the author’s machine for provenance and license checking; they are not directories you get after cloning this repository.
+
+## 6. Usage disclaimer and feedback
+
+This workflow is only for conveniently looking up materials; infringement liability is the user's; copyright of obtained information belongs to the original game companies. Feedback: developer **向量** (Xiangliang), QQ 1129338573. Full text: [`声明.en.md`](声明.en.md). **This section does not change** the MiniAiWorkflow / 「框架搭建」 attribution and prohibitions above.

@@ -10,7 +10,7 @@
 
 Turn game plots, PVs, web pages, and screenshots into carefully sourced story commentary and scripts.
 
-現行バージョン: **V4.21** (pending content-policy)（ユーザー確認済み: 2026-12-05 15:38 Asia/Shanghai（UTC+8）; 表示名と流れ図。V4–V4.19 の確認ではない）.
+現行バージョン: **V4.22**（ユーザー確認待ち: 公開声明と謝辞）。前の V4.21 は未確認; V4.20 は表示名と流れ図確認済み（V4–V4.19 ではない）。
 
 ## 一目でわかる流れ
 
@@ -44,6 +44,12 @@ flowchart TD
 - **AI:** 合意範囲内で登録・検索・下書き・照合；根拠が足りなければ止まって聞き直す。
 - **自動ではしない:** テーマ決定、動画視聴の代行、未検証原文の捏造、完成版の自動アップロード。
 
+## 声明
+
+本ワークフローは資料の検索を便利にするためだけのものです。いかなる著作権侵害も利用者自身の責任です。取得した情報の著作権は原作ゲーム会社に帰属します。ワークフローへのご意見・利用フィードバックは、開発者 **向量**（Xiangliang）の QQ：1129338573 までお願いします。ドールズフロントラインとパニシング：グレイレイヴンのプレイヤー、UP クリエイターをはじめとする創作者の皆さまには、本ワークフロー開発へのご協力とフィードバックに感謝します。
+
+五語の全文: [`声明.md`](声明.md) / [`声明.ja.md`](声明.ja.md)（[EN](声明.en.md) · [RU](声明.ru.md) · [KO](声明.ko.md)）。出典: [`NOTICE-来源说明.md`](NOTICE-来源说明.md)。
+
 検査可能なステップ式 AI ワークフローです。ゲームエンジンでも動画編集ソフトでもありません。回のテーマを代わりに決めず、未検証の文言を公式原文として出しません。
 
 **起動時は必ず**まず言語を選び確認してください: 简体中文 / English / Русский / 한국어 / 日本語。確認するまで初心者ガイド・バックアップ・習慣・方向選択へ進みません。スクリプト: `scripts/Start-LanguageSelect.ps1`。パネル: `packs/language-select/panel.html`。文字列: `locales/`。プログラムは一式で、五語リソースを切り替えます。
@@ -65,4 +71,4 @@ git clone https://github.com/xiangliang404/GameStoryProductionWorkflow.git
 
 個人の使用ログと本機の検証記録はアップロードしていません。
 
-> V4.21 pending: `scripts/Start-ContentPolicy.ps1` / `scripts/Start-IntegrityCheck.ps1` (content policy + integrity; not DRM).
+> V4.22 pending: public disclaimer — see [`声明.ja.md`](声明.ja.md).

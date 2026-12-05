@@ -11,7 +11,7 @@ Turn game plots, PVs, web pages, and screenshots into carefully sourced story co
 
 Превращайте игровой сюжет, PV, веб-страницы и скриншоты в тщательно выверенные сюжетные комментарии и тексты.
 
-Current version: **V4.21** (pending user confirmation: content policy + integrity). Previous V4.20 confirmed display name and flowchart (does not confirm V4–V4.19).
+Current version: **V4.22** (pending user confirmation: public disclaimer and thanks). Previous V4.21 still pending; V4.20 confirmed display name and flowchart (does not confirm V4–V4.19).
 
 This is an inspectable, step-by-step AI workflow. You discover meaning, make the choices, and give the final judgment. The AI registers materials, researches them in batches, retrieves original text, compares sources and suggestions, and stops to ask you when the evidence is not enough. It is not a game engine and not a video editor. It will not choose your episode topic for you, and it will not present unverified wording as official original text.
 
@@ -51,6 +51,12 @@ flowchart TD
 - **You (human):** choose language, pick direction, judge evidence, finalize and publish.
 - **AI:** register, retrieve, draft, and compare inside the agreed scope; stop and ask when evidence is weak.
 - **Never automatic:** deciding your topic, pretending a video was watched, inventing unverified quotes, or uploading a finished video.
+
+## Disclaimer
+
+This workflow is only for conveniently looking up materials. Any copyright infringement is the user's own responsibility. Copyright of obtained information belongs to the original game companies. For opinions and usage feedback about this workflow, add the developer **向量** (Xiangliang)'s QQ: 1129338573. Thanks to Girls' Frontline and Punishing: Gray Raven players, UP creators, and other creators for their help and feedback in developing this workflow.
+
+Full five-language text: [`声明.md`](声明.md) / [`声明.en.md`](声明.en.md) ([RU](声明.ru.md) · [KO](声明.ko.md) · [JA](声明.ja.md)). Provenance: [`NOTICE-来源说明.md`](NOTICE-来源说明.md).
 
 ## What it can do
 
@@ -139,5 +145,7 @@ You can also treat this repository as a skill or instruction pack for Claude, Co
 | `样例数据/` | Fictional teaching sample |
 
 ## License and provenance
+
+Usage responsibility and thanks: [`声明.en.md`](声明.en.md).
 
 This project is released under the MIT License. Please keep [`LICENSE`](LICENSE) and [`NOTICE-来源说明.md`](NOTICE-来源说明.md) ([EN](NOTICE-来源说明.en.md) · [RU](NOTICE-来源说明.ru.md)). Do not describe this project as having originally invented the collaboration framework or architecture ideas named above, and do not invent unverified view counts or completion rates. “Commercial-grade” here means inspectable steps, fields, acceptance gates, and version tracking.

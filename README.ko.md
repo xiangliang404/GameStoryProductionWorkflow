@@ -10,7 +10,7 @@
 
 Turn game plots, PVs, web pages, and screenshots into carefully sourced story commentary and scripts.
 
-현재 버전: **V4.21**（사용자 확인 대기: 콘텐츠 정책·무결성）. 이전 V4.20 표시명/흐름도 확인됨(V4–V4.19 아님).（사용자 확인됨: 2026-12-05 15:38 Asia/Shanghai（UTC+8）; 표시 이름과 흐름도. V4–V4.19 확인 아님）.
+현재 버전: **V4.22**（사용자 확인 대기: 공개 선언·감사）. 이전 V4.21 미확인; V4.20 표시명/흐름도 확인됨(V4–V4.19 아님).
 
 ## 한눈에 보는 흐름
 
@@ -44,6 +44,12 @@ flowchart TD
 - **AI:** 합의 범위 안에서 등록·검색·초안·대조; 근거가 부족하면 멈추고 다시 묻습니다.
 - **자동으로 하지 않음:** 주제 결정, 영상 시청 대행, 미검증 원문 날조, 완성본 자동 업로드.
 
+## 선언
+
+이 워크플로는 자료 조회를 편리하게 하기 위한 것입니다. 어떠한 저작권 침해도 사용자 본인의 책임입니다. 취득한 정보의 저작권은 원 게임 회사에 있습니다. 워크플로에 대한 의견과 사용 피드백은 개발자 **向量**(Xiangliang)의 QQ: 1129338573 으로 연락해 주세요. 소녀전선과 퍼니싱: 그레이 레이븐의 플레이어, UP 크리에이터를 비롯한 창작자 분들께 이 워크플로 개발에 도움을 주시고 피드백을 주신 데 감사드립니다.
+
+전문: [`声明.md`](声明.md) / [`声明.ko.md`](声明.ko.md) ([EN](声明.en.md) · [RU](声明.ru.md) · [JA](声明.ja.md)). 출처: [`NOTICE-来源说明.md`](NOTICE-来源说明.md).
+
 이것은 검사 가능한 단계별 AI 워크플로입니다. 게임 엔진도 영상 편집기도 아닙니다. 회차 주제를 대신 정하지 않으며, 검증되지 않은 문구를 공식 원문처럼 제시하지 않습니다.
 
 **시작 시 반드시** 먼저 언어를 고르고 확인하세요: 简体中文 / English / Русский / 한국어 / 日本語. 확인 전에는 초보 가이드·백업·습관·방향 선택으로 넘어가지 않습니다. 스크립트: `scripts/Start-LanguageSelect.ps1`. 패널: `packs/language-select/panel.html`. 문자열: `locales/`. 프로그램은 한 벌이며 五语 리소스만 바꿉니다.
@@ -65,4 +71,4 @@ git clone https://github.com/xiangliang404/GameStoryProductionWorkflow.git
 
 개인 사용 로그와 본기 검증 기록은 업로드하지 않았습니다.
 
-> V4.21 pending: `scripts/Start-ContentPolicy.ps1` / `scripts/Start-IntegrityCheck.ps1` (content policy + integrity; not DRM).
+> V4.22 pending: public disclaimer — see [`声明.ko.md`](声明.ko.md).
