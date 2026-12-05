@@ -1,5 +1,7 @@
 ﻿# SKILL: 专项约束接线
 
+**[简体中文](SKILL.md)** · [English](SKILL.en.md) · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md) · [日本語](SKILL.ja.md)
+
 触发：`/story-constraints` 或「接入平台规范/敏感词/品牌用语」。
 
 ## 步骤

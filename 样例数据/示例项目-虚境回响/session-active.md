@@ -1,4 +1,6 @@
-﻿<!-- STATUS -->
+﻿**[简体中文](session-active.md)** · [English](session-active.en.md) · [Русский](session-active.ru.md) · [한국어](session-active.ko.md) · [日本語](session-active.ja.md)
+
+<!-- STATUS -->
 Epic: 虚境回响多模态示例
 Feature: V4.12 样例同步（源头直溯占位）
 Task: 样例维护

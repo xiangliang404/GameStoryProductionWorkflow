@@ -1,4 +1,6 @@
-# SKILL: team-parallel-implement
+﻿# SKILL: team-parallel-implement
+
+**[简体中文](SKILL.md)** · [English](SKILL.en.md) · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md) · [日本語](SKILL.ja.md)
 
 仅当：≥3 个互不依赖模块，且接口契约（字段/ID 规则）已定义。
 

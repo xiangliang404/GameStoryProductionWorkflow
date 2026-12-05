@@ -1,5 +1,7 @@
 ﻿# SKILL: review-loop（审查循环）
 
+**[简体中文](SKILL.md)** · [English](SKILL.en.md) · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md) · [日本語](SKILL.ja.md)
+
 审查是默认流程，不是可选项。对接 `MySkills/parallel/team-review` 与已有角色卡。
 
 ## 循环

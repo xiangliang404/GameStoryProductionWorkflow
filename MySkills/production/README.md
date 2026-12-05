@@ -1,5 +1,7 @@
 ﻿# 制作域技能（V4.13）
 
+**[简体中文](README.md)** · [English](README.en.md) · [Русский](README.ru.md) · [한국어](README.ko.md) · [日本語](README.ja.md)
+
 第一次导入先走 `workflow-first-run`（见仓库根目录 `新手引导.md`）。走完引导不等于项目已就绪。完成前验证一律对接 `verification-gate`。门禁技能负责执行清单，不负责改校验输出冒充通过。
 
 ## 接入 I

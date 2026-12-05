@@ -1,5 +1,7 @@
 ﻿# SKILL: usage-session-log（情形 K / 完整使用日志）
 
+**[简体中文](SKILL.md)** · [English](SKILL.en.md) · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md) · [日本語](SKILL.ja.md)
+
 在片子项目内保存使用日志：每一次提问、每一次选择，以及能够留存的 AI 思考过程与脚本动作。
 
 **使用日志不替代迭代日志。** 迭代日志仍须按 `Docs/IterationLogs/` 独立撰写，不得用对话记录或本使用日志代替。

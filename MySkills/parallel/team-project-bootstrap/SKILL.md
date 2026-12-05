@@ -1,4 +1,6 @@
-# SKILL: team-project-bootstrap
+﻿# SKILL: team-project-bootstrap
+
+**[简体中文](SKILL.md)** · [English](SKILL.en.md) · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md) · [日本語](SKILL.ja.md)
 
 新片启动时并行（或顺序）产出建议，主控统一写入：
 

@@ -1,4 +1,6 @@
-# SKILL: external-ai-handoff
+﻿# SKILL: external-ai-handoff
+
+**[简体中文](SKILL.md)** · [English](SKILL.en.md) · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md) · [日本語](SKILL.ja.md)
 
 把本工作流中**一项已写清的可验证任务**做成可复制的交接指令，交给 IMA、DeepSeek、豆包、文心或同类外部 AI。对方先读技能要点，只做这一项任务，完成后如实汇报，并建议下一步工作流动作。你再把结果粘贴回本仓库的笔记或回贴记录。
 

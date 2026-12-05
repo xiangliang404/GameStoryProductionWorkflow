@@ -1,6 +1,6 @@
 ﻿# Provenance and license notice (do not delete)
 
-[简体中文](NOTICE-来源说明.md) · **[English](NOTICE-来源说明.en.md)** · [Русский](NOTICE-来源说明.ru.md)
+[简体中文](NOTICE-来源说明.md) · **[English](NOTICE-来源说明.en.md)** · [Русский](NOTICE-来源说明.ru.md) · [한국어](NOTICE-来源说明.ko.md) · [日本語](NOTICE-来源说明.ja.md)
 
 **GameStoryProductionWorkflow** is a **rethinking and domain migration** of the local materials listed below. It is **not** a Unity development tool, and it does not claim to be the original authors’ creative work.
 

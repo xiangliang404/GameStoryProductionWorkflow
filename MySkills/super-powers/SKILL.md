@@ -1,5 +1,7 @@
 ﻿# Super Powers（流程增强）
 
+**[简体中文](SKILL.md)** · [English](SKILL.en.md) · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md) · [日本語](SKILL.ja.md)
+
 补强计划、评审、验证、迭代治理；不替代 `AGENTS.md`。
 
 | 技能 | 作用 |

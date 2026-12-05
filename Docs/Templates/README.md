@@ -1,5 +1,7 @@
 ﻿# 模板索引（V4）
 
+**[简体中文](README.md)** · [English](README.en.md) · [Русский](README.ru.md) · [한국어](README.ko.md) · [日本語](README.ja.md)
+
 ## 多模态接入 / PV / 图片
 见 [`多模态接入/README.md`](多模态接入/README.md)（含情形 M 源头直溯、情形 N 工作区增量读取与术语知识库模板与门禁）
 

@@ -1,5 +1,7 @@
 ﻿# Archive（归档）
 
+**[简体中文](README.md)** · [English](README.en.md) · [Русский](README.ru.md) · [한국어](README.ko.md) · [日本語](README.ja.md)
+
 归档是为了避免 AI 或后续执行把过期计划、旧日志当成现行规则。
 
 ## 何时归档

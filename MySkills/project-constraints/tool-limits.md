@@ -1,5 +1,7 @@
 ﻿# 约束包：tool-limits
 
+**[简体中文](tool-limits.md)** · [English](tool-limits.en.md) · [Русский](tool-limits.ru.md) · [한국어](tool-limits.ko.md) · [日本語](tool-limits.ja.md)
+
 工具做不到的事以 `Docs/Current/known-gaps.md` 为准，不要反复试探或伪装成功。至少包括：
 
 - 不会自动观看或理解视频；无工具也无人工逐镜时只能 `metadata-only` 或 `failed`

@@ -1,4 +1,6 @@
-# SKILL: intake-acquire（I2–I3）
+﻿# SKILL: intake-acquire（I2–I3）
+
+**[简体中文](SKILL.md)** · [English](SKILL.en.md) · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md) · [日本語](SKILL.ja.md)
 
 合法获取剧情文本、页面或其他材料，写入 `intake/raw/` 与材料清单（时间、哈希）。禁止绕过登录墙，禁止覆盖 raw。
 

@@ -1,4 +1,6 @@
-# 导出档案：mediawiki-bwiki-plot（格式参考）
+﻿# 导出档案：mediawiki-bwiki-plot（格式参考）
+
+**[简体中文](mediawiki-bwiki-plot.md)** · [English](mediawiki-bwiki-plot.en.md) · [Русский](mediawiki-bwiki-plot.ru.md) · [한국어](mediawiki-bwiki-plot.ko.md) · [日本語](mediawiki-bwiki-plot.ja.md)
 
 仅提供常见、可公开核对的剧情模板外形，方便把已校对正文整理成 wikitext 草稿。这不是某站方针全文的转载，也不包含真实作品对白。不能自动上传。不得把选段标成全文。
 

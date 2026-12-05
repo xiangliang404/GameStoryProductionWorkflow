@@ -1,5 +1,7 @@
 ﻿# 散图分类与归属文档（情形 R）
 
+**[简体中文](SKILL.md)** · [English](SKILL.en.md) · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md) · [日本語](SKILL.ja.md)
+
 当使用者有一堆散落图片，需要按「网络上发生过的事件」做简单分类，并写出带时间、网站或群、署名人等字段的归属文档时，按需启动本技能。这不是每次启动都要问的步骤，也不要把它塞进新手引导、备份询问、习惯与流程或方向选择的必走顺序。习惯方案不得自动开散图归属。
 
 这不是 IMA、Unity 或 Grok Bot 的官方弹窗。本面板不是 Unity/IMA 官方插件。本地面板在 `packs/image-attribution/panel.html`，协议在 `packs/image-attribution/protocol.md`。浏览器在本地文件模式下通常不能直接写进项目目录，请复制命令后运行脚本，或在对话里回复稳定用语。

@@ -1,4 +1,6 @@
-# 约束：no-pretend-watch
+﻿# 约束：no-pretend-watch
+
+**[简体中文](no-pretend-watch.md)** · [English](no-pretend-watch.en.md) · [Русский](no-pretend-watch.ru.md) · [한국어](no-pretend-watch.ko.md) · [日本語](no-pretend-watch.ja.md)
 
 - 无视频访问 / 无工具 / 未人工看时，禁止写逐镜完成
 - 抽帧 ≠ 看完

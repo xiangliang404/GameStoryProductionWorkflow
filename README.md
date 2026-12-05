@@ -1,6 +1,8 @@
 ﻿# GameStoryProductionWorkflow
 
-**[简体中文](README.md)** · [English](README.en.md) · [Русский](README.ru.md)
+**[简体中文](README.md)** · [English](README.en.md) · [Русский](README.ru.md) · [한국어](README.ko.md) · [日本語](README.ja.md)
+
+开始使用时须先选择并确认界面语言（简体中文 / English / Русский / 한국어 / 日本語）：`scripts/Start-LanguageSelect.ps1`。未确认不得进入后续启动步骤。文档提供五语版本；脚本共用一套代码与 `locales/` 资源。
 
 用游戏剧情、PV、网页和截图，做出考据严谨的剧情解说与文案。
 
@@ -8,7 +10,7 @@ Turn game plots, PVs, web pages, and screenshots into carefully sourced story co
 
 Превращайте игровой сюжет, PV, веб-страницы и скриншоты в тщательно выверенные сюжетные комментарии и тексты.
 
-当前版本 **V4.18**。
+当前版本 **V4.19**（待用户确认：语言选择）。
 
 这是一份可检查、可逐步执行的 AI 工作流：你负责发现意义、做选择和最终判断；AI 负责登记材料、分批研究、检索原文、对照建议，并在依据不足时停下来问你。它不是游戏引擎，也不是剪辑软件，不会替你定视频主题，也不会把没有核对过的内容写成官方原文。
 

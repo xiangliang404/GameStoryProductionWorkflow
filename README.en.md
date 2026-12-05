@@ -1,6 +1,8 @@
 ﻿# GameStoryProductionWorkflow
 
-[简体中文](README.md) · **[English](README.en.md)** · [Русский](README.ru.md)
+[简体中文](README.md) · **[English](README.en.md)** · [Русский](README.ru.md) · [한국어](README.ko.md) · [日本語](README.ja.md)
+
+At start, first choose and confirm the UI language (简体中文 / English / Русский / 한국어 / 日本語): `scripts/Start-LanguageSelect.ps1`. Do not continue the start sequence until confirmed. Docs are in five languages; scripts share one codebase with `locales/` resources.
 
 Turn game plots, PVs, web pages, and screenshots into carefully sourced story commentary and scripts.
 
@@ -8,13 +10,13 @@ Turn game plots, PVs, web pages, and screenshots into carefully sourced story co
 
 Превращайте игровой сюжет, PV, веб-страницы и скриншоты в тщательно выверенные сюжетные комментарии и тексты.
 
-Current version: **V4.18**.
+Current version: **V4.19** (pending user confirmation: language select).
 
 This is an inspectable, step-by-step AI workflow. You discover meaning, make the choices, and give the final judgment. The AI registers materials, researches them in batches, retrieves original text, compares sources and suggestions, and stops to ask you when the evidence is not enough. It is not a game engine and not a video editor. It will not choose your episode topic for you, and it will not present unverified wording as official original text.
 
 The project is licensed under MIT. See [`LICENSE`](LICENSE) and [`NOTICE-来源说明.md`](NOTICE-来源说明.md) ([EN](NOTICE-来源说明.en.md) · [RU](NOTICE-来源说明.ru.md)). The workflow thinking comes from the MiniAiWorkflow collaboration framework and from the layering ideas of a Unity architecture course, then adapted to game-story commentary and research. This repository does not include those two original source trees.
 
-Root READMEs and the main operational guides are available in Chinese, English, and Russian. This file is the English introduction. The Chinese guide is [`README.md`](README.md); the Russian guide is [`README.ru.md`](README.ru.md). Detailed guides: [`使用指南.md`](使用指南.md) / [`使用指南.en.md`](使用指南.en.md) / [`使用指南.ru.md`](使用指南.ru.md); first-run [`新手引导.md`](新手引导.md) / [`.en`](新手引导.en.md) / [`.ru`](新手引导.ru.md); start [`启动工作流.md`](启动工作流.md) / [`.en`](启动工作流.en.md) / [`.ru`](启动工作流.ru.md); rules [`AGENTS.md`](AGENTS.md) / [`.en`](AGENTS.en.md) / [`.ru`](AGENTS.ru.md); skill [`SKILL.md`](SKILL.md) / [`.en`](SKILL.en.md) / [`.ru`](SKILL.ru.md); notice [`NOTICE-来源说明.md`](NOTICE-来源说明.md) ([EN](NOTICE-来源说明.en.md) · [RU](NOTICE-来源说明.ru.md)) / [`.en`](NOTICE-来源说明.en.md) / [`.ru`](NOTICE-来源说明.ru.md). Many deep templates and iteration logs remain Chinese-only.
+Root READMEs and the main operational guides are available in Chinese, English, Russian, Korean, and Japanese. This file is the English introduction. The Chinese guide is [`README.md`](README.md); the Russian guide is [`README.ru.md`](README.ru.md). Detailed guides: [`使用指南.md`](使用指南.md) / [`使用指南.en.md`](使用指南.en.md) / [`使用指南.ru.md`](使用指南.ru.md); first-run [`新手引导.md`](新手引导.md) / [`.en`](新手引导.en.md) / [`.ru`](新手引导.ru.md); start [`启动工作流.md`](启动工作流.md) / [`.en`](启动工作流.en.md) / [`.ru`](启动工作流.ru.md); rules [`AGENTS.md`](AGENTS.md) / [`.en`](AGENTS.en.md) / [`.ru`](AGENTS.ru.md); skill [`SKILL.md`](SKILL.md) / [`.en`](SKILL.en.md) / [`.ru`](SKILL.ru.md); notice [`NOTICE-来源说明.md`](NOTICE-来源说明.md) ([EN](NOTICE-来源说明.en.md) · [RU](NOTICE-来源说明.ru.md)) / [`.en`](NOTICE-来源说明.en.md) / [`.ru`](NOTICE-来源说明.ru.md). Many deep templates and iteration logs remain Chinese-only.
 
 ## What it can do
 

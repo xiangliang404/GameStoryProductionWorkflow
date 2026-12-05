@@ -1,5 +1,7 @@
 ﻿# 对话备份与日志同意记录
 
+**[简体中文](consent.md)** · [English](consent.en.md) · [Русский](consent.ru.md) · [한국어](consent.ko.md) · [日本語](consent.ja.md)
+
 - 情形：O
 - 稳定名称：对话备份与日志（需开启）
 - 当前对话标识：CONV-002

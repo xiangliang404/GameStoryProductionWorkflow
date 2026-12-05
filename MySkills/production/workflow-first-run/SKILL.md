@@ -1,5 +1,7 @@
 ﻿# SKILL: workflow-first-run
 
+**[简体中文](SKILL.md)** · [English](SKILL.en.md) · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md) · [日本語](SKILL.ja.md)
+
 当用户第一次导入本工作流，或第一次打开一个还没有引导完成记录的新项目时，先出示通俗的新手引导，再进入分析或日常开工。不要一上来就分析作品、抓取正文或定主题。
 
 本技能配合仓库根目录的 `新手引导.md` 与 `scripts/Start-FirstRunGuide.ps1`。新手引导只是入门口径，不能推翻 `AGENTS.md` 等权威文档。

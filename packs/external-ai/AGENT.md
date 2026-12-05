@@ -1,4 +1,6 @@
-# AGENT（IMA 记忆导入占位）
+﻿# AGENT（IMA 记忆导入占位）
+
+**[简体中文](AGENT.md)** · [English](AGENT.en.md) · [Русский](AGENT.ru.md) · [한국어](AGENT.ko.md) · [日本語](AGENT.ja.md)
 
 这是给 IMA Copilot 或其他可导入记忆/技能的笔记工具准备的占位说明。用法是：由用户**人工上传或粘贴**到该工具的技能/记忆区。这不是官方插件，也不能自动写回 IMA。
 

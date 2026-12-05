@@ -1,4 +1,6 @@
-# SKILL: Docs 最小骨架初始化
+﻿# SKILL: Docs 最小骨架初始化
+
+**[简体中文](SKILL.md)** · [English](SKILL.en.md) · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md) · [日本語](SKILL.ja.md)
 
 当项目缺少 Docs/片子骨架时自动创建，不要求用户手搭。
 

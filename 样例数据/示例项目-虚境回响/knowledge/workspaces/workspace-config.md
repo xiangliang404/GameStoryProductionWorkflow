@@ -1,5 +1,7 @@
 ﻿# 工作区登记
 
+**[简体中文](workspace-config.md)** · [English](workspace-config.en.md) · [Русский](workspace-config.ru.md) · [한국어](workspace-config.ko.md) · [日本語](workspace-config.ja.md)
+
 - WorkspaceId：WS-001
 - 声明路径：knowledge/workspace-demo
 - 读取状态：read-new=3; pending-left=0（样例已读完）

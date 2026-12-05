@@ -1,5 +1,7 @@
 ﻿# 外部 AI 交接：可携对话协议（含情形 P）
 
+**[简体中文](protocol.md)** · [English](protocol.en.md) · [Русский](protocol.ru.md) · [한국어](protocol.ko.md) · [日本語](protocol.ja.md)
+
 稳定名称：外部 AI 指令交接。版本：V4.16。
 
 本协议给 IMA、DeepSeek、豆包、文心、Claude、Grok Bot 等在读完工作流后遵守。这不是官方插件，不能作为 IMA、Unity 或 Grok Bot 的官方弹窗安装。本地面板在 `packs/external-ai/panel.html`。浏览器在本地文件模式下通常不能直接写进项目目录。Grok Bot 如可用提问控件呈现询问，这是允许的一种呈现方式，但本工作流不得只依赖该控件。本面板不是 Unity/IMA 官方插件。

@@ -1,5 +1,7 @@
 ﻿# 剧情网址获取操作卡（示例）
 
+**[简体中文](U-STORY-操作卡.md)** · [English](U-STORY-操作卡.en.md) · [Русский](U-STORY-操作卡.ru.md) · [한국어](U-STORY-操作卡.ko.md) · [日本語](U-STORY-操作卡.ja.md)
+
 | 字段 | 值 |
 |------|----|
 | url_id | U-STORY |

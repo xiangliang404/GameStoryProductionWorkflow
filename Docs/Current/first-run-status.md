@@ -1,5 +1,7 @@
 ﻿# 第一次导入记录
 
+**[简体中文](first-run-status.md)** · [English](first-run-status.en.md) · [Русский](first-run-status.ru.md) · [한국어](first-run-status.ko.md) · [日本語](first-run-status.ja.md)
+
 | 字段 | 值 |
 |------|----|
 | 范围 | 工作流仓库 |

@@ -1,4 +1,6 @@
-# SKILL: image-coverage (G4-G5)
+﻿# SKILL: image-coverage (G4-G5)
+
+**[简体中文](SKILL.md)** · [English](SKILL.en.md) · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md) · [日本語](SKILL.ja.md)
 
 覆盖度、重复、顺序、遗漏；链到证据/意象/竞争解读。
 

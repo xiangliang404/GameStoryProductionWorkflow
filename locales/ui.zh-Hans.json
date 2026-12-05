@@ -1,0 +1,39 @@
+﻿{
+  "meta": {
+    "code": "zh-Hans",
+    "label": "简体中文",
+    "nativeLabel": "简体中文"
+  },
+  "languageSelect": {
+    "title": "选择界面语言",
+    "prompt": "请选择本次使用本工作流时需要的语言：",
+    "optionsHint": "可选：1=简体中文  2=English  3=Русский  4=한국어  5=日本語",
+    "confirmPrompt": "你选择的是：{label}。请确认是否使用该语言继续？",
+    "confirmYes": "确认",
+    "confirmNo": "重新选择",
+    "confirmHint": "输入 Y/确认 继续，或 N/重新选择 返回语言列表。未确认前不会进入后续步骤。",
+    "useLastPrompt": "上次确认的语言是：{label}。是否继续使用？",
+    "useLastYes": "使用上次语言",
+    "useLastNo": "重新选择",
+    "saved": "已保存语言选择：{label}",
+    "cancelled": "未确认语言。已返回语言选择。",
+    "invalid": "无效输入。请从列表中选择，或先确认再继续。",
+    "beforeOtherSteps": "语言确认完成后，才会进入：新手引导 → 备份询问（情形 O）→ 习惯与流程（情形 P）→ 方向选择（情形 L）。",
+    "panelNote": "本面板不是 Unity/IMA 官方插件。浏览器本地文件模式通常不能直接写入项目目录；请复制/下载选择结果后导入，或在对话/脚本中确认。"
+  },
+  "common": {
+    "workflowName": "GameStoryProductionWorkflow",
+    "notOfficialPlugin": "本面板不是 Unity/IMA 官方插件。",
+    "cannotAutoUpload": "不能自动上传。",
+    "noModelCall": "不调用模型。",
+    "utf8Bom": "写出 UTF-8 BOM。",
+    "aiNoTopic": "不得替人定主题。"
+  },
+  "startOrder": {
+    "stepLanguage": "0.-1 先选择并确认界面语言",
+    "stepFirstRun": "0. 第一次导入？先看新手引导",
+    "stepBackup": "0.4 询问是否开启备份与日志（情形 O）",
+    "stepHabit": "0.45 日常习惯与流程（情形 P）",
+    "stepDirection": "0.5 选择使用方向（情形 L）"
+  }
+}

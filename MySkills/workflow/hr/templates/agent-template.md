@@ -1,4 +1,6 @@
-# （角色名）
+﻿# （角色名）
+
+**[简体中文](agent-template.md)** · [English](agent-template.en.md) · [Русский](agent-template.ru.md) · [한국어](agent-template.ko.md) · [日本語](agent-template.ja.md)
 
 ## 职责
 

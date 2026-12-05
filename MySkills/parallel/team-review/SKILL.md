@@ -1,5 +1,7 @@
 ﻿# SKILL: team-review（审查）
 
+**[简体中文](SKILL.md)** · [English](SKILL.en.md) · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md) · [日本語](SKILL.ja.md)
+
 触发：`/story-review`；或一次可验证迭代在验证前后按任务级别执行。审查是默认流程。
 
 ## 前置

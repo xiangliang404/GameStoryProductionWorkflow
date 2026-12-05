@@ -1,5 +1,7 @@
 ﻿# 散图归属单条记录（情形 R）
 
+**[简体中文](IMG-ATT-002.md)** · [English](IMG-ATT-002.en.md) · [Русский](IMG-ATT-002.ru.md) · [한국어](IMG-ATT-002.ko.md) · [日本語](IMG-ATT-002.ja.md)
+
 - 情形：R
 - 记录编号：IMG-ATT-002
 - 批次号：IA-001

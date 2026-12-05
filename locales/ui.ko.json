@@ -1,0 +1,39 @@
+﻿{
+  "meta": {
+    "code": "ko",
+    "label": "한국어",
+    "nativeLabel": "한국어"
+  },
+  "languageSelect": {
+    "title": "인터페이스 언어 선택",
+    "prompt": "이번 워크플로 세션에서 사용할 언어를 선택하세요.",
+    "optionsHint": "선택: 1=简体中文  2=English  3=Русский  4=한국어  5=日本語",
+    "confirmPrompt": "선택한 언어: {label}. 이 언어로 진행할까요?",
+    "confirmYes": "확인",
+    "confirmNo": "다시 선택",
+    "confirmHint": "Y/확인을 입력하면 계속하고, N/다시 선택을 입력하면 목록으로 돌아갑니다. 확인 전에는 다음 단계로 가지 않습니다.",
+    "useLastPrompt": "마지막으로 확인한 언어: {label}. 그대로 사용할까요?",
+    "useLastYes": "이전 언어 사용",
+    "useLastNo": "다시 선택",
+    "saved": "언어가 저장되었습니다: {label}",
+    "cancelled": "언어가 확인되지 않았습니다. 언어 선택으로 돌아갑니다.",
+    "invalid": "입력이 올바르지 않습니다. 목록에서 고른 뒤 확인해야 계속할 수 있습니다.",
+    "beforeOtherSteps": "언어 확인 후에만 진행: 초보 가이드 → 백업 동의(情形 O) → 습관/프로세스(情形 P) → 방향 선택(情形 L).",
+    "panelNote": "이 패널은 Unity/IMA 공식 플러그인이 아닙니다. 브라우저 로컬 파일 모드에서는 보통 프로젝트 폴더에 직접 쓸 수 없습니다. 선택 결과를 복사/다운로드한 뒤 가져오거나, 채팅/스크립트에서 확인하세요."
+  },
+  "common": {
+    "workflowName": "GameStoryProductionWorkflow",
+    "notOfficialPlugin": "이 패널은 Unity/IMA 공식 플러그인이 아닙니다.",
+    "cannotAutoUpload": "자동 업로드할 수 없습니다.",
+    "noModelCall": "모델을 호출하지 않습니다.",
+    "utf8Bom": "UTF-8 BOM으로 기록합니다.",
+    "aiNoTopic": "사용자를 대신해 주제를 정하면 안 됩니다."
+  },
+  "startOrder": {
+    "stepLanguage": "0.-1 먼저 인터페이스 언어를 선택하고 확인",
+    "stepFirstRun": "0. 첫 가져오기? 초보 가이드를 읽기",
+    "stepBackup": "0.4 백업 및 로그 여부 묻기 (情形 O)",
+    "stepHabit": "0.45 일상 습관과 프로세스 (情形 P)",
+    "stepDirection": "0.5 사용 방향 선택 (情形 L)"
+  }
+}

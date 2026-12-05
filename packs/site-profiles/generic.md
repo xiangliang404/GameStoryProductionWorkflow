@@ -1,4 +1,6 @@
-# 导出档案：generic（默认）
+﻿# 导出档案：generic（默认）
+
+**[简体中文](generic.md)** · [English](generic.en.md) · [Русский](generic.ru.md) · [한국어](generic.ko.md) · [日本語](generic.ja.md)
 
 不能自动上传。本档案把已校对的剧情正文写成三种本地文件，便于粘贴到任意站点或文档。
 

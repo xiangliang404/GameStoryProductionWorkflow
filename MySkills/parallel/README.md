@@ -1,4 +1,6 @@
-# 并行技能
+﻿# 并行技能
+
+**[简体中文](README.md)** · [English](README.en.md) · [Русский](README.ru.md) · [한국어](README.ko.md) · [日本語](README.ja.md)
 
 优先并行；宿主不支持多 agent 时**显式降级为顺序角色切换**，禁止伪装已并行。
 

@@ -1,5 +1,7 @@
 ﻿# 完整性核验（示例）
 
+**[简体中文](U-STORY-完整性核验.md)** · [English](U-STORY-完整性核验.en.md) · [Русский](U-STORY-完整性核验.ru.md) · [한국어](U-STORY-完整性核验.ko.md) · [日本語](U-STORY-完整性核验.ja.md)
+
 | 字段 | 值 |
 |------|----|
 | url_id | U-STORY |

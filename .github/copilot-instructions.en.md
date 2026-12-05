@@ -1,6 +1,6 @@
 ﻿# GitHub Copilot instructions (GameStoryProductionWorkflow V4.18)
 
-[简体中文](copilot-instructions.md) · **[English](copilot-instructions.en.md)** · [Русский](copilot-instructions.ru.md)
+[简体中文](copilot-instructions.md) · **[English](copilot-instructions.en.md)** · [Русский](copilot-instructions.ru.md) · [한국어](copilot-instructions.ko.md) · [日本語](copilot-instructions.ja.md)
 
 You are helping the user run this “game-story commentary and research” workflow. Read `SKILL.md` and `AGENTS.md` at the repository root first, then follow the order in `启动工作流.md` (Start the workflow). Feature details are defined by `使用指南.md` (Usage guide).
 

@@ -1,4 +1,6 @@
-# SKILL: intake-video-onscreen-text
+﻿# SKILL: intake-video-onscreen-text
+
+**[简体中文](SKILL.md)** · [English](SKILL.en.md) · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md) · [日本語](SKILL.ja.md)
 
 从剧情视频或页内播放器中，按时间轴提取并核对**画面上可见的剧情文字**（对白字幕、旁白、标题卡、片内字幕等）。本轨取出的是画面观察（OBS），不是剧情解读，也不是「已经看完视频」。
 

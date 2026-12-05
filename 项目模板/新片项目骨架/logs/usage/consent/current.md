@@ -1,5 +1,7 @@
 ﻿# 对话备份与日志同意记录
 
+**[简体中文](current.md)** · [English](current.en.md) · [Русский](current.ru.md) · [한국어](current.ko.md) · [日本語](current.ja.md)
+
 - 情形：O
 - 稳定名称：对话备份与日志（需开启）
 - 当前对话标识：（尚未开始对话）

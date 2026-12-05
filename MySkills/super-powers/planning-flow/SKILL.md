@@ -1,5 +1,7 @@
 ﻿# SKILL: planning-flow（计划）
 
+**[简体中文](SKILL.md)** · [English](SKILL.en.md) · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md) · [日本語](SKILL.ja.md)
+
 适用于需要先定范围再执行的任务（默认 M/L；即使是 S，只要会跨批次或改规则，也先写计划）。
 
 ## 步骤

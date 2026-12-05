@@ -1,5 +1,7 @@
 ﻿# SKILL: gate-narrative
 
+**[简体中文](SKILL.md)** · [English](SKILL.en.md) · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md) · [日本語](SKILL.ja.md)
+
 清单：`Docs/Templates/门禁-叙事.md`  
 焦点：大纲/口播一致性、剧透策略、是否越权定主题。
 

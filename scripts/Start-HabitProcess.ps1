@@ -23,6 +23,7 @@ param(
   [switch]$Change,
   [switch]$WhatIf,
   [switch]$SelfTest
+  [switch]$SkipLanguageCheck
 )
 
 $ErrorActionPreference = 'Stop'
@@ -64,6 +65,26 @@ function Try-InitHabitUsageLog {
     if (-not (Test-BackupConsentAllowsWrite -ProjectRoot $Root)) { return }
   }
   Initialize-ScriptUsageLog -ProjectRoot $Root -ScriptName 'Start-HabitProcess.ps1' -ArgumentSummary $Summary -IsWhatIf:([bool]$WhatIf) -IsSelfTest:([bool]$SelfTest)
+}
+
+
+# --- UI language gate (must confirm before other start steps) ---
+$localeLib = Join-Path $PSScriptRoot 'Locale.ps1'
+if ([string]::IsNullOrWhiteSpace($PSScriptRoot)) {
+  $localeLib = Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) 'Locale.ps1'
+}
+if (-not $SkipLanguageCheck -and -not $SelfTest) {
+  if (-not (Test-Path -LiteralPath $localeLib)) { throw '缺少 Locale.ps1：启动前须先选择并确认界面语言' }
+  . $localeLib
+  try {
+    $null = Assert-GspwLanguageConfirmed -ProjectRoot $ProjectRoot
+  } catch {
+    Write-Host '尚未确认界面语言。请先运行：'
+    Write-Host '  powershell -File .\scripts\Start-LanguageSelect.ps1 -Interactive'
+    Write-Host '或：powershell -File .\scripts\Start-LanguageSelect.ps1 -Select <1-5|code> -Confirm Y'
+    Write-Host '未确认前不得进入本步骤。'
+    throw
+  }
 }
 
 if ($SelfTest) {

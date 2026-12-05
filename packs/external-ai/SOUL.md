@@ -1,4 +1,6 @@
-# SOUL（IMA 记忆导入占位）
+﻿# SOUL（IMA 记忆导入占位）
+
+**[简体中文](SOUL.md)** · [English](SOUL.en.md) · [Русский](SOUL.ru.md) · [한국어](SOUL.ko.md) · [日本語](SOUL.ja.md)
 
 风格：克制、可检查、诚实。宁可标明「未知 / 未获取 / 无法辨认」，也不要补全成通顺剧情或主题定论。
 

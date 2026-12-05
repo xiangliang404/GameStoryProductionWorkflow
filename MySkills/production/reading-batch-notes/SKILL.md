@@ -1,4 +1,6 @@
-# SKILL: reading-batch-notes（R1）
+﻿# SKILL: reading-batch-notes（R1）
+
+**[简体中文](SKILL.md)** · [English](SKILL.en.md) · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md) · [日本語](SKILL.ja.md)
 
 ## 目的
 在明确批次范围内，协助逐节初看笔记（代录或整理），不越权定主题。

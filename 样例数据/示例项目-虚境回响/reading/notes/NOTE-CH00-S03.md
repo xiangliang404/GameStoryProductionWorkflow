@@ -1,4 +1,6 @@
-# 逐节初看笔记
+﻿# 逐节初看笔记
+
+**[简体中文](NOTE-CH00-S03.md)** · [English](NOTE-CH00-S03.en.md) · [Русский](NOTE-CH00-S03.ru.md) · [한국어](NOTE-CH00-S03.ko.md) · [日本語](NOTE-CH00-S03.ja.md)
 
 | 字段 | 值 |
 |------|----|

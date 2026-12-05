@@ -1,0 +1,39 @@
+﻿{
+  "meta": {
+    "code": "ja",
+    "label": "日本語",
+    "nativeLabel": "日本語"
+  },
+  "languageSelect": {
+    "title": "UI言語の選択",
+    "prompt": "このワークフローセッションで使う言語を選んでください。",
+    "optionsHint": "選択肢: 1=简体中文  2=English  3=Русский  4=한국어  5=日本語",
+    "confirmPrompt": "選択した言語: {label}。この言語で進めてよいですか？",
+    "confirmYes": "確認",
+    "confirmNo": "選び直す",
+    "confirmHint": "Y/確認で続行、N/選び直すで一覧に戻ります。確認するまで次の手順には進みません。",
+    "useLastPrompt": "前回確認した言語: {label}。そのまま使いますか？",
+    "useLastYes": "前回の言語を使う",
+    "useLastNo": "選び直す",
+    "saved": "言語を保存しました: {label}",
+    "cancelled": "言語未確認です。言語選択に戻ります。",
+    "invalid": "入力が無効です。一覧から選び、確認してから続けてください。",
+    "beforeOtherSteps": "言語確認のあとでのみ: 初心者ガイド → バックアップ同意（情形 O）→ 習慣/プロセス（情形 P）→ 方向選択（情形 L）。",
+    "panelNote": "このパネルは Unity/IMA の公式プラグインではありません。ブラウザのローカルファイルモードでは、通常プロジェクトフォルダへ直接書けません。選択結果をコピー/ダウンロードして取り込み、またはチャット/スクリプトで確認してください。"
+  },
+  "common": {
+    "workflowName": "GameStoryProductionWorkflow",
+    "notOfficialPlugin": "このパネルは Unity/IMA の公式プラグインではありません。",
+    "cannotAutoUpload": "自動アップロードはできません。",
+    "noModelCall": "モデルは呼び出しません。",
+    "utf8Bom": "UTF-8 BOM で書き出します。",
+    "aiNoTopic": "利用者の代わりにテーマを決めてはいけません。"
+  },
+  "startOrder": {
+    "stepLanguage": "0.-1 まず UI 言語を選んで確認する",
+    "stepFirstRun": "0. 初回インポート？初心者ガイドを読む",
+    "stepBackup": "0.4 バックアップとログの可否を尋ねる（情形 O）",
+    "stepHabit": "0.45 日常の習慣とプロセス（情形 P）",
+    "stepDirection": "0.5 利用方向を選ぶ（情形 L）"
+  }
+}

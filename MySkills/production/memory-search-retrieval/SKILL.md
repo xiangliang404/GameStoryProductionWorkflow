@@ -1,5 +1,7 @@
 ﻿# 按记忆检索、打分、再请你确认（情形 Q）
 
+**[简体中文](SKILL.md)** · [English](SKILL.en.md) · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md) · [日本語](SKILL.ja.md)
+
 当使用者大概记得一句原文、只差几个字，或只记得情景/俗称、需要从已入库文本里找回位置时，按需启动本技能。这不是每次启动都要问的步骤，也不要把它塞进新手引导、备份询问、习惯与流程或方向选择的必走顺序。习惯方案不得自动开检索。
 
 这不是 IMA、Unity 或 Grok Bot 的官方弹窗。本面板不是 Unity/IMA 官方插件。本地面板在 `packs/memory-search/panel.html`，协议在 `packs/memory-search/protocol.md`。浏览器在本地文件模式下通常不能直接写进项目目录，请复制或下载后用 `-ImportFile` 导入，或在对话里回复稳定用语或候选名称。

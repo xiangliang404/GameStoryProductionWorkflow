@@ -1,5 +1,7 @@
 ﻿# 习惯与流程记录（情形 P）
 
+**[简体中文](current.md)** · [English](current.en.md) · [Русский](current.ru.md) · [한국어](current.ko.md) · [日本語](current.ja.md)
+
 - 情形：P
 - 情形 P
 - 稳定名称：日常习惯与流程方案

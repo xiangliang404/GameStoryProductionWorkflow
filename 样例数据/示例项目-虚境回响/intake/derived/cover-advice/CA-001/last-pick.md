@@ -1,5 +1,7 @@
 ﻿# 文案反查与封面建议选定记录（情形 S）
 
+**[简体中文](last-pick.md)** · [English](last-pick.en.md) · [Русский](last-pick.ru.md) · [한국어](last-pick.ko.md) · [日本語](last-pick.ja.md)
+
 - 情形：S
 - 批次号：CA-001
 - 动作：（样例等待确认）

@@ -1,5 +1,7 @@
 ﻿# 习惯与流程方案台账（情形 P）
 
+**[简体中文](ledger.md)** · [English](ledger.en.md) · [Русский](ledger.ru.md) · [한국어](ledger.ko.md) · [日本語](ledger.ja.md)
+
 - 默认：尚未登记
 - 本面板不是 Unity/IMA 官方插件
 - 完成习惯登记或选定方案不等于已定主题，也不等于可引用进成片

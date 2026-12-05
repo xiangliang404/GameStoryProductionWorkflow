@@ -7,7 +7,7 @@ license: MIT
 
 # Game Story Production Workflow
 
-**[简体中文](SKILL.md)** · [English](SKILL.en.md) · [Русский](SKILL.ru.md)
+**[简体中文](SKILL.md)** · [English](SKILL.en.md) · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md) · [日本語](SKILL.ja.md)
 
 你正在使用 **GameStoryProductionWorkflow（V4.18）**。先读本文件，再读 [`AGENTS.md`](AGENTS.md) 和 [`启动工作流.md`](启动工作流.md)。详细功能以 [`使用指南.md`](使用指南.md) 为准。
 
@@ -20,6 +20,7 @@ license: MIT
 
 不要跳过，也不要合并成一个问题：
 
+0. **先选择并确认界面语言**（`scripts/Start-LanguageSelect.ps1`）。未确认不得进入后续步骤。上次语言可作默认，但仍须确认。
 1. 如果是第一次打开或第一次导入，先引导使用者阅读 [`新手引导.md`](新手引导.md)。走完引导不等于项目已就绪。
 2. 每一次新的对话开始前，询问是否开启对话备份与使用日志。默认关闭。未回答前不得默默记日志。开启或拒绝都算已回答；同一轮对话不要反复问。新的对话要再问一次，不要沿用上一轮的开启状态。
 3. 请使用者输入日常习惯与流程，再给出候选方案或接受「按我自己输入的流程执行」。未选定前不得默默选定方案，也不得因此自动开启备份，或自动跑检索、散图归属、封面建议。

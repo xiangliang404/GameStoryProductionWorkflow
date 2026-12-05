@@ -1,5 +1,7 @@
 ﻿# 仓库指纹（工作流仓库，不是某部作品的解读项目）
 
+**[简体中文](project-fingerprint.md)** · [English](project-fingerprint.en.md) · [Русский](project-fingerprint.ru.md) · [한국어](project-fingerprint.ko.md) · [日本語](project-fingerprint.ja.md)
+
 - 仓库名称：GameStoryProductionWorkflow
 - 项目根目录：D:\360安全浏览器下载\专高五\GameStoryProductionWorkflow
 - 版本：V4.16

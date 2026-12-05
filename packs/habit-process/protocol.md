@@ -1,5 +1,7 @@
 ﻿# 日常习惯与流程方案：可携对话协议（情形 P）
 
+**[简体中文](protocol.md)** · [English](protocol.en.md) · [Русский](protocol.ru.md) · [한국어](protocol.ko.md) · [日本語](protocol.ja.md)
+
 稳定名称：日常习惯与流程方案。版本：V4.15。
 
 本协议给 IMA、DeepSeek、豆包、文心、Claude、Grok Bot 等在读完工作流后遵守。这不是官方插件，不能作为 IMA、Unity 或 Grok Bot 的官方弹窗安装。本地面板在 `packs/habit-process/panel.html`。浏览器在本地文件模式下通常不能直接写进项目目录，请复制或下载选择后导入，或由使用者在对话里回复稳定用语、方案名称或自己的流程。Grok Bot 如可用提问控件呈现习惯表单或方案选项，这是允许的一种呈现方式，但本工作流不得只依赖该控件。

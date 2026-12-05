@@ -1,4 +1,6 @@
-# 约束包：source-citation
+﻿# 约束包：source-citation
+
+**[简体中文](source-citation.md)** · [English](source-citation.en.md) · [Русский](source-citation.ru.md) · [한국어](source-citation.ko.md) · [日本語](source-citation.ja.md)
 
 - 禁止出现「据信」「网传」而不附来源 ID
 - 二创 wiki 默认最高 `INFER`，除非能回溯到可核验主键来源

@@ -1,5 +1,7 @@
 ﻿# 检索选定记录
 
+**[简体中文](last-pick.md)** · [English](last-pick.en.md) · [Русский](last-pick.ru.md) · [한국어](last-pick.ko.md) · [日本語](last-pick.ja.md)
+
 - 情形：Q
 - 状态：尚未选定
 - 查询：（尚未检索）

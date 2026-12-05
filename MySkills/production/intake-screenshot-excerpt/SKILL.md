@@ -1,4 +1,6 @@
-# SKILL: intake-screenshot-excerpt
+﻿# SKILL: intake-screenshot-excerpt
+
+**[简体中文](SKILL.md)** · [English](SKILL.en.md) · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md) · [日本語](SKILL.ja.md)
 
 把人点选的剧情截图转写成文字，校对后记入笔记。这是「选段摘录」通道，**不是**网页或本地全文获取（那是 V4.1），也**不是**视频播放器画面取字（那是 V4.2），更**不是**要求把每一页都截完。
 

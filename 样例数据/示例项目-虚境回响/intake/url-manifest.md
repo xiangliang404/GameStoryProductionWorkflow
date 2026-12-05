@@ -1,5 +1,7 @@
 ﻿# URL 清单（示例·占位，未抓取真实站点）
 
+**[简体中文](url-manifest.md)** · [English](url-manifest.en.md) · [Русский](url-manifest.ru.md) · [한국어](url-manifest.ko.md) · [日本語](url-manifest.ja.md)
+
 | url_id | url | title_guess | page_type | method | status | retries | player_encountered | integrity_ref | attempt_fetch | http_status | fallback | notes |
 |--------|-----|-------------|-----------|--------|--------|---------|--------------------|---------------|---------------|-------------|----------|-------|
 | U-PV | https://example.invalid/pv/echo-prologue | 虚境回响序章PV | 普通网页 | 未获取 | skipped | 0 | N-A | | no | | none | 明确不访问 |

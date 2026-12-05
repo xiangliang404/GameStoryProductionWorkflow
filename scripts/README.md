@@ -1,5 +1,11 @@
 ﻿# scripts（V4.14）
 
+**[简体中文](README.md)** · [English](README.en.md) · [Русский](README.ru.md) · [한국어](README.ko.md) · [日本語](README.ja.md)
+
+
+- `Start-LanguageSelect.ps1` — **启动第一步**：选择并确认界面语言（简体中文 / English / Русский / 한국어 / 日本語）。未确认不得进入新手引导、备份、习惯或方向选择。可用 `-Interactive`，或 `-Select <1-5|code> -Confirm Y`，或 `-UseLast -Confirm Y`。面板：`packs/language-select/panel.html`。资源：`locales/ui.*.json`。写出 UTF-8 BOM。不调用模型。不能自动上传。本面板不是 Unity/IMA 官方插件。
+- `Locale.ps1` — 语言资源加载与确认辅助（供其他脚本点源）。
+
 - `Validate-Workflow.ps1` — 仓库/样例/骨架校验。参数是 `-ProjectRoot` 与 `-Mode auto|repo|project|sample`，以及可选 `-LogFile`（写出 UTF-8 BOM）。不要用无编码的 > 截取校验输出。脚本为 UTF-8 BOM。控制台会设 UTF-8 输出编码。
 - `EncodingUtils.ps1` — 共用编码辅助：按原始字节解码 HTTP 响应，写出 UTF-8 BOM，读取兼容带/不带 BOM 的 UTF-8。可被其他脚本点源，也可 `-SelfTest`。不访问真实站点。
 - `Register-LocalMaterials.ps1` — 扫描 `intake/raw` 生成材料清单草稿；可选简单 URL 试探。参数含 `-ProjectRoot`、`-Scan`、`-AttemptFetch`。这不是维基或动态页的完整获取，不能代替 `intake-url-fulltext`，也不能代替 `intake-video-onscreen-text` 或 `intake-screenshot-excerpt`。 试探下载按原始字节解码，不要再信任未校对的 Content 字符串。写出 UTF-8 BOM。可用 `-SelfTest` 做本地编码圈证。

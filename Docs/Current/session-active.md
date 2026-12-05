@@ -1,4 +1,6 @@
-﻿<!-- STATUS -->
+﻿**[简体中文](session-active.md)** · [English](session-active.en.md) · [Русский](session-active.ru.md) · [한국어](session-active.ko.md) · [日本語](session-active.ja.md)
+
+<!-- STATUS -->
 Epic: GameStoryProductionWorkflow
 Feature: V4.16 按记忆检索与打分确认
 Task: 维护工作流仓库规则与校验

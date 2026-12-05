@@ -1,5 +1,7 @@
 ﻿# 检索候选列表
 
+**[简体中文](candidates.md)** · [English](candidates.en.md) · [Русский](candidates.ru.md) · [한국어](candidates.ko.md) · [日本語](candidates.ja.md)
+
 - 情形：Q
 - 查询：（尚未检索）
 - 状态：尚未检索

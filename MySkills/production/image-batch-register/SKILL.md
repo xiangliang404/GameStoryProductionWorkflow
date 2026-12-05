@@ -1,4 +1,6 @@
-# SKILL: image-batch-register (G0)
+﻿# SKILL: image-batch-register (G0)
+
+**[简体中文](SKILL.md)** · [English](SKILL.en.md) · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md) · [日本語](SKILL.ja.md)
 
 批量登记路径/哈希/来源；分批；补 chapter/section。
 

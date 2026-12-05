@@ -1,5 +1,7 @@
 ﻿# 角色注册约定
 
+**[简体中文](README.md)** · [English](README.en.md) · [Русский](README.ru.md) · [한국어](README.ko.md) · [日本語](README.ja.md)
+
 - 本目录角色由 `workflow/hr` 产出或仓库预置
 - `parallel/team-review` **必须**注入对应角色定义，禁止静默跳过
 - 文件名可用中文；并行技能内的维度与角色对应见 `parallel/team-review/SKILL.md`

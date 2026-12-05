@@ -1,5 +1,7 @@
 ﻿# 已登记文案短摘录（情形 S）
 
+**[简体中文](registered-copy.md)** · [English](registered-copy.en.md) · [Русский](registered-copy.ru.md) · [한국어](registered-copy.ko.md) · [日本語](registered-copy.ja.md)
+
 - 情形：S
 - 批次号：CA-001
 - 文案来源/文件：虚构教学口播草稿（虚境回响，非真实作品）

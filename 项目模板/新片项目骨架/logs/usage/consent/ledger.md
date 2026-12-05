@@ -1,5 +1,7 @@
 ﻿# 对话备份与日志同意台账
 
+**[简体中文](ledger.md)** · [English](ledger.en.md) · [Русский](ledger.ru.md) · [한국어](ledger.ko.md) · [日本語](ledger.ja.md)
+
 - 情形：O
 - 稳定名称：对话备份与日志（需开启）
 - 默认：未开启

@@ -1,5 +1,7 @@
 ﻿# 新片项目骨架（V4.13）
 
+**[简体中文](README.md)** · [English](README.en.md) · [Русский](README.ru.md) · [한국어](README.ko.md) · [日本語](README.ja.md)
+
 0. 第一次打开本项目时，先读工作流仓库根目录的 `新手引导.md`，或运行 `Start-FirstRunGuide.ps1 -ShowGuide`。本骨架的引导记录默认为「尚未完成」。允许跳过，但须留下记录。走完引导不等于项目已就绪。
 1. 先填 `00-project-fingerprint.md` 与本目录 `session-active.md`（回显约束，无额外包也要写明）
 2. 按开场情形走 `intake/`（先 I5）。剧情网址走 `intake-url-fulltext`：维基优先 raw/API，禁止第一屏冒充全文。若要为 Wiki 维护下载一整章原文，走情形 I / `intake-chapter-plot-download`；新项目默认尚未下载，走完下载不等于已校对完整。若要把 Wiki 链接与原文段落节选一一对应，走情形 J / `source-wiki-excerpt-index`；新项目默认尚无索引，走完提取不等于已校对。若要对照已上传的作品依据、考据或视频文案，走情形 M / `source-trace-review`；新项目默认尚未溯源 / 待检，走完溯源不等于项目已就绪。

@@ -1,6 +1,6 @@
 ﻿# Инструкции для GitHub Copilot (GameStoryProductionWorkflow V4.18)
 
-[简体中文](copilot-instructions.md) · [English](copilot-instructions.en.md) · **[Русский](copilot-instructions.ru.md)**
+[简体中文](copilot-instructions.md) · [English](copilot-instructions.en.md) · **[Русский](copilot-instructions.ru.md)** · [한국어](copilot-instructions.ko.md) · [日本語](copilot-instructions.ja.md)
 
 Вы помогаете пользователю запускать этот рабочий процесс «сюжетный комментарий и исследование игры». Сначала прочитайте `SKILL.md` и `AGENTS.md` в корне репозитория, затем следуйте порядку в `启动工作流.md` (Запуск рабочего процесса). Детали возможностей задаёт `使用指南.md` (Руководство по использованию).
 

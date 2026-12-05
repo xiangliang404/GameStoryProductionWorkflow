@@ -1,4 +1,6 @@
-# 约束包：fact-grading
+﻿# 约束包：fact-grading
+
+**[简体中文](fact-grading.md)** · [English](fact-grading.en.md) · [Русский](fact-grading.ru.md) · [한국어](fact-grading.ko.md) · [日本語](fact-grading.ja.md)
 
 - 每条剧情断言必须有 `grade` ∈ {FACT, CANON, INFER, OPINION}
 - FACT/CANON 必须有 `evidence_ids`

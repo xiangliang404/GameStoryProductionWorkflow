@@ -1,4 +1,6 @@
-# SKILL: intake-ready-gate（I5）
+﻿# SKILL: intake-ready-gate（I5）
+
+**[简体中文](SKILL.md)** · [English](SKILL.en.md) · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md) · [日本語](SKILL.ja.md)
 
 对照 `Docs/Templates/多模态接入/门禁-分析就绪.md`、`门禁-文本获取完整.md`，以及有剧情视频 / 页内在播剧情时的 `门禁-画面剧情文字完整.md`，有人点选截图转写时的 `门禁-选段截图转写.md`。未 PASS（或未由人接受的 PASS_WITH_RISK）不得开始深度 R/V/G 定题。
 

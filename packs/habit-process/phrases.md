@@ -1,5 +1,7 @@
 ﻿# 日常习惯与流程方案：用语与含义匹配
 
+**[简体中文](phrases.md)** · [English](phrases.en.md) · [Русский](phrases.ru.md) · [한국어](phrases.ko.md) · [日本語](phrases.ja.md)
+
 情形 P。本清单用于协议与脚本，不是只认完全相同的字符串。否定意图优先于看似开启的措辞。
 
 ## 登记或输入习惯

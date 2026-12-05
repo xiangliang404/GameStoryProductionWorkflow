@@ -1,5 +1,7 @@
 ﻿# 项目指纹（作品项目，不是工作流仓库指纹）
 
+**[简体中文](00-project-fingerprint.md)** · [English](00-project-fingerprint.en.md) · [Русский](00-project-fingerprint.ru.md) · [한국어](00-project-fingerprint.ko.md) · [日本語](00-project-fingerprint.ja.md)
+
 - 项目名称：虚境回响-序章解说示例
 - 项目根目录：D:\360安全浏览器下载\专高五\GameStoryProductionWorkflow\样例数据\示例项目-虚境回响
 - 作品名：虚境回响

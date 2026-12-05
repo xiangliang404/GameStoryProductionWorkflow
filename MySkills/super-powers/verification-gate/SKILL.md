@@ -1,4 +1,6 @@
-# SKILL: verification-gate（完成前验证）
+﻿# SKILL: verification-gate（完成前验证）
+
+**[简体中文](SKILL.md)** · [English](SKILL.en.md) · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md) · [日本語](SKILL.ja.md)
 
 准备声称「完成 / 已看 / 已读 / 已分析 / 已通过门禁」之前必须执行本技能。不能验证就写明缺什么和原因，然后停下。
 

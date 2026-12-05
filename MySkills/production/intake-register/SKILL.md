@@ -1,4 +1,6 @@
-# SKILL: intake-register（I0–I1）
+﻿# SKILL: intake-register（I0–I1）
+
+**[简体中文](SKILL.md)** · [English](SKILL.en.md) · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md) · [日本語](SKILL.ja.md)
 
 登记输入类型与来源可访问性。输出：输入登记、URL 清单、可访问性表。本步骤**不抓取正文**。
 

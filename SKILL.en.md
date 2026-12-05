@@ -7,7 +7,7 @@ license: MIT
 
 # Game Story Production Workflow
 
-[简体中文](SKILL.md) · **[English](SKILL.en.md)** · [Русский](SKILL.ru.md)
+[简体中文](SKILL.md) · **[English](SKILL.en.md)** · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md) · [日本語](SKILL.ja.md)
 
 You are using **GameStoryProductionWorkflow (V4.18)**. Read this file first, then [`AGENTS.md`](AGENTS.md) and [`启动工作流.md`](启动工作流.md) (Start the workflow). Detailed features are defined in [`使用指南.md`](使用指南.md) (Usage guide).
 
@@ -20,6 +20,7 @@ You are using **GameStoryProductionWorkflow (V4.18)**. Read this file first, the
 
 Do not skip steps, and do not merge them into one question:
 
+0. **First choose and confirm the UI language** (`scripts/Start-LanguageSelect.ps1`). Do not continue until confirmed. Last language may be default, but confirmation is still required.
 1. On first open or first import, guide the user to [`新手引导.md`](新手引导.md) (First-run guide). Finishing the guide does **not** mean the project is ready.
 2. Before every new conversation, ask whether to enable conversation backup and usage logging. Default is off. Do not silently log before an answer. Enabling or refusing both count as answered; do not ask again in the same conversation. Ask again in a new conversation; do not reuse the previous on/off state.
 3. Ask the user to enter daily habits and process, then offer candidate schemes or accept “follow the process I typed myself.” Until a scheme is chosen, do not silently pick one, and do not auto-enable backup or auto-run retrieval, image attribution, or cover advice.

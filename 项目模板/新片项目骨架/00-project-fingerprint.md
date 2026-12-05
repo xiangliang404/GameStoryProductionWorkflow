@@ -1,5 +1,7 @@
 ﻿# 项目指纹（作品项目，不是工作流仓库指纹）
 
+**[简体中文](00-project-fingerprint.md)** · [English](00-project-fingerprint.en.md) · [Русский](00-project-fingerprint.ru.md) · [한국어](00-project-fingerprint.ko.md) · [日本語](00-project-fingerprint.ja.md)
+
 - 项目名称：（填写）
 - 项目根目录：（本目录绝对路径）
 - 作品名：（填写）

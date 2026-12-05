@@ -1,5 +1,7 @@
 ﻿# 工作区登记（项目占位）
 
+**[简体中文](workspace-config.md)** · [English](workspace-config.en.md) · [Русский](workspace-config.ru.md) · [한국어](workspace-config.ko.md) · [日本語](workspace-config.ja.md)
+
 - WorkspaceId：（尚未登记）
 - 声明路径：（尚未登记）
 - 读取状态：待检

@@ -1,4 +1,6 @@
-# SKILL: pv-shot-log (V3)
+﻿# SKILL: pv-shot-log (V3)
+
+**[简体中文](SKILL.md)** · [English](SKILL.en.md) · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md) · [日本語](SKILL.ja.md)
 
 逐镜表：时间码、OBS/TECH 分离；未知写未知；需真实观看或视频工具输出为依据。
 

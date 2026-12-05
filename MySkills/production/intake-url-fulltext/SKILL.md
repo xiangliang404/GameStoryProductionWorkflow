@@ -1,4 +1,6 @@
-# SKILL: intake-url-fulltext（剧情网址完整获取）
+﻿# SKILL: intake-url-fulltext（剧情网址完整获取）
+
+**[简体中文](SKILL.md)** · [English](SKILL.en.md) · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md) · [日本語](SKILL.ja.md)
 
 由 `intake-acquire` 在 I2–I3 调用。目标是把剧情网址的**全文**完整、可检查地拿到本地，而不是打开第一屏、扒一点就回来。本技能不改变解读目标，也不授权去抓取需要登录或受保护的页面。
 

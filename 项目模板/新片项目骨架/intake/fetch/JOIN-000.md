@@ -1,5 +1,7 @@
 ﻿# 人工补全文接合记录（骨架）
 
+**[简体中文](JOIN-000.md)** · [English](JOIN-000.en.md) · [Русский](JOIN-000.ru.md) · [한국어](JOIN-000.ko.md) · [日本語](JOIN-000.ja.md)
+
 | 字段 | 值 |
 |------|----|
 | join_id | JOIN- |

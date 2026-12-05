@@ -1,5 +1,7 @@
 ﻿# 对话备份与日志：用语与含义匹配
 
+**[简体中文](phrases.md)** · [English](phrases.en.md) · [Русский](phrases.ru.md) · [한국어](phrases.ko.md) · [日本語](phrases.ja.md)
+
 情形 O。默认未开启。本清单用于协议与脚本，不是只认完全相同的字符串。
 
 ## 开启（从该时点开始记录，不回填）

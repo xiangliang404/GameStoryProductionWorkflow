@@ -1,5 +1,7 @@
 ﻿# 按记忆检索（当前查询）
 
+**[简体中文](current.md)** · [English](current.en.md) · [Русский](current.ru.md) · [한국어](current.ko.md) · [日本語](current.ja.md)
+
 - 情形：Q
 - 情形 Q
 - 稳定名称：按记忆检索、打分、再请你确认

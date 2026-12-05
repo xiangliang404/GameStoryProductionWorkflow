@@ -1,5 +1,7 @@
 ﻿# 术语知识库（情形 N）
 
+**[简体中文](SKILL.md)** · [English](SKILL.en.md) · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md) · [日本語](SKILL.ja.md)
+
 当需要为专有名词建立可修订词典，并在后续解读中加载当前对话里没有的已存知识时，使用本技能。可与 `intake-workspace-ingest` 衔接：先增量读取，再抽出候选词条，由人改正后核准。
 
 ## 必须遵守

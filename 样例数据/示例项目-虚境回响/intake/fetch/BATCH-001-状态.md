@@ -1,5 +1,7 @@
 ﻿# 获取批次状态（示例）
 
+**[简体中文](BATCH-001-状态.md)** · [English](BATCH-001-状态.en.md) · [Русский](BATCH-001-状态.ru.md) · [한국어](BATCH-001-状态.ko.md) · [日本語](BATCH-001-状态.ja.md)
+
 | 字段 | 值 |
 |------|----|
 | batch_id | BATCH-001 |

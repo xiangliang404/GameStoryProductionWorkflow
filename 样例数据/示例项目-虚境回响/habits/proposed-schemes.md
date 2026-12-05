@@ -1,5 +1,7 @@
 ﻿# 流程方案候选（情形 P）
 
+**[简体中文](proposed-schemes.md)** · [English](proposed-schemes.en.md) · [Русский](proposed-schemes.ru.md) · [한국어](proposed-schemes.ko.md) · [日本語](proposed-schemes.ja.md)
+
 - 情形：P
 - 情形 P
 - 稳定名称：日常习惯与流程方案

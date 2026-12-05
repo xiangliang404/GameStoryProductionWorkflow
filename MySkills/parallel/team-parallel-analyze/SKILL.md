@@ -1,4 +1,6 @@
-# SKILL: team-parallel-analyze
+﻿# SKILL: team-parallel-analyze
+
+**[简体中文](SKILL.md)** · [English](SKILL.en.md) · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md) · [日本語](SKILL.ja.md)
 
 适用：P3 考据或 L 级前期，文档量大。
 

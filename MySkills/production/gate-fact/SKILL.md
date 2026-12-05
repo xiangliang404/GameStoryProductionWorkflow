@@ -1,5 +1,7 @@
 ﻿# SKILL: gate-fact
 
+**[简体中文](SKILL.md)** · [English](SKILL.en.md) · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md) · [日本語](SKILL.ja.md)
+
 清单：`Docs/Templates/门禁-事实.md`  
 焦点：分级、证据、版本范围一致性、来源引用。
 

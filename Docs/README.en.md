@@ -1,6 +1,6 @@
 ﻿# Docs documentation system
 
-[简体中文](README.md) · **[English](README.en.md)** · [Русский](README.ru.md)
+[简体中文](README.md) · **[English](README.en.md)** · [Русский](README.ru.md) · [한국어](README.ko.md) · [日本語](README.ja.md)
 
 | Folder | Purpose |
 |--------|---------|

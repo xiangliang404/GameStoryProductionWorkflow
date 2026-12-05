@@ -1,4 +1,6 @@
-# SKILL: voiceover-script
+﻿# SKILL: voiceover-script
+
+**[简体中文](SKILL.md)** · [English](SKILL.en.md) · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md) · [日本語](SKILL.ja.md)
 
 句段字段：`seg_id, text, grade, claim_ids[], beat_id, freeze_state`
 

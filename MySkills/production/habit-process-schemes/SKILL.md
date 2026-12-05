@@ -1,5 +1,7 @@
 ﻿# 日常习惯与流程方案（情形 P）
 
+**[简体中文](SKILL.md)** · [English](SKILL.en.md) · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md) · [日本語](SKILL.ja.md)
+
 过完新手引导，并先回答是否开启对话备份与日志（开启或拒绝都算已回答）之后，请先让使用者输入日常习惯与流程，再根据该习惯给出几个可选流程方案，或由使用者自己输入接下来的流程，然后按该选择与输入的目标执行后续步骤。
 
 这不是 IMA、Unity 或 Grok Bot 的官方弹窗。本面板不是 Unity/IMA 官方插件。本地面板在 `packs/habit-process/panel.html`，可携协议在 `packs/habit-process/protocol.md`。浏览器在本地文件模式下通常不能直接写进项目目录，请复制或下载后用 `-ImportFile` 导入，或在对话里回复稳定用语、方案名称或自己的流程。

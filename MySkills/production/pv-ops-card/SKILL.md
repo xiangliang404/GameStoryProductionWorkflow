@@ -1,4 +1,6 @@
-# SKILL: pv-ops-card (V0)
+﻿# SKILL: pv-ops-card (V0)
+
+**[简体中文](SKILL.md)** · [English](SKILL.en.md) · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md) · [日本語](SKILL.ja.md)
 
 填写视频操作卡；声明分析方式与完整性。failed 时禁止下游勾完成。
 

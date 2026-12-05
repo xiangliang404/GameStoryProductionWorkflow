@@ -10,6 +10,7 @@ param(
   [switch]$Skip,
   [switch]$WhatIf,
   [switch]$SelfTest
+  [switch]$SkipLanguageCheck
 )
 
 $ErrorActionPreference = 'Stop'
@@ -107,6 +108,26 @@ $repoRoot = Get-RepoRoot
 $guidePath = Join-Path $repoRoot '新手引导.md'
 $panelPath = Join-Path $repoRoot 'packs\first-run\panel.html'
 $now = Get-Date -Format 'yyyy-MM-dd HH:mm:ss'
+
+
+# --- UI language gate (must confirm before other start steps) ---
+$localeLib = Join-Path $PSScriptRoot 'Locale.ps1'
+if ([string]::IsNullOrWhiteSpace($PSScriptRoot)) {
+  $localeLib = Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) 'Locale.ps1'
+}
+if (-not $SkipLanguageCheck -and -not $SelfTest) {
+  if (-not (Test-Path -LiteralPath $localeLib)) { throw '缺少 Locale.ps1：启动前须先选择并确认界面语言' }
+  . $localeLib
+  try {
+    $null = Assert-GspwLanguageConfirmed -ProjectRoot $ProjectRoot
+  } catch {
+    Write-Host '尚未确认界面语言。请先运行：'
+    Write-Host '  powershell -File .\scripts\Start-LanguageSelect.ps1 -Interactive'
+    Write-Host '或：powershell -File .\scripts\Start-LanguageSelect.ps1 -Select <1-5|code> -Confirm Y'
+    Write-Host '未确认前不得进入本步骤。'
+    throw
+  }
+}
 
 if ($SelfTest) {
   Write-Info "SelfTest：只用虚构占位，不进入真实作品分析，不调用外部模型。"

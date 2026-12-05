@@ -1,4 +1,6 @@
-# 选段截图转写（项目占位）
+﻿# 选段截图转写（项目占位）
+
+**[简体中文](README.md)** · [English](README.en.md) · [Русский](README.ru.md) · [한국어](README.ko.md) · [日本語](README.ja.md)
 
 当没有网页全文、或全文太长不必逐页截完时，由人先判断哪一段可能重要、不理解或可能是伏笔，截图后按仓库技能 `intake-screenshot-excerpt` 登记、转写、校对并记入笔记。
 

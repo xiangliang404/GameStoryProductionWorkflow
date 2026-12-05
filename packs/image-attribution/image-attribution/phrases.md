@@ -1,5 +1,7 @@
 ﻿# 散图分类与归属：用语与含义匹配
 
+**[简体中文](phrases.md)** · [English](phrases.en.md) · [Русский](phrases.ru.md) · [한국어](phrases.ko.md) · [日本語](phrases.ja.md)
+
 情形 R。本清单用于协议与脚本，不是只认完全相同的字符串。否定意图优先于看似开启的措辞。
 
 ## 开始散图归属

@@ -1,0 +1,187 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Language / 语言 — GameStoryProductionWorkflow</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", "Malgun Gothic", "Yu Gothic", sans-serif;
+      background: #10141c; color: #e8eaed;
+      display: flex; align-items: center; justify-content: center;
+      padding: 32px 16px;
+    }
+    .card {
+      width: min(720px, 100%);
+      background: #1b2130;
+      border: 1px solid #2c3548;
+      border-radius: 16px;
+      padding: 28px 28px 22px;
+      box-shadow: 0 24px 64px rgba(0,0,0,.4);
+    }
+    .tag { font-size: 12px; color: #9aa3b2; letter-spacing: .06em; }
+    h1 { margin: 8px 0 12px; font-size: 24px; }
+    p { margin: 0 0 12px; line-height: 1.65; color: #d0d6e0; }
+    .langs { display: grid; gap: 8px; margin: 16px 0; }
+    button.lang {
+      text-align: left; padding: 12px 14px; border-radius: 10px;
+      border: 1px solid #2c3548; background: #121722; color: #e8eaed;
+      font-size: 15px; cursor: pointer;
+    }
+    button.lang:hover, button.lang.selected { border-color: #6ea8fe; background: #182033; }
+    .confirm-box {
+      display: none; margin-top: 12px; padding: 14px; border-radius: 10px;
+      border: 1px solid #2c3548; background: #121722;
+    }
+    .confirm-box.show { display: block; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .actions button {
+      padding: 10px 14px; border-radius: 8px; border: 0; cursor: pointer; font-size: 14px;
+    }
+    .yes { background: #3b82f6; color: white; }
+    .no { background: #374151; color: #e5e7eb; }
+    .out {
+      margin-top: 14px; padding: 12px; border-radius: 8px; background: #0d1118;
+      border: 1px dashed #2c3548; font-family: ui-monospace, Consolas, monospace;
+      font-size: 12px; white-space: pre-wrap; color: #9aa3b2; display: none;
+    }
+    .note { font-size: 13px; color: #9aa3b2; }
+    .brand { margin-top: 16px; font-size: 11px; color: #6b7280; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="tag" id="tag">STEP 0.-1 · LANGUAGE</div>
+    <h1 id="title">选择界面语言</h1>
+    <p id="prompt">请选择本次使用本工作流时需要的语言，然后确认。未确认前不会进入新手引导或后续步骤。</p>
+    <div class="langs" id="langs"></div>
+    <div class="confirm-box" id="confirmBox">
+      <p id="confirmPrompt"></p>
+      <div class="actions">
+        <button class="yes" id="btnYes" type="button">确认</button>
+        <button class="no" id="btnNo" type="button">重新选择</button>
+      </div>
+    </div>
+    <div class="out" id="out"></div>
+    <p class="note" id="note">本面板不是 Unity/IMA 官方插件。浏览器本地文件模式通常不能直接写入项目目录；请复制下方 JSON 后导入，或运行 scripts/Start-LanguageSelect.ps1 -Select &lt;code&gt; -Confirm Y。</p>
+    <p class="brand">GameStoryProductionWorkflow · language-select</p>
+  </div>
+  <script>
+    const LANGS = [
+      { code: 'zh-Hans', label: '简体中文' },
+      { code: 'en', label: 'English' },
+      { code: 'ru', label: 'Русский' },
+      { code: 'ko', label: '한국어' },
+      { code: 'ja', label: '日本語' }
+    ];
+    const I18N = {
+      'zh-Hans': {
+        title: '选择界面语言',
+        prompt: '请选择本次使用本工作流时需要的语言，然后确认。未确认前不会进入新手引导或后续步骤。',
+        confirm: '你选择的是：{label}。请确认是否使用该语言继续？',
+        yes: '确认', no: '重新选择',
+        saved: '已确认语言：{label}。请将下方 JSON 保存为 Docs/Current/ui-language.json，或用脚本导入。',
+        note: '本面板不是 Unity/IMA 官方插件。浏览器本地文件模式通常不能直接写入项目目录；请复制下方 JSON 后导入，或运行 scripts/Start-LanguageSelect.ps1 -Select <code> -Confirm Y。'
+      },
+      en: {
+        title: 'Choose UI language',
+        prompt: 'Pick the language for this workflow session, then confirm. Nothing else starts until you confirm.',
+        confirm: 'You selected: {label}. Confirm this language?',
+        yes: 'Confirm', no: 'Choose again',
+        saved: 'Language confirmed: {label}. Save the JSON below as Docs/Current/ui-language.json, or import via script.',
+        note: 'This panel is not an official Unity/IMA plugin. Local file mode usually cannot write into the project folder; copy the JSON or run scripts/Start-LanguageSelect.ps1 -Select <code> -Confirm Y.'
+      },
+      ru: {
+        title: 'Выбор языка интерфейса',
+        prompt: 'Выберите язык для этой сессии и подтвердите. Без подтверждения следующие шаги не начинаются.',
+        confirm: 'Вы выбрали: {label}. Подтвердить этот язык?',
+        yes: 'Подтвердить', no: 'Выбрать снова',
+        saved: 'Язык подтверждён: {label}. Сохраните JSON ниже как Docs/Current/ui-language.json или импортируйте скриптом.',
+        note: 'Эта панель не является официальным плагином Unity/IMA. В локальном режиме браузер обычно не пишет в папку проекта; скопируйте JSON или запустите scripts/Start-LanguageSelect.ps1 -Select <code> -Confirm Y.'
+      },
+      ko: {
+        title: '인터페이스 언어 선택',
+        prompt: '이번 워크플로에서 사용할 언어를 고른 뒤 확인하세요. 확인 전에는 다음 단계로 가지 않습니다.',
+        confirm: '선택한 언어: {label}. 이 언어로 진행할까요?',
+        yes: '확인', no: '다시 선택',
+        saved: '언어 확인됨: {label}. 아래 JSON을 Docs/Current/ui-language.json으로 저장하거나 스크립트로 가져오세요.',
+        note: '이 패널은 Unity/IMA 공식 플러그인이 아닙니다. 로컬 파일 모드에서는 보통 프로젝트 폴더에 직접 쓸 수 없습니다. JSON을 복사하거나 scripts/Start-LanguageSelect.ps1 -Select <code> -Confirm Y를 실행하세요.'
+      },
+      ja: {
+        title: 'UI言語の選択',
+        prompt: 'このワークフローで使う言語を選び、確認してください。確認するまで次の手順には進みません。',
+        confirm: '選択した言語: {label}。この言語で進めてよいですか？',
+        yes: '確認', no: '選び直す',
+        saved: '言語を確認しました: {label}。下の JSON を Docs/Current/ui-language.json として保存するか、スクリプトで取り込んでください。',
+        note: 'このパネルは Unity/IMA の公式プラグインではありません。ローカルファイルモードでは通常プロジェクトへ直接書けません。JSON をコピーするか scripts/Start-LanguageSelect.ps1 -Select <code> -Confirm Y を実行してください。'
+      }
+    };
+    let selected = null;
+    const langsEl = document.getElementById('langs');
+    const box = document.getElementById('confirmBox');
+    const out = document.getElementById('out');
+
+    function applyChrome(code) {
+      const t = I18N[code] || I18N['zh-Hans'];
+      document.getElementById('title').textContent = t.title;
+      document.getElementById('prompt').textContent = t.prompt;
+      document.getElementById('btnYes').textContent = t.yes;
+      document.getElementById('btnNo').textContent = t.no;
+      document.getElementById('note').textContent = t.note;
+      document.documentElement.lang = code === 'zh-Hans' ? 'zh-Hans' : code;
+    }
+
+    LANGS.forEach((L, idx) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'lang';
+      b.textContent = (idx + 1) + ') ' + L.label;
+      b.onclick = () => {
+        selected = L;
+        [...langsEl.children].forEach(x => x.classList.remove('selected'));
+        b.classList.add('selected');
+        applyChrome(L.code);
+        const t = I18N[L.code];
+        document.getElementById('confirmPrompt').textContent = t.confirm.replace('{label}', L.label);
+        box.classList.add('show');
+        out.style.display = 'none';
+      };
+      langsEl.appendChild(b);
+    });
+
+    document.getElementById('btnNo').onclick = () => {
+      selected = null;
+      box.classList.remove('show');
+      out.style.display = 'none';
+      [...langsEl.children].forEach(x => x.classList.remove('selected'));
+      applyChrome('zh-Hans');
+    };
+
+    document.getElementById('btnYes').onclick = () => {
+      if (!selected) return;
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      const stamp = now.getFullYear() + '-' + pad(now.getMonth()+1) + '-' + pad(now.getDate()) + ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds());
+      const payload = {
+        schema: 'gspw-ui-language/v1',
+        code: selected.code,
+        label: selected.label,
+        confirmed: true,
+        confirmedAt: stamp,
+        note: 'Language must be confirmed each session (or explicitly reuse last). Unconfirmed choice must not proceed.'
+      };
+      const text = JSON.stringify(payload, null, 2);
+      out.textContent = text;
+      out.style.display = 'block';
+      const t = I18N[selected.code];
+      document.getElementById('confirmPrompt').textContent = t.saved.replace('{label}', selected.label);
+      try { navigator.clipboard.writeText(text); } catch (e) {}
+    };
+
+    applyChrome('zh-Hans');
+  </script>
+</body>
+</html>

@@ -19,6 +19,7 @@ param(
   [switch]$NewConversation,
   [switch]$WhatIf,
   [switch]$SelfTest
+  [switch]$SkipLanguageCheck
 )
 
 $ErrorActionPreference = 'Stop'
@@ -67,6 +68,26 @@ function Parse-ConsentImportFile {
   elseif ($t -match '已拒绝' -or $t -match '(?m)选择[:：]\s*(不开启|拒绝)' -or $t -match '不同意') { $action = 'Decline' }
   elseif ($t -match '已询问待选择' -or $t -match '尚未询问') { $action = 'Ask' }
   return @{ Action = $action; ConversationId = $cid; Text = $t }
+}
+
+
+# --- UI language gate (must confirm before other start steps) ---
+$localeLib = Join-Path $PSScriptRoot 'Locale.ps1'
+if ([string]::IsNullOrWhiteSpace($PSScriptRoot)) {
+  $localeLib = Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) 'Locale.ps1'
+}
+if (-not $SkipLanguageCheck -and -not $SelfTest) {
+  if (-not (Test-Path -LiteralPath $localeLib)) { throw '缺少 Locale.ps1：启动前须先选择并确认界面语言' }
+  . $localeLib
+  try {
+    $null = Assert-GspwLanguageConfirmed -ProjectRoot $ProjectRoot
+  } catch {
+    Write-Host '尚未确认界面语言。请先运行：'
+    Write-Host '  powershell -File .\scripts\Start-LanguageSelect.ps1 -Interactive'
+    Write-Host '或：powershell -File .\scripts\Start-LanguageSelect.ps1 -Select <1-5|code> -Confirm Y'
+    Write-Host '未确认前不得进入本步骤。'
+    throw
+  }
 }
 
 if ($SelfTest) {

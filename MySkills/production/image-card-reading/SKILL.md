@@ -1,4 +1,6 @@
-# SKILL: image-card-reading (G1-G3)
+﻿# SKILL: image-card-reading (G1-G3)
+
+**[简体中文](SKILL.md)** · [English](SKILL.en.md) · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md) · [日本語](SKILL.ja.md)
 
 客观描述、OCR待校对、未知身份不猜、与文本对应、初看/复读分层。
 

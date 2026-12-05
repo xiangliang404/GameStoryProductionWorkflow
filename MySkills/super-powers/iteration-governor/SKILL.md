@@ -1,5 +1,7 @@
 ﻿# SKILL: iteration-governor（迭代治理）
 
+**[简体中文](SKILL.md)** · [English](SKILL.en.md) · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md) · [日本語](SKILL.ja.md)
+
 本技能把迭代写成硬闭环，不是提醒。只用于本仓库的剧情解析与解说制作。
 
 ## 何时使用

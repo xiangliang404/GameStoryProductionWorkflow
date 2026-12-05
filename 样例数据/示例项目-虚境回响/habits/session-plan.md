@@ -1,5 +1,7 @@
 ﻿# 会话执行计划（情形 P）
 
+**[简体中文](session-plan.md)** · [English](session-plan.en.md) · [Русский](session-plan.ru.md) · [한국어](session-plan.ko.md) · [日本語](session-plan.ja.md)
+
 - 情形：P
 - 稳定名称：日常习惯与流程方案
 - 已选方案：轻量解说路径
