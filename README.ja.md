@@ -10,7 +10,7 @@
 
 Turn game plots, PVs, web pages, and screenshots into carefully sourced story commentary and scripts.
 
-現行バージョン: **V4.20**（待用户确认：表示名と流れ図）.
+現行バージョン: **V4.20**（ユーザー確認済み: 2026-12-05 15:38 Asia/Shanghai（UTC+8）; 表示名と流れ図。V4–V4.19 の確認ではない）.
 
 ## 一目でわかる流れ
 
