@@ -1,0 +1,32 @@
+{
+  "_comment": "示例数据，非真实来源",
+  "sources": [
+    {
+      "source_id": "SRC-001",
+      "title": "虚境回响 游戏本体序章（示例）",
+      "type": "game-footage",
+      "locator": "local-capture://example/prologue",
+      "obtained_at": "2026-11-01",
+      "rights_status": "fair-use-review",
+      "notes": "自录演示，发布前需人工确认"
+    },
+    {
+      "source_id": "SRC-002",
+      "title": "虚境回响 官方设定摘录页（示例）",
+      "type": "official-text",
+      "locator": "https://example.invalid/canon/prologue",
+      "obtained_at": "2026-11-02",
+      "rights_status": "allowed",
+      "notes": "虚构 URL"
+    },
+    {
+      "source_id": "SRC-003",
+      "title": "社区推演帖（示例）",
+      "type": "wiki",
+      "locator": "https://example.invalid/wiki/gatekeeper",
+      "obtained_at": "2026-11-03",
+      "rights_status": "unknown",
+      "notes": "只可支撑 INFER，不可上镜"
+    }
+  ]
+}

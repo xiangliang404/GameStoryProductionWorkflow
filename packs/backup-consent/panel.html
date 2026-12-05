@@ -1,0 +1,137 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>是否开启对话备份与日志 — GameStoryProductionWorkflow</title>
+  <style>
+    :root { color-scheme: dark; --bg:#10141c; --panel:#161c28; --card:#1b2130; --line:#2c3548; --text:#e8eaed; --muted:#9aa3b2; --accent:#4c8dff; --accent2:#2a4a7a; --warn:#e8b86d; --ok:#7dcea0; --bad:#d98989; }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); }
+    header { padding:16px 20px; border-bottom:1px solid var(--line); background:#121826; }
+    header h1 { margin:0 0 6px; font-size:18px; font-weight:600; }
+    header .meta { font-size:12px; color:var(--muted); line-height:1.6; }
+    main { max-width:860px; margin:0 auto; padding:20px; }
+    .q { font-size:16px; margin:0 0 16px; line-height:1.7; }
+    .choices { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; cursor:pointer; text-align:left; color:inherit; }
+    .card:hover { border-color:#4a5870; }
+    .card[aria-selected="true"] { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset; }
+    .card h2 { margin:0 0 8px; font-size:16px; }
+    .card p { margin:0; font-size:13px; line-height:1.6; color:#d0d6e0; }
+    .ok { color:var(--ok); }
+    .bad { color:var(--bad); }
+    footer { max-width:860px; margin:0 auto; padding:0 20px 24px; }
+    .actions { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+    .actions button { border:0; border-radius:8px; padding:8px 14px; cursor:pointer; font-size:14px; }
+    .primary { background:var(--accent); color:#0b1220; font-weight:600; }
+    .secondary { background:#2a3346; color:var(--text); }
+    textarea { width:100%; min-height:160px; margin-top:10px; background:#0e131c; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:8px; font-family:Consolas,monospace; font-size:12px; }
+    .note, .phrases { font-size:12px; color:var(--muted); line-height:1.6; }
+    .phrases { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin:12px 0; }
+    .warn { color:var(--warn); }
+    @media (max-width:700px) { .choices { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>是否开启对话备份与日志？</h1>
+    <div class="meta">情形 O · 对话备份与日志（需开启） · 默认未开启 · GameStoryProductionWorkflow V4.14<br>新手引导仍优先。完成新手引导不等于已同意备份。同意备份不等于已选方向。本面板不是 Unity/IMA 官方插件。</div>
+  </header>
+  <main>
+    <p class="q">过完新手引导（或留下跳过记录）后，每一次对话开始前都要问一次：要不要开启对话备份与日志系统？开启则备份并启动日志；不开启则不备份、不启动日志系统。未回答前不得默默开始记录。本次对话一旦作出选择，同一对话里不要每句话再问一遍。</p>
+    <div class="choices">
+      <button type="button" class="card" id="on" aria-selected="false">
+        <h2 class="ok">开启</h2>
+        <p>开始备份本次对话的使用者输入、读取的文件路径和文件名，以及解答重点关键词，并启动日志系统。记录写在项目目录里，不会随聊天窗口关闭而消失。</p>
+      </button>
+      <button type="button" class="card" id="off" aria-selected="false">
+        <h2 class="bad">不开启</h2>
+        <p>不备份，不启动日志系统。这次对话不会写入使用日志条目或关键词备份。默认就是这一项，直到你明确选择开启。</p>
+      </button>
+    </div>
+    <div class="phrases">
+      <strong>对话中也可用含义相近的话开启或关闭</strong>（不必只输入完全一样的字）：<br>
+      开启：启动备份、启动日志系统、开启备份、开启日志、打开备份、启用日志、请帮我启动备份以及启动日志系统。<br>
+      关闭：关闭备份、关闭日志系统、关闭日志、停止备份、关掉日志、不要再备份。<br>
+      「先不要开启备份」这类否定句不会被当成开启。用语开启只从该时点开始记录，不得编造或回填此前未记录的回合。
+    </div>
+  </main>
+  <footer>
+    <p class="note" id="summary">尚未选择。默认未开启。</p>
+    <div class="actions">
+      <button type="button" class="primary" id="confirm">确认选择</button>
+      <button type="button" class="secondary" id="copy">复制选择</button>
+      <button type="button" class="secondary" id="download">下载选择</button>
+    </div>
+    <textarea id="export" hidden readonly aria-label="选择结果"></textarea>
+    <p class="note">本面板不是 Unity/IMA 官方插件，也不能作为 IMA、Unity 或 Grok Bot 里的官方弹窗安装。浏览器在本地文件模式下通常不能直接写进项目目录，请复制或下载后，用 <code>Start-BackupConsent.ps1 -ImportFile</code> 导入，或直接在对话里回复「开启」或「不开启」。Grok Bot 如可用提问控件，只是协议里允许的一种呈现方式，本工作流不得只依赖该控件。使用日志不替代迭代日志。不得记密钥。不得把整章剧情正文抓进使用日志。解答重点关键词备份不是解说引用，也不能拿来定主题。</p>
+  </footer>
+  <script>
+    let choice = "";
+    const onBtn = document.getElementById("on");
+    const offBtn = document.getElementById("off");
+    const summary = document.getElementById("summary");
+    const exportBox = document.getElementById("export");
+    function select(v) {
+      choice = v;
+      onBtn.setAttribute("aria-selected", v === "enable" ? "true" : "false");
+      offBtn.setAttribute("aria-selected", v === "decline" ? "true" : "false");
+      summary.textContent = v === "enable" ? "当前选择：开启。将开始备份并启动日志系统。" : "当前选择：不开启。不备份，不启动日志系统。";
+    }
+    function buildText() {
+      const status = choice === "enable" ? "已开启" : (choice === "decline" ? "已拒绝" : "尚未询问");
+      const label = choice === "enable" ? "开启" : (choice === "decline" ? "不开启" : "尚未选择");
+      return [
+        "# 对话备份与日志同意记录",
+        "",
+        "- 情形：O",
+        "- 稳定名称：对话备份与日志（需开启）",
+        "- 当前对话标识：（导入后由脚本补写或沿用）",
+        "- 对应使用日志会话：（无）",
+        "- 状态：" + status,
+        "- 选择：" + label,
+        "- 默认：未开启",
+        "- 完成新手引导不等于已同意备份",
+        "- 同意备份不等于已选方向",
+        "- 使用日志不替代迭代日志",
+        "- 不能自动从 IMA 抓取思考",
+        "- 未回贴不得虚构思考",
+        "- 不得记密钥",
+        "- 不得把整章剧情正文抓进使用日志",
+        "- 写出 UTF-8 BOM",
+        "- 不能自动上传",
+        "- 本面板不是 Unity/IMA 官方插件",
+        "- 走完备份不等于已校对，也不等于术语已核准、章节已完整、可引用进成片、官方确认或已定主题",
+        "- 解答重点关键词备份不是解说引用，也不能拿来定主题"
+      ].join("\n");
+    }
+    function showExport() {
+      exportBox.hidden = false;
+      exportBox.value = buildText();
+    }
+    onBtn.addEventListener("click", function(){ select("enable"); });
+    offBtn.addEventListener("click", function(){ select("decline"); });
+    document.getElementById("confirm").addEventListener("click", function(){
+      if (!choice) { summary.textContent = "请先选择「开启」或「不开启」。默认未开启，未选择不得开始记录。"; return; }
+      showExport();
+      summary.textContent = (choice === "enable" ? "已确认开启。" : "已确认不开启。") + "请复制或下载后导入脚本，或在对话里回复同样的选择。本面板不是 Unity/IMA 官方插件。";
+    });
+    document.getElementById("copy").addEventListener("click", function(){
+      if (!choice) { select("decline"); }
+      showExport();
+      exportBox.select();
+      document.execCommand("copy");
+    });
+    document.getElementById("download").addEventListener("click", function(){
+      if (!choice) { summary.textContent = "请先选择「开启」或「不开启」。"; return; }
+      showExport();
+      const blob = new Blob([exportBox.value], {type:"text/markdown;charset=utf-8"});
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "对话备份同意选择.md";
+      a.click();
+    });
+  </script>
+</body>
+</html>

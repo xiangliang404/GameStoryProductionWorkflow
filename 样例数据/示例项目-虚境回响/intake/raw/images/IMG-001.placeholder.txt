@@ -1,0 +1,3 @@
+PLACEHOLDER IMAGE FILE
+This is not a real PNG. Do not claim visual analysis of pixels.
+intended_image_id: IMG-001

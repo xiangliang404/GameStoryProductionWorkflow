@@ -1,0 +1,53 @@
+{
+  "_comment": "示例声明",
+  "claims": [
+    {
+      "claim_id": "CL-001",
+      "statement": "序章中守门人自称「回响残片」",
+      "grade": "FACT",
+      "evidence_ids": [
+        "EV-001"
+      ],
+      "version_scope": "1.0.0-example",
+      "appears_in": [
+        "outline",
+        "script"
+      ]
+    },
+    {
+      "claim_id": "CL-002",
+      "statement": "官方设定中守门人职责是封印裂缝",
+      "grade": "CANON",
+      "evidence_ids": [
+        "EV-002"
+      ],
+      "version_scope": "1.0.0-example",
+      "appears_in": [
+        "outline",
+        "script"
+      ]
+    },
+    {
+      "claim_id": "CL-003",
+      "statement": "守门人可能是主角前世",
+      "grade": "INFER",
+      "evidence_ids": [
+        "EV-003"
+      ],
+      "version_scope": "community",
+      "appears_in": [
+        "script"
+      ]
+    },
+    {
+      "claim_id": "CL-004",
+      "statement": "序章节奏适合当作系列钩子",
+      "grade": "OPINION",
+      "evidence_ids": [],
+      "version_scope": "n/a",
+      "appears_in": [
+        "script"
+      ]
+    }
+  ]
+}

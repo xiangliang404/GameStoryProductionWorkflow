@@ -1,0 +1,214 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>日常习惯与流程方案 — GameStoryProductionWorkflow</title>
+  <style>
+    :root { color-scheme: dark; --bg:#10141c; --panel:#161c28; --card:#1b2130; --line:#2c3548; --text:#e8eaed; --muted:#9aa3b2; --accent:#4c8dff; --ok:#7dcea0; --warn:#e8b86d; --bad:#d98989; }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); }
+    header { padding:16px 20px; border-bottom:1px solid var(--line); background:#121826; }
+    header h1 { margin:0 0 6px; font-size:18px; font-weight:600; }
+    header .meta { font-size:12px; color:var(--muted); line-height:1.6; }
+    main { max-width:920px; margin:0 auto; padding:20px; }
+    label { display:block; font-size:13px; margin:10px 0 4px; color:#d0d6e0; }
+    input, textarea { width:100%; background:#0e131c; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:8px; font-family:inherit; font-size:13px; }
+    textarea { min-height:88px; }
+    textarea.tall { min-height:120px; }
+    .q { font-size:16px; margin:0 0 12px; line-height:1.7; }
+    .schemes { display:grid; gap:10px; margin:12px 0; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; cursor:pointer; text-align:left; color:inherit; width:100%; }
+    .card:hover { border-color:#4a5870; }
+    .card[aria-selected="true"] { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset; }
+    .card h2 { margin:0 0 6px; font-size:15px; }
+    .card p { margin:0 0 4px; font-size:12px; line-height:1.6; color:#d0d6e0; }
+    footer { max-width:920px; margin:0 auto; padding:0 20px 24px; }
+    .actions { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+    .actions button { border:0; border-radius:8px; padding:8px 14px; cursor:pointer; font-size:14px; }
+    .primary { background:var(--accent); color:#0b1220; font-weight:600; }
+    .secondary { background:#2a3346; color:var(--text); }
+    .note, .phrases { font-size:12px; color:var(--muted); line-height:1.6; }
+    .phrases { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin:12px 0; }
+    .warn { color:var(--warn); }
+    #export { width:100%; min-height:160px; margin-top:10px; background:#0e131c; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:8px; font-family:Consolas,monospace; font-size:12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>请先输入你的日常习惯与流程</h1>
+    <div class="meta">情形 P · 日常习惯与流程方案 · GameStoryProductionWorkflow V4.15<br>须先完成或跳过新手引导，并先回答是否开启对话备份（开启或拒绝都算已回答）。不要把备份询问和本表单合成一次提问。本面板不是 Unity/IMA 官方插件。不得替人定主题。</div>
+  </header>
+  <main>
+    <p class="q">先写下你平时怎么做一期视频。收到习惯后，会按工作流里已有的模块给出几个方案供你选定；你也可以选择「按我自己输入的流程执行」。未回答前不得默默选定方案。面板里的匹配只是方便预览，导入项目后以脚本重新匹配为准，脚本不得调用模型。</p>
+    <label for="habit">日常习惯与流程（常见步骤）</label>
+    <textarea id="habit" class="tall" placeholder="例如：先收材料，再记笔记，然后写口播，最后自己做引用与事实校对。"></textarea>
+    <label for="tools">常用工具（可选）</label>
+    <input id="tools" type="text" placeholder="例如：IMA、记事本、剪映">
+    <label for="folders">常用文件夹（可选，你愿意才写）</label>
+    <input id="folders" type="text" placeholder="例如：项目里的 reading/notes">
+    <label for="goal">这次的目标</label>
+    <input id="goal" type="text" placeholder="可以写得更短，也可之后再改">
+    <label for="custom">若选择「按我自己输入的流程执行」，请写下接下来的流程</label>
+    <textarea id="custom" placeholder="你自己的下一步。没有对应模块的步骤会标为人工步骤。"></textarea>
+    <div class="actions">
+      <button type="button" class="secondary" id="propose">根据习惯列出候选方案</button>
+    </div>
+    <div class="schemes" id="schemes"></div>
+    <div class="phrases">
+      <strong>对话中也可用含义相近的话</strong>（不必只输入完全一样的字）：<br>
+      登记习惯、换一个流程、按我自己的流程、使用当前流程。<br>
+      「先不要登记习惯」「不要换流程」不会被当成登记或更换。否定意图优先。<br>
+      完成习惯登记或选定方案不等于项目已就绪，不等于已看完、已校对、已发布、官方确认、章节已完整、可引用进成片、术语已核准、已定主题、已开启备份，也不等于已完成新手引导。
+    </div>
+  </main>
+  <footer>
+    <p class="note" id="summary">尚未选定。未回答前不得默默选定方案。</p>
+    <div class="actions">
+      <button type="button" class="primary" id="confirm">确认并生成文件</button>
+      <button type="button" class="secondary" id="copy">复制选择</button>
+      <button type="button" class="secondary" id="download">下载选择</button>
+    </div>
+    <textarea id="export" hidden readonly aria-label="选择结果"></textarea>
+    <p class="note">本面板不是 Unity/IMA 官方插件，也不能作为 IMA、Unity 或 Grok Bot 里的官方弹窗安装。浏览器在本地文件模式下通常不能直接写进项目目录，请复制或下载后，用 <code>Start-HabitProcess.ps1 -ImportFile</code> 导入，或在对话里回复方案名称 / 自己的流程。Grok Bot 如可用提问控件，只是协议里允许的一种呈现方式，本工作流不得只依赖该控件。不得记密钥。对话备份仍单独询问，方案不得自动开启备份。</p>
+  </footer>
+  <script>
+    const templates = [
+      { id:"light-commentary", name:"轻量解说路径", path:"材料 → 笔记 → 文案/口播 → 引用与事实校对", dirs:"剧情解说与文案", will:"材料登记、笔记、口播或解说文案起草、引用与事实校对相关步骤。", wont:"不会自动开启对话备份；不会默认启动完整站点正文整理、源头直溯或术语知识库，除非你另行选择；不会替人定主题。", keys:["写稿","口播","解说","文案","剪辑","笔记","选题","做片","视频","脚本","发布","校对"] },
+      { id:"plot-compile", name:"剧情整理与维护路径", path:"获取/下载 → 校对 → 索引 → 导出（材料区）", dirs:"站点剧情全文整理与维护；来源阅读索引", will:"材料区的获取或下载、校对台账、来源阅读索引与导出整理。", wont:"不会自动开启对话备份；不会把整理结果写成已可引用进成片；不会替人定主题。", keys:["wiki","站点","剧情整理","下载","汇编","全文","维护","上架","整理原文","网页"] },
+      { id:"research-trace", name:"考据与源头直溯路径", path:"登记依据 → 直溯对照 → 缺口标注 → 建议下一步（工作流步骤）", dirs:"设定与文化考据；源头直溯 / 创作对照检查", will:"考据与源头直溯相关步骤。缺来源须标官方依据不足或溯源缺失/待补。", wont:"不会自动开启对话备份；不会编造官方原文；不会替人定主题。", keys:["考据","溯源","对照","依据","设定","文化","出处"] },
+      { id:"workspace-glossary", name:"工作区与术语路径", path:"声明路径 → 增量读取 → 术语草稿 → 由人核准", dirs:"工作区增量读取 / 术语知识库", will:"登记声明路径后的增量读取，以及术语草稿。AI 草稿不得当作已核准。", wont:"不会自动开启对话备份；不会把草稿写成已核准或可引用进成片。", keys:["词典","术语","工作区","词库","词条"] },
+      { id:"external-handoff", name:"外部 AI 交接路径", path:"写交接指令 → 粘贴到外部 AI → 回贴结果 → 再按本流程继续", dirs:"外部 AI 工具交接", will:"生成可粘贴的交接指令与回贴记录。这不是官方插件，不能自动写回 IMA。", wont:"不会自动开启对话备份；不会替人定主题。", keys:["ima","deepseek","豆包","文心","claude","交接","外部ai"] }
+    ];
+    const customTpl = { id:"custom-process", name:"按我自己输入的流程执行", path:"按你输入的下一步执行；能映射到已有模块的会挂上，不能映射的标为人工步骤。", dirs:"按你输入的步骤映射；未映射项不假装有模块。", will:"只启动你写下的、且工作流里已有对应模块的步骤。", wont:"不会发明新能力；不会自动开启对话备份；不会替人定主题。无对应模块的步骤标「人工步骤 / 工作流暂无对应模块」。", keys:[], custom:true };
+    let proposed = [];
+    let choice = "";
+    function scoreTpl(t, src) {
+      const s = (src || "").toLowerCase();
+      let n = 0;
+      t.keys.forEach(k => { if (s.indexOf(k.toLowerCase()) >= 0) n++; });
+      return n;
+    }
+    function propose() {
+      const src = [document.getElementById("habit").value, document.getElementById("tools").value, document.getElementById("goal").value].join("\n");
+      const scored = templates.map(t => ({ t, score: scoreTpl(t, src) })).sort((a,b) => b.score - a.score);
+      const picked = [];
+      scored.forEach(row => { if (row.score > 0 && picked.length < 3) picked.push(row); });
+      if (!picked.some(p => p.t.id === "light-commentary")) {
+        const light = scored.find(p => p.t.id === "light-commentary");
+        if (light) {
+          if (picked.length >= 3) picked.pop();
+          picked.unshift(light);
+        }
+      }
+      while (picked.length < 3) {
+        const fill = scored.find(p => !picked.some(x => x.t.id === p.t.id));
+        if (!fill) break;
+        picked.push(fill);
+      }
+      proposed = picked.map(p => Object.assign({ score: p.score, weak: p.score <= 0 }, p.t));
+      proposed.push(Object.assign({ score: 0, weak: false }, customTpl));
+      renderSchemes();
+    }
+    function renderSchemes() {
+      const box = document.getElementById("schemes");
+      box.innerHTML = "";
+      proposed.forEach((s, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "card";
+        btn.setAttribute("aria-selected", s.id === choice ? "true" : "false");
+        btn.innerHTML = "<h2>" + (i+1) + ". " + s.name + (s.custom ? "（固定选项，必须保留）" : "") + "</h2>"
+          + "<p>路径：" + s.path + "</p>"
+          + "<p>对应模块：" + s.dirs + "</p>"
+          + "<p>将会启动：" + s.will + "</p>"
+          + "<p>不会启动：" + s.wont + "</p>"
+          + (s.weak ? "<p class='warn'>此项为备选，匹配较弱。</p>" : "");
+        btn.addEventListener("click", function(){ choice = s.id; renderSchemes(); summary(); });
+        box.appendChild(btn);
+      });
+    }
+    function currentScheme() { return proposed.find(s => s.id === choice); }
+    function summary() {
+      const el = document.getElementById("summary");
+      if (!choice) el.textContent = "尚未选定。未回答前不得默默选定方案。";
+      else el.textContent = "当前选择：" + (currentScheme() ? currentScheme().name : choice) + "。导入后以脚本匹配为准。不得替人定主题。";
+    }
+    function buildText() {
+      const habit = document.getElementById("habit").value.trim();
+      const tools = document.getElementById("tools").value.trim();
+      const folders = document.getElementById("folders").value.trim();
+      const goal = document.getElementById("goal").value.trim();
+      const custom = document.getElementById("custom").value.trim();
+      const s = currentScheme();
+      const status = s ? (s.custom ? "已输入自定义流程（待导入确认）" : "已选定（待导入确认）") : (habit ? "已登记待选方案" : "已询问待输入");
+      const selName = s ? s.name : "待选";
+      const lines = [
+        "# 习惯与流程选择（面板导出）",
+        "",
+        "- 情形：P",
+        "- 稳定名称：日常习惯与流程方案",
+        "- 状态：" + status,
+        "- 选择：" + selName,
+        "- 已选方案：" + selName,
+        "- 已选编号：" + (s ? s.id : ""),
+        "- 目标：" + (goal || "待补"),
+        "- 常用工具：" + (tools || "（未提供）"),
+        "- 常用文件夹：" + (folders || "（未提供）"),
+        "- 本面板不是 Unity/IMA 官方插件",
+        "- 不得替人定主题",
+        "- 未回答前不得默默选定方案",
+        "- 对话备份与日志仍单独询问，方案不得自动开启备份",
+        "- 完成习惯登记或选定方案不等于项目已就绪，不等于已看完，不等于已校对，不等于已发布，不等于官方确认，不等于章节已完整，不等于可引用进成片，不等于术语已核准，不等于已定主题，不等于已开启备份，也不等于已完成新手引导。",
+        "- 不得发明工作流里不存在的能力。无对应模块的步骤标「人工步骤 / 工作流暂无对应模块」。",
+        "",
+        "## 日常习惯与流程",
+        "",
+        habit || "（尚未登记）",
+        "",
+        "## 自己输入的流程",
+        "",
+        custom || "（无）"
+      ];
+      return lines.join("\n");
+    }
+    function showExport() {
+      document.getElementById("export").hidden = false;
+      document.getElementById("export").value = buildText();
+    }
+    document.getElementById("propose").addEventListener("click", function(){
+      if (!document.getElementById("habit").value.trim()) {
+        document.getElementById("summary").textContent = "请先输入你的日常习惯与流程。";
+        return;
+      }
+      propose();
+      summary();
+    });
+    document.getElementById("confirm").addEventListener("click", function(){
+      if (!document.getElementById("habit").value.trim() && !choice) {
+        document.getElementById("summary").textContent = "请先输入你的日常习惯与流程。未回答前不得默默选定方案。";
+        return;
+      }
+      if (choice === "custom-process" && !document.getElementById("custom").value.trim()) {
+        document.getElementById("summary").textContent = "你选择「按我自己输入的流程执行」，请先写下接下来的流程。";
+        return;
+      }
+      showExport();
+      document.getElementById("summary").textContent = "已生成选择文件。请复制或下载后导入脚本。本面板不是 Unity/IMA 官方插件。不得替人定主题。";
+    });
+    document.getElementById("copy").addEventListener("click", function(){
+      showExport();
+      document.getElementById("export").select();
+      document.execCommand("copy");
+    });
+    document.getElementById("download").addEventListener("click", function(){
+      showExport();
+      const blob = new Blob([document.getElementById("export").value], {type:"text/markdown;charset=utf-8"});
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "习惯与流程选择.md";
+      a.click();
+    });
+  </script>
+</body>
+</html>

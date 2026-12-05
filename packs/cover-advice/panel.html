@@ -1,0 +1,99 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>文案反查与封面建议</title>
+<style>
+:root { color-scheme: dark; --bg:#10141c; --panel:#161c28; --card:#1b2130; --line:#2c3548; --text:#e8eaed; --muted:#9aa3b2; --accent:#4c8dff; --warn:#f0b429; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background:var(--bg); color:var(--text); }
+main { max-width:860px; margin:0 auto; padding:20px 16px 40px; }
+h1 { font-size:22px; margin:0 0 8px; }
+h2 { font-size:16px; margin:0 0 8px; }
+.sub { color:var(--muted); font-size:14px; line-height:1.55; margin:0 0 16px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:0 0 12px; }
+.warn { color:var(--warn); font-size:13px; line-height:1.5; white-space:pre-wrap; }
+label { display:block; font-size:13px; color:var(--muted); margin:10px 0 4px; }
+input, textarea, select { width:100%; background:#0e131c; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font:inherit; }
+textarea { min-height:90px; }
+.row { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+button { border:1px solid var(--line); background:#121722; color:var(--text); border-radius:8px; padding:8px 12px; cursor:pointer; }
+button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+pre { white-space:pre-wrap; background:#0e131c; border:1px solid var(--line); border-radius:8px; padding:10px; font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>文案反查与封面建议</h1>
+  <p class="sub">情形 S。稳定名称：文案反查与封面建议。这不是每次启动都要问的步骤。本面板不是 Unity/IMA 官方插件。不得替人定主题。封面建议是包装建议，不是主题决定。不得编造官方原文。不得编造角色形象或官方配色。证据不足标未确认或待补。完成封面建议不等于已校对，也不等于可引用进成片，更不等于已制作封面。工作流不剪辑、不导出成品封面。</p>
+  <div class="card warn">脚本只生成清单与骨架，不会上网，也不会调用模型。上网核对由读完工作流的 AI 按协议执行；未真正打开网页不得声称已核对。热度只记录实际看到的公开可见指标。用户画像未确认时不得从刻板印象推断用户画像。不得绕过登录墙。</div>
+  <div class="card">
+    <h2>登记命令</h2>
+    <label>模式</label>
+    <select id="mode">
+      <option value="CopyReverse">文案反查封面建议</option>
+      <option value="CoverCompare">多版封面对照建议</option>
+      <option value="Both">两种模式一起</option>
+    </select>
+    <label>已写好的视频文案文件（模式一；也可在对话里粘贴文案）</label>
+    <input id="copyFile" placeholder="例如 D:\\稿\\本期口播草稿.md" />
+    <label>封面图片文件夹（模式二，多版封面）</label>
+    <input id="coverDir" placeholder="例如 D:\\稿\\封面候选" />
+    <label>本期视频目标关键字（模式二）</label>
+    <input id="keywords" placeholder="例如：廊钟 夜修（请用你的真实关键字）" />
+    <label>批次号（可空，脚本可自动生成）</label>
+    <input id="batchId" placeholder="CA-001" />
+    <label>补充提示（可选）</label>
+    <textarea id="hints" placeholder="例如：已知公开 Wiki 站名待补；不要编造配色"></textarea>
+    <div class="row">
+      <button class="primary" id="copyCmd">复制登记命令</button>
+      <button id="copyPhrase1">复制「文案反查封面建议」用语</button>
+      <button id="copyPhrase2">复制「多版封面对照建议」用语</button>
+    </div>
+    <label>生成的命令 / 用语</label>
+    <pre id="out"></pre>
+  </div>
+  <div class="card">
+    <p class="sub">浏览器在本地文件模式下通常不能直接写进项目目录。请复制命令到终端运行 `Register-CoverAdviceBatch.ps1`，或在对话里回复稳定用语，再把建议字段补全。多候选时停下请人选定（NEED_CONFIRM）。不得默默选定成片封面。</p>
+  </div>
+</main>
+<script>
+const out = document.getElementById('out');
+function buildCmd(){
+  const mode = document.getElementById('mode').value;
+  const copyFile = document.getElementById('copyFile').value.trim();
+  const coverDir = document.getElementById('coverDir').value.trim();
+  const keywords = document.getElementById('keywords').value.trim();
+  const batch = document.getElementById('batchId').value.trim();
+  let cmd = 'powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\Register-CoverAdviceBatch.ps1 -ProjectRoot . -Mode "' + mode + '"';
+  if(copyFile) cmd += ' -CopyFile "' + copyFile + '"';
+  if(coverDir) cmd += ' -CoverDir "' + coverDir + '"';
+  if(keywords) cmd += ' -Keywords "' + keywords + '"';
+  if(batch) cmd += ' -BatchId "' + batch + '"';
+  cmd += '\n\n提示：' + (document.getElementById('hints').value.trim() || '（无）');
+  cmd += '\n\n规则：文案反查与封面建议。不得编造官方原文。不得编造角色形象或官方配色。证据不足标未确认或待补。热度只记录实际看到的公开可见指标。本面板不是 Unity/IMA 官方插件。工作流不剪辑、不导出成品封面。';
+  out.textContent = cmd.replace(/\\n/g, '\n');
+}
+document.getElementById('copyCmd').onclick = async () => {
+  buildCmd();
+  try { await navigator.clipboard.writeText(out.textContent); } catch(e) {}
+};
+document.getElementById('copyPhrase1').onclick = async () => {
+  const t = '文案反查封面建议\n不得替人定主题。封面建议是包装建议，不是主题决定。不得编造官方原文。不得编造角色形象或官方配色。证据不足标未确认或待补。完成封面建议不等于已校对，也不等于已制作封面。本面板不是 Unity/IMA 官方插件。';
+  out.textContent = t.replace(/\\n/g, '\n');
+  try { await navigator.clipboard.writeText(out.textContent); } catch(e) {}
+};
+document.getElementById('copyPhrase2').onclick = async () => {
+  const t = '多版封面对照建议\n不得替人定主题。不得默默选定成片封面。热度只记录实际看到的公开可见指标。用户画像未确认时不得从刻板印象推断用户画像。完成封面建议不等于已制作封面。本面板不是 Unity/IMA 官方插件。';
+  out.textContent = t.replace(/\\n/g, '\n');
+  try { await navigator.clipboard.writeText(out.textContent); } catch(e) {}
+};
+['mode','copyFile','coverDir','keywords','batchId','hints'].forEach(id => {
+  document.getElementById(id).addEventListener('input', buildCmd);
+  document.getElementById(id).addEventListener('change', buildCmd);
+});
+buildCmd();
+</script>
+</body>
+</html>

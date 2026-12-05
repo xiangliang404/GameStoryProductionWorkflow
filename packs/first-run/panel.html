@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>新手引导 — GameStoryProductionWorkflow</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #10141c; color: #e8eaed;
+      display: flex; align-items: center; justify-content: center;
+      padding: 32px 16px;
+    }
+    .card {
+      width: min(680px, 100%);
+      background: #1b2130;
+      border: 1px solid #2c3548;
+      border-radius: 16px;
+      padding: 28px 28px 22px;
+      box-shadow: 0 24px 64px rgba(0,0,0,.4);
+    }
+    .tag { font-size: 12px; color: #9aa3b2; letter-spacing: .08em; }
+    h1 { margin: 8px 0 12px; font-size: 24px; }
+    p { margin: 0 0 12px; line-height: 1.65; color: #d0d6e0; }
+    .quest {
+      background: #121722; border: 1px solid #2c3548; border-radius: 10px;
+      padding: 12px 14px; margin: 16px 0; font-size: 14px; line-height: 1.6;
+    }
+    .note { font-size: 13px; color: #9aa3b2; }
+    .brand { margin-top: 16px; font-size: 11px; color: #6b7280; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="tag">第一次导入</div>
+    <h1>新手引导</h1>
+    <p>欢迎。这份工作流帮你整理游戏剧情材料，并认真做解说；需要时也可以汇编准备上传的正文。判断主题的是你，AI 只是助手。</p>
+    <div class="quest">
+      <strong>第一关（只用虚构样例）：</strong>
+      打开「虚境回响」样例，或在仓库里运行 <code>Start-FirstRunGuide.ps1 -SelfTest</code>。先不要分析真实作品。
+    </div>
+    <p class="note">请同时打开仓库根目录的 <code>新手引导.md</code> 阅读全文。走完引导不等于项目已就绪。之后请回到 <code>启动工作流.md</code>。</p>
+    <p class="brand">GameStoryProductionWorkflow · 本面板不是任何第三方产品的官方界面</p>
+  </div>
+</body>
+</html>

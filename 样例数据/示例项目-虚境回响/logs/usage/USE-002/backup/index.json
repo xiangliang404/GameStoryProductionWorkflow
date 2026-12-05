@@ -1,0 +1,10 @@
+﻿{
+  "version": "V4.14",
+  "case": "情形 O",
+  "SessionId": "USE-002",
+  "items": [
+    {"EntryId": "UL-001", "time": "2026-11-26 20:41:00 Asia/Shanghai", "type": "Question", "keywords": "门廊风铃；来源索引；虚境回响"},
+    {"EntryId": "UL-002", "time": "2026-11-26 20:42:00 Asia/Shanghai", "type": "Result", "keywords": "情形 J；选段不得冒充全文；来源阅读索引"},
+    {"EntryId": "UL-003", "time": "2026-11-26 20:43:00 Asia/Shanghai", "type": "Action", "keywords": "未提取/待补"}
+  ]
+}

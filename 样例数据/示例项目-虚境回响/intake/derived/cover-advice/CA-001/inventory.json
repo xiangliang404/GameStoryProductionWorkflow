@@ -1,0 +1,41 @@
+﻿{
+  "case": "情形 S",
+  "stable_name": "文案反查与封面建议",
+  "mode": "Both",
+  "mode_label": "文案反查封面建议；多版封面对照建议",
+  "batch_id": "CA-001",
+  "copy_file": "intake/derived/cover-advice/CA-001/registered-copy.md",
+  "cover_dir": "intake/raw/images/demo-covers",
+  "keywords": "廊钟夜修、门廊风铃",
+  "generated_at": "2026-12-04 19:40:00",
+  "timezone": "Asia/Shanghai",
+  "script_browses": false,
+  "script_calls_llm": false,
+  "note": "虚构教学样例。字段多为待补。未真实上网。不得编造官方原文。不得编造角色形象或官方配色。热度只记录实际看到的公开可见指标。工作流不剪辑、不导出成品封面。",
+  "covers": [
+    {
+      "index": 1,
+      "record_id": "COV-001",
+      "version_id": "V1",
+      "file_name": "demo-cover-v1-bell.png",
+      "full_path": "intake/raw/images/demo-covers/demo-cover-v1-bell.png",
+      "relative": "demo-cover-v1-bell.png",
+      "extension": ".png",
+      "byte_size": 0,
+      "sha256": "待补",
+      "mtime": "待补"
+    },
+    {
+      "index": 2,
+      "record_id": "COV-002",
+      "version_id": "V2",
+      "file_name": "demo-cover-v2-porch.png",
+      "full_path": "intake/raw/images/demo-covers/demo-cover-v2-porch.png",
+      "relative": "demo-cover-v2-porch.png",
+      "extension": ".png",
+      "byte_size": 0,
+      "sha256": "待补",
+      "mtime": "待补"
+    }
+  ]
+}

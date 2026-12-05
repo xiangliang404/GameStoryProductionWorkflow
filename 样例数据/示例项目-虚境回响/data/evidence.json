@@ -1,0 +1,29 @@
+{
+  "_comment": "示例证据",
+  "evidence": [
+    {
+      "evidence_id": "EV-001",
+      "source_id": "SRC-001",
+      "locator": "prologue@00:03:12",
+      "description": "守门人自称为「回响残片」",
+      "game_version": "1.0.0-example",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "EV-002",
+      "source_id": "SRC-002",
+      "locator": "canon/prologue#gatekeeper",
+      "description": "官方文本定义守门人职责为封印裂缝",
+      "game_version": "1.0.0-example",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "EV-003",
+      "source_id": "SRC-003",
+      "locator": "wiki#theory",
+      "description": "社区推测守门人即主角前世",
+      "game_version": "n/a",
+      "confidence": "low"
+    }
+  ]
+}

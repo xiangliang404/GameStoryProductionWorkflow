@@ -1,0 +1,73 @@
+﻿{
+  "version": "V4.13",
+  "updated": "2026-11-26T20:30:00",
+  "counts": {
+    "approved": 4,
+    "ai_draft": 2,
+    "awaiting_human_correction": 0,
+    "retired": 0,
+    "other": 0
+  },
+  "entries": [
+    {
+      "term_id": "TN-001",
+      "canonical": "虚境回响",
+      "aliases": "",
+      "category": "概念",
+      "status": "approved",
+      "last_editor": "human",
+      "evidence": "00-project-fingerprint.md；knowledge/workspace-demo/名词清单.md #3",
+      "path": "entries/TN-001.md"
+    },
+    {
+      "term_id": "TN-002",
+      "canonical": "回声湾",
+      "aliases": "",
+      "category": "地点",
+      "status": "approved",
+      "last_editor": "human",
+      "evidence": "knowledge/workspace-demo/设定摘记.md #3；地点短记.md #3",
+      "path": "entries/TN-002.md"
+    },
+    {
+      "term_id": "TN-003",
+      "canonical": "残响匣",
+      "aliases": "",
+      "category": "物品",
+      "status": "AI draft",
+      "last_editor": "AI",
+      "evidence": "knowledge/workspace-demo/设定摘记.md #7",
+      "path": "entries/TN-003.md"
+    },
+    {
+      "term_id": "TN-004",
+      "canonical": "青庭守铃",
+      "aliases": "守铃；廊钟",
+      "category": "组织",
+      "status": "approved",
+      "last_editor": "human",
+      "evidence": "intake/derived/text/虚境回响-序章.clean.txt",
+      "path": "entries/TN-004.md"
+    },
+    {
+      "term_id": "TN-005",
+      "canonical": "残响工坊",
+      "aliases": "钟室；廊钟",
+      "category": "地点",
+      "status": "approved",
+      "last_editor": "human",
+      "evidence": "intake/derived/text/虚境回响-序章.clean.txt",
+      "path": "entries/TN-005.md"
+    },
+    {
+      "term_id": "TN-006",
+      "canonical": "夜潮私社",
+      "aliases": "廊钟传闻",
+      "category": "组织",
+      "status": "AI draft",
+      "last_editor": "AI",
+      "evidence": "来源缺失/待补",
+      "path": "entries/TN-006.md"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>按记忆检索、打分、再请你确认</title>
+  <style>
+    body { font-family: "Source Han Sans SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; margin: 0; background: #f6f1e7; color: #1d1a16; }
+    main { max-width: 860px; margin: 0 auto; padding: 24px 20px 48px; }
+    h1 { font-size: 1.45rem; margin: 0 0 8px; }
+    .sub { color: #5a5348; margin-bottom: 16px; }
+    section { background: #fffaf3; border: 1px solid #e4d8c4; border-radius: 12px; padding: 16px 18px; margin: 0 0 16px; }
+    label { display: block; font-weight: 600; margin: 8px 0 6px; }
+    textarea, input[type="text"] { width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #cbbda6; border-radius: 8px; font: inherit; }
+    textarea { min-height: 90px; }
+    button { font: inherit; padding: 8px 14px; margin: 8px 8px 0 0; border-radius: 8px; border: 1px solid #8a7048; background: #efe0c6; cursor: pointer; }
+    button.secondary { background: #f3eee6; border-color: #cbbda6; }
+    .note, .warn { font-size: .92rem; line-height: 1.55; }
+    .warn { color: #7a3b16; }
+    pre { white-space: pre-wrap; background: #f3eee6; padding: 12px; border-radius: 8px; overflow: auto; }
+    ul { margin: 8px 0; padding-left: 1.2rem; }
+    .foot { font-size: .85rem; color: #5a5348; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>按记忆检索、打分、再请你确认</h1>
+    <p class="sub">情形 Q。按需使用的考据检索，不是每次启动都要问的步骤。本面板不是 Unity/IMA 官方插件。</p>
+
+    <section>
+      <p class="note">脚本只做收集、清理、别名扩展、模糊匹配与打分，不调用模型，不得假装理解剧情。不得编造官方原文。不得把模糊联想升级成官方设定。未核准草稿会标成「草稿候选」。完成检索不等于已校对，也不等于可引用进成片，更不等于已定主题。</p>
+      <p class="warn">浏览器在本地文件模式下通常不能直接写进项目目录。请复制下方导入文本或命令，用 <code>-ImportFile</code> 导入，或在对话里回复候选名称。短摘录只用于定位，不得整段复制对白或歌词当作解说引用。</p>
+    </section>
+
+    <section>
+      <label for="query">你记得的近句，或情景 / 俗称</label>
+      <textarea id="query" placeholder="例如：大概记得的一句，可能差几个字；或只记得一个俗称"></textarea>
+      <label for="pick">若已有候选，填写要选定的名称、路径或次序</label>
+      <input id="pick" type="text" placeholder="选定名称或 1">
+      <div>
+        <button type="button" id="btnSearch">生成检索命令</button>
+        <button type="button" id="btnPick" class="secondary">生成选定命令</button>
+        <button type="button" id="btnReuse" class="secondary">使用上次选定</button>
+        <button type="button" id="btnChange" class="secondary">换一个查询</button>
+      </div>
+    </section>
+
+    <section>
+      <label>导入文本 / 命令（请复制后在仓库根目录运行，或保存为文件再 -ImportFile）</label>
+      <pre id="out">选定：
+（尚未填写）
+
+说明：完成检索不等于已校对，也不等于可引用进成片。不得编造官方原文。建议下一步：打开命中文件，再用来源阅读索引与源头直溯核对。这些是工作流步骤，不是解读主题。</pre>
+    </section>
+
+    <section class="foot">
+      <ul>
+        <li>一条明显领先会优先给出；好几份都像时会停下来列给你选。</li>
+        <li>本地未命中时，可能没有独立页面，或还没进库，不会把它写成内容不存在的报错。</li>
+        <li>可选站点搜索只拉未确认的标题候选，不能当成原文。</li>
+        <li>运行检索不得自动启动使用日志会话。</li>
+        <li>本面板不是 Unity/IMA 官方插件。这不是 IMA、Unity 或 Grok Bot 的官方弹窗。</li>
+      </ul>
+    </section>
+  </main>
+  <script>
+    function cmd(extra) {
+      var q = document.getElementById('query').value.trim();
+      var p = document.getElementById('pick').value.trim();
+      var lines = [];
+      lines.push('选定：' + (p || '（尚未填写）'));
+      lines.push('');
+      lines.push('powershell -ExecutionPolicy Bypass -File .\\scripts\\Search-PlotText.ps1 -ProjectRoot \"<你的片子目录>\" ' + extra);
+      if (q && extra.indexOf('-Select') < 0 && extra.indexOf('-ReuseLast') < 0) {
+        lines[lines.length - 1] += ' -Query \"' + q.replace(/"/g, '\"') + '\"';
+      }
+      if (p && extra.indexOf('-Select') >= 0) {
+        lines[lines.length - 1] += ' -Select \"' + p.replace(/"/g, '\"') + '\"';
+      }
+      lines.push('');
+      lines.push('完成检索不等于已校对，也不等于可引用进成片。不得编造官方原文。建议下一步：打开命中文件，再用来源阅读索引与源头直溯核对。这些是工作流步骤，不是解读主题。本面板不是 Unity/IMA 官方插件。');
+      document.getElementById('out').textContent = lines.join('\n');
+    }
+    document.getElementById('btnSearch').onclick = function () { cmd(''); };
+    document.getElementById('btnPick').onclick = function () { cmd('-Select'); };
+    document.getElementById('btnReuse').onclick = function () { cmd('-ReuseLast'); };
+    document.getElementById('btnChange').onclick = function () { cmd('-Change'); };
+  </script>
+</body>
+</html>

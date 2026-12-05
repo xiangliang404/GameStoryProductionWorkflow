@@ -1,0 +1,10 @@
+﻿{
+  "version": "V4.13",
+  "workspaces": [
+    {
+      "WorkspaceId": "WS-001",
+      "DeclaredPath": "knowledge/workspace-demo",
+      "Status": "read-new=3; pending-left=0"
+    }
+  ]
+}

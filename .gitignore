@@ -1,0 +1,27 @@
+# Personal session logs and backup consent — do not publish
+/logs/
+
+# Local validation transcripts may contain machine paths
+/验证记录/
+
+# Python / tooling
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Secrets and local env
+.env
+.env.*
+*.pem
+*.key
+
+# OS / editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vs/
+.idea/
+*.swp
+*~

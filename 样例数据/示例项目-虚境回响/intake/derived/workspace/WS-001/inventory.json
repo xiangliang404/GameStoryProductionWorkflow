@@ -1,0 +1,34 @@
+﻿{
+  "WorkspaceId": "WS-001",
+  "DeclaredRoot": "knowledge/workspace-demo",
+  "Updated": "2026-11-26T20:30:00",
+  "files": [
+    {
+      "RecordId": "RF-001",
+      "RelativePath": "设定摘记.md",
+      "Size": 237,
+      "Hash": "FBDD05343BD7B07A122321740AE84D7E970735138072F1BFC4FBD7B578BBB531",
+      "Status": "read",
+      "Reason": "sample-read",
+      "EncodingStatus": "utf-8-bom"
+    },
+    {
+      "RecordId": "RF-002",
+      "RelativePath": "名词清单.md",
+      "Size": 112,
+      "Hash": "28E84B872E339101F944259C617FC279D3A7620A70EE15A32896A0361C6FD44F",
+      "Status": "read",
+      "Reason": "sample-read",
+      "EncodingStatus": "utf-8-bom"
+    },
+    {
+      "RecordId": "RF-003",
+      "RelativePath": "地点短记.md",
+      "Size": 158,
+      "Hash": "175B0488BE9CA1BAF5C934214C1B106E66D989905F481786E0CF4CD5AF668180",
+      "Status": "read",
+      "Reason": "sample-read",
+      "EncodingStatus": "utf-8-bom"
+    }
+  ]
+}

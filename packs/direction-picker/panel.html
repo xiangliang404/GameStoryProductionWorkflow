@@ -1,0 +1,382 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>选择本次使用方向 — GameStoryProductionWorkflow</title>
+  <style>
+    :root { color-scheme: dark; --bg:#10141c; --panel:#161c28; --card:#1b2130; --line:#2c3548; --text:#e8eaed; --muted:#9aa3b2; --accent:#4c8dff; --accent2:#2a4a7a; --warn:#e8b86d; --ok:#7dcea0; }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); }
+    .app { display:flex; flex-direction:column; min-height:100vh; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px 20px; border-bottom:1px solid var(--line); background:#121826; }
+    header h1 { margin:0; font-size:18px; font-weight:600; }
+    header .meta { font-size:12px; color:var(--muted); }
+    .layout { display:grid; grid-template-columns:220px 1fr; flex:1; min-height:0; }
+    nav { border-right:1px solid var(--line); background:var(--panel); padding:16px 12px; }
+    nav h2 { margin:0 0 10px; font-size:12px; color:var(--muted); font-weight:600; letter-spacing:.06em; }
+    nav button { display:block; width:100%; text-align:left; border:0; background:transparent; color:var(--text); padding:8px 10px; border-radius:8px; cursor:pointer; font-size:14px; }
+    nav button:hover, nav button[aria-current="true"] { background:var(--accent2); }
+    main { display:flex; flex-direction:column; min-width:0; }
+    .toolbar { display:flex; gap:12px; align-items:center; padding:14px 20px 8px; }
+    .toolbar input { flex:1; background:#121722; border:1px solid var(--line); color:var(--text); border-radius:8px; padding:8px 12px; font-size:14px; }
+    .mode { display:flex; gap:6px; }
+    .mode button { border:1px solid var(--line); background:#121722; color:var(--text); border-radius:8px; padding:6px 10px; cursor:pointer; font-size:13px; }
+    .mode button[aria-pressed="true"] { border-color:var(--accent); background:var(--accent2); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:12px; padding:8px 20px 20px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; cursor:pointer; text-align:left; color:inherit; }
+    .card:hover { border-color:#4a5870; }
+    .card[aria-selected="true"] { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset; }
+    .card h3 { margin:0 0 6px; font-size:16px; }
+    .card .tracks { font-size:12px; color:var(--accent); margin:0 0 8px; }
+    .card p { margin:0; font-size:13px; line-height:1.55; color:#d0d6e0; }
+    footer { border-top:1px solid var(--line); background:#121826; padding:12px 20px 16px; }
+    .warn { color:var(--warn); font-size:13px; margin:0 0 8px; line-height:1.5; white-space:pre-wrap; }
+    .selected { font-size:13px; color:var(--muted); margin:0 0 10px; }
+    .actions { display:flex; flex-wrap:wrap; gap:8px; }
+    .actions button { border:0; border-radius:8px; padding:8px 14px; cursor:pointer; font-size:14px; }
+    .primary { background:var(--accent); color:#0b1220; font-weight:600; }
+    .secondary { background:#2a3346; color:var(--text); }
+    textarea { width:100%; min-height:120px; margin-top:10px; background:#0e131c; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:8px; font-family:Consolas,monospace; font-size:12px; }
+    .note { font-size:12px; color:var(--muted); margin-top:8px; line-height:1.5; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>选择本次使用方向</h1>
+        <div class="meta">情形 L · 读完后先选方向再开始 · 不得替人定主题 · 新手引导仍优先</div>
+      </div>
+      <div class="meta">GameStoryProductionWorkflow V4.15</div>
+    </header>
+    <div class="layout">
+      <nav id="cats" aria-label="方向分类"></nav>
+      <main>
+        <div class="toolbar">
+          <input id="search" type="search" placeholder="搜索方向名称或说明" aria-label="搜索">
+          <div class="mode" role="group" aria-label="选择模式">
+            <button type="button" id="mode-single" aria-pressed="false">单选</button>
+            <button type="button" id="mode-multi" aria-pressed="true">多选</button>
+          </div>
+        </div>
+        <div class="grid" id="grid"></div>
+      </main>
+    </div>
+    <footer>
+      <p class="selected" id="summary">尚未选择方向</p>
+      <p class="warn" id="warn" hidden></p>
+      <div class="actions">
+        <button type="button" class="primary" id="confirm">确认并开始工作</button>
+        <button type="button" class="secondary" id="copy">复制选择</button>
+        <button type="button" class="secondary" id="download">下载选择</button>
+      </div>
+      <textarea id="export" hidden readonly aria-label="选择结果"></textarea>
+      <p class="note">本面板不是 Unity/IMA 官方插件。多选不放开解说引用禁令：解说不得整段复制对白作引用；原文整理走材料区情形 I。浏览器在本地文件模式下通常不能直接写进项目目录，请复制或下载后，用 Start-DirectionPicker.ps1 -ImportFile 导入，或直接在对话里回复方向名。已有当前方向时，不必每句话都重新打开本面板。</p>
+    </footer>
+  </div>
+  <script type="application/json" id="catalog">{
+  "version": "V4.15",
+  "case": "情形 L",
+  "title": "选择本次使用方向",
+  "rules": [
+    "读完后先选方向再开始",
+    "不得替人定主题",
+    "新手引导仍优先",
+    "完成新手引导不等于项目已就绪，也不等于已选方向",
+    "多选不放开解说引用禁令",
+    "面板不是 Unity/IMA 官方插件"
+  ],
+  "categories": [
+    {
+      "id": "all",
+      "name": "全部"
+    },
+    {
+      "id": "interpret",
+      "name": "解说与解读"
+    },
+    {
+      "id": "materials",
+      "name": "素材与站点"
+    },
+    {
+      "id": "tools",
+      "name": "工具与维护"
+    }
+  ],
+  "directions": [
+    {
+      "id": "commentary",
+      "name": "剧情解说与文案",
+      "category": "解说与解读",
+      "summary": "走意义发现 R 轨与解说交付 P 轨，按已接入材料写任务卡与解说文案。",
+      "tracks": "情形 A/B/C/E → I 接入 → R 意义发现 → P 解说交付",
+      "next": "登记材料与声明范围，写任务卡（不得写死主题），再做初看笔记。建议的下一步是工作流步骤，不是解读主题。"
+    },
+    {
+      "id": "pv-audiovisual",
+      "name": "PV / 视听解读",
+      "category": "解说与解读",
+      "summary": "走 PV / 视听 V 轨，登记视频并核对画面文字，禁止假装已看。",
+      "tracks": "情形 A → I 接入 → V 视听解读；需要时同时走画面剧情文字提取",
+      "next": "登记 PV 或剧情视频，填写操作卡，声明分析方式。禁止把未观看写成已看完。建议的下一步是工作流步骤，不是解读主题。"
+    },
+    {
+      "id": "lore-research",
+      "name": "设定与文化考据",
+      "category": "解说与解读",
+      "summary": "走定向研究：列出待考据问题与已有来源，由人判断，不自动下结论。",
+      "tracks": "R 轨定向研究；来源必须可追溯",
+      "next": "列出待考据问题、已有来源与缺口，等人确认材料后再检索或回证。不得替人定主题，也不把未核验说法写成 canon。"
+    },
+    {
+      "id": "source-trace",
+      "name": "源头直溯 / 创作对照检查",
+      "category": "解说与解读",
+      "summary": "上传作品依据、考据与视频文案后，对照已有官方设定、剧情线索、意义倾向、现实文化与可能的网络梗做符合性检查并给出建议。",
+      "tracks": "情形 M 源头直溯；复用已有来源台账、证据台账、来源阅读索引与 R4 知识卡",
+      "next": "登记已上传的作品依据、考据或视频文案，运行源头直溯。缺官方或剧情来源时标「官方依据不足」或「溯源缺失/待补」，禁止编造官方原文。不得替人定主题。走完溯源不等于项目已就绪，也不等于可引用进成片。"
+    },
+    {
+      "id": "site-fulltext",
+      "name": "站点剧情全文整理与维护",
+      "category": "素材与站点",
+      "summary": "在材料区整理、下载或汇编声明范围内的剧情正文，供站点维护，不能自动上传。",
+      "tracks": "情形 H 全文汇编；情形 I 原文整理选项（整章下载与维护）",
+      "next": "声明范围与页清单，再下载或汇编到材料区并留下完整性台账。走完下载不等于已校对完整。不能自动上传。原文整理走材料区情形 I。"
+    },
+    {
+      "id": "source-index",
+      "name": "来源阅读索引",
+      "category": "素材与站点",
+      "summary": "建立一条 Wiki 链接对应一段 Markdown 节选的对照阅读索引。",
+      "tracks": "情形 J 来源阅读索引",
+      "next": "按来源建立「一条链接对应一段节选」的索引。走完提取不等于已校对。这些节选不得再整段贴进口播稿当成引用。"
+    },
+    {
+      "id": "excerpt-notes",
+      "name": "选段截图转写记笔记",
+      "category": "素材与站点",
+      "summary": "由人点选截图后转写记笔记；不必截每一页，选段不得冒充全文。",
+      "tracks": "情形 F 选段截图转写记笔记",
+      "next": "由人点选要转写的截图，再登记与转写。选出哪些段只能由人决定。选段不得标成该章已完整获取。"
+    },
+    {
+      "id": "external-handoff",
+      "name": "外部 AI 工具交接",
+      "category": "工具与维护",
+      "summary": "生成可粘贴的交接指令，交给 IMA / DeepSeek / 豆包 / 文心等，再由你回贴。",
+      "tracks": "情形 G 外部 AI 指令交接",
+      "next": "生成交接指令并打开本地面板或复制指令。这不是官方插件，不能自动写回 IMA。结果由你回贴后才能记入手续。"
+    },
+    {
+      "id": "workflow-maintain",
+      "name": "仅维护/校验工作流本身",
+      "category": "工具与维护",
+      "summary": "只维护或校验工作流、使用日志与文档，不开始剧情解读。",
+      "tracks": "情形 K 使用日志；Validate-Workflow 校验",
+      "next": "运行校验或维护使用日志与文档。若只选此项，不得开始剧情解读，也不得替人定主题。"
+    },
+    {
+      "id": "workspace-glossary",
+      "name": "工作区增量读取 / 术语知识库",
+      "category": "素材与站点",
+      "summary": "登记使用者声明的本地路径或工作区并分批读取，建立可修订的术语词典，供后续解读加载已核准知识。",
+      "tracks": "情形 N 工作区增量读取与术语知识库",
+      "next": "登记声明路径并运行工作区增量读取，再建或更新术语知识库。只读取使用者声明的路径。走完读取不等于已核准，也不等于可引用进成片。AI 草稿不得当作已核准。后续解读必须加载已核准术语。不得替人定主题。不得编造官方原文。"
+    },
+    {
+      "id": "conversation-backup",
+      "name": "对话备份与日志（需开启）",
+      "category": "工具与维护",
+      "summary": "过完新手引导后，在每次对话开始前询问是否开启对话备份与日志；默认未开启。开启后按时间保存本次输入、读取的文件路径和文件名，以及解答重点关键词。",
+      "tracks": "情形 O 对话备份与日志（需开启）；扩展情形 K 使用日志，需先同意",
+      "next": "先完成或跳过新手引导并留下记录，再在对话开始时选择是否开启备份与日志。默认未开启。同意备份不等于已选方向。使用日志不替代迭代日志。本面板不是 Unity/IMA 官方插件。"
+    },
+    {
+      "id": "habit-process",
+      "name": "日常习惯与流程方案",
+      "category": "工具与维护",
+      "summary": "过完新手引导并回答是否备份之后，先输入日常习惯与流程，再从候选方案或自己输入的流程中选定，并按该选择与目标执行后续步骤。",
+      "tracks": "情形 P 日常习惯与流程方案",
+      "next": "先完成或跳过新手引导，并回答是否开启对话备份（开启或拒绝都算已回答）后，再登记习惯、选定或自拟流程。完成习惯登记或选定方案不等于已定主题，也不等于可引用进成片。本面板不是 Unity/IMA 官方插件。用于重新打开或更换流程时，不得开始剧情解读，也不得替人定主题。"
+    }
+  ]
+}</script>
+  <script>
+    const catalog = JSON.parse(document.getElementById('catalog').textContent);
+    let category = 'all';
+    let multi = true;
+    let selected = new Set();
+    const catsEl = document.getElementById('cats');
+    const grid = document.getElementById('grid');
+    const search = document.getElementById('search');
+    const summary = document.getElementById('summary');
+    const warn = document.getElementById('warn');
+    const exportBox = document.getElementById('export');
+
+    function renderCats() {
+      catsEl.innerHTML = '<h2>分类</h2>';
+      catalog.categories.forEach(c => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = c.name;
+        if (c.id === category) b.setAttribute('aria-current', 'true');
+        b.addEventListener('click', () => { category = c.id; render(); });
+        catsEl.appendChild(b);
+      });
+    }
+
+    function visible() {
+      const q = (search.value || '').trim().toLowerCase();
+      return catalog.directions.filter(d => {
+        if (category !== 'all' && d.category !== catalog.categories.find(c => c.id === category).name) return false;
+        if (!q) return true;
+        return (d.name + d.summary + d.tracks + d.next).toLowerCase().indexOf(q) >= 0;
+      });
+    }
+
+    function warnings(ids) {
+      const set = new Set(ids);
+      const lines = [];
+      const story = set.has('commentary') || set.has('pv-audiovisual') || set.has('lore-research');
+      if (set.has('site-fulltext') && story) {
+        lines.push('多选不放开解说引用禁令。解说不得整段复制对白作引用；原文整理走材料区情形 I。不要把两条轨道暗中合并。');
+      }
+      if (set.has('site-fulltext') && set.has('excerpt-notes')) {
+        lines.push('选段截图转写与站点全文整理是两条不同轨道，不得把选段标成全文，也不暗中合并。');
+      }
+      if (set.has('source-index') && story) {
+        lines.push('来源阅读索引中的节选不得再整段贴进口播稿当成引用。');
+      }
+      if (set.has('workflow-maintain') && ids.length > 1) {
+        lines.push('维护方向与生产方向同时选择时，维护不代替生产步骤，也不得开始替人定主题。');
+      }
+      if (ids.length === 1 && set.has('workflow-maintain')) {
+        lines.push('只选维护方向时，不得开始剧情解读。');
+      }
+      if (!lines.some(x => x.indexOf('多选不放开解说引用禁令') >= 0)) {
+        lines.unshift('多选不放开解说引用禁令。');
+      }
+      return lines;
+    }
+
+    function names() {
+      return catalog.directions.filter(d => selected.has(d.id)).map(d => d.name);
+    }
+
+    function buildRecord() {
+      const ns = names();
+      const ids = catalog.directions.filter(d => selected.has(d.id)).map(d => d.id);
+      const mode = multi ? '多选' : '单选';
+      const ws = warnings(ids);
+      const nexts = catalog.directions.filter(d => selected.has(d.id)).map(d => '- ' + d.name + '：' + d.next);
+      const now = new Date().toLocaleString('zh-CN', { hour12: false, timeZone: 'Asia/Shanghai' });
+      return [
+        '# 方向选择记录',
+        '',
+        '- 情形：L',
+        '- 情形 L',
+        '- 状态：已确认',
+        '- 选择模式：' + mode,
+        '- 已选方向：' + ns.join('；'),
+        '- 已选编号：' + ids.join(','),
+        '- 读完后先选方向再开始',
+        '- 不得替人定主题',
+        '- 新手引导仍优先',
+        '- 完成新手引导不等于项目已就绪，也不等于已选方向',
+        '- 多选不放开解说引用禁令',
+        '- 面板不是 Unity/IMA 官方插件',
+        '- 建议下一步是工作流步骤，不是解读主题',
+        '- 确认时间：' + now + ' Asia/Shanghai',
+        '',
+        '## 冲突或并行提示',
+        '',
+        ws.map(w => '- ' + w).join('\n') || '- （无额外提示）',
+        '',
+        '## 建议的下一步',
+        '',
+        nexts.join('\n') || '- 尚未选择方向',
+        ''
+      ].join('\n');
+    }
+
+    function render() {
+      renderCats();
+      grid.innerHTML = '';
+      visible().forEach(d => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'card';
+        b.setAttribute('aria-selected', selected.has(d.id) ? 'true' : 'false');
+        b.innerHTML = '<h3></h3><div class="tracks"></div><p></p>';
+        b.querySelector('h3').textContent = d.name;
+        b.querySelector('.tracks').textContent = d.tracks;
+        b.querySelector('p').textContent = d.summary;
+        b.addEventListener('click', () => {
+          if (multi) {
+            if (selected.has(d.id)) selected.delete(d.id); else selected.add(d.id);
+          } else {
+            selected = new Set([d.id]);
+          }
+          render();
+        });
+        grid.appendChild(b);
+      });
+      const ns = names();
+      summary.textContent = ns.length ? ('已选（' + (multi ? '多选' : '单选') + '）：' + ns.join('；')) : '尚未选择方向 / 待选';
+      const ids = catalog.directions.filter(d => selected.has(d.id)).map(d => d.id);
+      const ws = ns.length ? warnings(ids) : [];
+      warn.hidden = ws.length === 0;
+      warn.textContent = ws.join('\n');
+    }
+
+    document.getElementById('mode-single').addEventListener('click', () => {
+      multi = false;
+      document.getElementById('mode-single').setAttribute('aria-pressed', 'true');
+      document.getElementById('mode-multi').setAttribute('aria-pressed', 'false');
+      if (selected.size > 1) selected = new Set([catalog.directions.find(d => selected.has(d.id)).id]);
+      render();
+    });
+    document.getElementById('mode-multi').addEventListener('click', () => {
+      multi = true;
+      document.getElementById('mode-single').setAttribute('aria-pressed', 'false');
+      document.getElementById('mode-multi').setAttribute('aria-pressed', 'true');
+      render();
+    });
+    search.addEventListener('input', render);
+
+    function showExport(text) {
+      exportBox.hidden = false;
+      exportBox.value = text;
+      exportBox.focus();
+      exportBox.select();
+    }
+
+    document.getElementById('confirm').addEventListener('click', () => {
+      if (selected.size === 0) { alert('请先选择至少一个方向。读完后先选方向再开始。'); return; }
+      showExport(buildRecord());
+    });
+    document.getElementById('copy').addEventListener('click', async () => {
+      if (selected.size === 0) { alert('请先选择至少一个方向。'); return; }
+      const text = buildRecord();
+      showExport(text);
+      try { await navigator.clipboard.writeText(text); } catch (e) { /* 选中文本供手动复制 */ }
+    });
+    document.getElementById('download').addEventListener('click', () => {
+      if (selected.size === 0) { alert('请先选择至少一个方向。'); return; }
+      const text = buildRecord();
+      showExport(text);
+      const blob = new Blob([text], {type: 'text/markdown;charset=utf-8'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = '方向选择记录.md';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+﻿{
+  "case": "情形 R",
+  "stable_name": "散图分类与归属文档",
+  "batch_id": "IA-001",
+  "image_dir": "intake/raw/images/demo-scatter",
+  "generated_at": "2026-12-04 14:00:00",
+  "timezone": "Asia/Shanghai",
+  "script_browses": false,
+  "script_calls_llm": false,
+  "note": "虚构教学样例。字段多为候选/待补。不得把候选写成已核对。",
+  "items": [
+    {
+      "index": 1,
+      "record_id": "IMG-ATT-001",
+      "file_name": "demo-corridor-notice.png",
+      "full_path": "intake/raw/images/demo-scatter/demo-corridor-notice.png",
+      "relative": "demo-corridor-notice.png",
+      "extension": ".png",
+      "byte_size": 0,
+      "sha256": "待补",
+      "mtime": "2026-12-04 14:00:00"
+    },
+    {
+      "index": 2,
+      "record_id": "IMG-ATT-002",
+      "file_name": "demo-clockroom-forward.png",
+      "full_path": "intake/raw/images/demo-scatter/demo-clockroom-forward.png",
+      "relative": "demo-clockroom-forward.png",
+      "extension": ".png",
+      "byte_size": 0,
+      "sha256": "待补",
+      "mtime": "2026-12-04 14:00:00"
+    }
+  ]
+}

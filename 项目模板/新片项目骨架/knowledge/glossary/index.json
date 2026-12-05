@@ -1,0 +1,12 @@
+﻿{
+  "version": "V4.13",
+  "updated": "",
+  "counts": {
+    "approved": 0,
+    "ai_draft": 0,
+    "awaiting_human_correction": 0,
+    "retired": 0,
+    "other": 0
+  },
+  "entries": []
+}

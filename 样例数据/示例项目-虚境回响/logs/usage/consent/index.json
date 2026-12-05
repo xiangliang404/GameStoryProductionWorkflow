@@ -1,0 +1,9 @@
+﻿{
+  "version": "V4.14",
+  "case": "情形 O",
+  "default": "未开启",
+  "conversations": [
+    {"ConversationId": "CONV-DECLINE-001", "SessionId": "", "Status": "已拒绝", "ChoiceTime": "2026-11-26 20:35:00 Asia/Shanghai", "LoggingStartedAt": "", "Source": "询问后拒绝"},
+    {"ConversationId": "CONV-002", "SessionId": "USE-002", "Status": "已开启", "ChoiceTime": "2026-11-26 20:40:00 Asia/Shanghai", "LoggingStartedAt": "2026-11-26 20:40:00 Asia/Shanghai", "Source": "询问后开启"}
+  ]
+}

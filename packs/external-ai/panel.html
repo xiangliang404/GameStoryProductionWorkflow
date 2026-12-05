@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>接入外部 AI 工具 — GameStoryProductionWorkflow</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #12141a;
+      color: #e8eaed;
+      display: flex; align-items: center; justify-content: center;
+      padding: 32px 16px;
+    }
+    .modal {
+      width: min(720px, 100%);
+      background: #1c1f27;
+      border: 1px solid #2e3340;
+      border-radius: 16px;
+      box-shadow: 0 24px 64px rgba(0,0,0,.45);
+      padding: 28px 28px 24px;
+    }
+    h1 { margin: 0 0 8px; font-size: 22px; font-weight: 650; letter-spacing: .02em; }
+    .lead { margin: 0 0 20px; color: #c5cad6; font-size: 15px; }
+    .disclaimer { margin: 0 0 18px; font-size: 12px; color: #9aa3b2; line-height: 1.55; }
+    label { display: block; font-size: 13px; color: #9aa3b2; margin: 0 0 8px; }
+    textarea {
+      width: 100%; min-height: 220px; resize: vertical;
+      background: #12141a; color: #e8eaed;
+      border: 1px solid #3a4150; border-radius: 10px;
+      padding: 12px 14px; font: 13px/1.55 ui-monospace, Consolas, "Microsoft YaHei", monospace;
+    }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0 8px; align-items: center; }
+    button {
+      appearance: none; border: 0; cursor: pointer;
+      background: #3d7eff; color: #fff;
+      border-radius: 8px; padding: 9px 16px;
+      font-size: 14px; font-weight: 600;
+    }
+    button:hover { filter: brightness(1.06); }
+    button.secondary { background: #2a3140; color: #d5dbe7; }
+    #copy-status { font-size: 13px; color: #9aa3b2; }
+    #copy-status.ok { color: #6ee7b7; }
+    #copy-status.warn { color: #fbbf24; }
+    h2 { margin: 22px 0 8px; font-size: 14px; color: #c5cad6; font-weight: 600; }
+    ul { margin: 0; padding-left: 1.2em; color: #c5cad6; font-size: 13px; line-height: 1.65; }
+    .next {
+      background: #12141a; border: 1px solid #2e3340; border-radius: 10px;
+      padding: 12px 14px; font-size: 13px; line-height: 1.6; color: #d5dbe7; white-space: pre-wrap;
+    }
+    .brand { margin-top: 18px; font-size: 11px; color: #6b7280; }
+  </style>
+</head>
+<body>
+  <div class="modal">
+    <h1>接入外部 AI 工具</h1>
+    <p class="lead">把这句话发给你的 AI 工具，剩下的交给它</p>
+    <p class="disclaimer">这不是官方插件。不能自动写回 IMA。不会替你呼叫 DeepSeek、豆包或文心的接口。不得替用户定主题。请把结果人工粘贴回工作流笔记。</p>
+    <label for="instruction">交接指令</label>
+    <textarea id="instruction" readonly><!--INSTRUCTION--></textarea>
+    <div class="row">
+      <button type="button" id="copy-btn">复制指令</button>
+      <button type="button" class="secondary" id="select-btn">全选</button>
+      <span id="copy-status"></span>
+    </div>
+    <h2>粘贴提示</h2>
+    <ul>
+      <li>IMA：先把 packs/external-ai/skill.md（可选 AGENT.md / SOUL.md / USER.md）上传或粘贴到 Copilot 可引用处，再把本指令贴进对话。结果由你手工粘回仓库。不能自动写回 IMA。</li>
+      <li>DeepSeek：新建对话，先上传或粘贴 skill.md，或直接粘贴上方已包含技能要点的完整指令。本地路径不是它能打开的网址。</li>
+      <li>豆包：同样手动粘贴或上传，不是官方插件。</li>
+      <li>文心：同样手动粘贴或上传，不是官方插件。</li>
+      <li>其他工具：用完整指令即可。若剪贴板在本地文件页面不可用，请点「全选」后手动复制，或用脚本的 -Copy 参数。</li>
+    </ul>
+    <h2>建议的下一步（工作流步骤，不是主题）</h2>
+    <div class="next" id="next-step"><!--NEXT--></div>
+    <p class="brand">GameStoryProductionWorkflow · 外部 AI 指令交接 · 本面板不是任何第三方开发者工具的官方界面</p>
+  </div>
+  <script>
+    (function () {
+      var ta = document.getElementById("instruction");
+      var status = document.getElementById("copy-status");
+      function setStatus(text, cls) {
+        status.textContent = text;
+        status.className = cls || "";
+      }
+      function fallbackSelect() {
+        ta.focus();
+        ta.select();
+        try { ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+      }
+      document.getElementById("select-btn").onclick = function () {
+        fallbackSelect();
+        setStatus("已全选，请按 Ctrl+C 手动复制。", "warn");
+      };
+      document.getElementById("copy-btn").onclick = function () {
+        var text = ta.value;
+        function ok() { setStatus("已复制到剪贴板。", "ok"); }
+        function fail() {
+          fallbackSelect();
+          setStatus("自动复制不可用（常见于本地 file:// 页面）。请全选后手动复制，或改用脚本的 -Copy。", "warn");
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(ok).catch(function () {
+            try {
+              fallbackSelect();
+              if (document.execCommand("copy")) ok(); else fail();
+            } catch (e) { fail(); }
+          });
+        } else {
+          try {
+            fallbackSelect();
+            if (document.execCommand("copy")) ok(); else fail();
+          } catch (e) { fail(); }
+        }
+      };
+    })();
+  </script>
+</body>
+</html>
