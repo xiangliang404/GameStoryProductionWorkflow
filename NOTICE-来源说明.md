@@ -1,4 +1,6 @@
-# 来源与许可说明（不可删除）
+﻿# 来源与许可说明（不可删除）
+
+**[简体中文](NOTICE-来源说明.md)** · [English](NOTICE-来源说明.en.md) · [Русский](NOTICE-来源说明.ru.md)
 
 本工作流项目 **GameStoryProductionWorkflow** 是对以下本地材料的**思想重构与领域迁移**产物，**不是** Unity 开发工具，也不冒充原作者原创内容。
 

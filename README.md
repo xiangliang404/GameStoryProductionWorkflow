@@ -12,7 +12,7 @@ Turn game plots, PVs, web pages, and screenshots into carefully sourced story co
 
 这是一份可检查、可逐步执行的 AI 工作流：你负责发现意义、做选择和最终判断；AI 负责登记材料、分批研究、检索原文、对照建议，并在依据不足时停下来问你。它不是游戏引擎，也不是剪辑软件，不会替你定视频主题，也不会把没有核对过的内容写成官方原文。
 
-许可是 MIT，详见 [`LICENSE`](LICENSE) 与 [`NOTICE-来源说明.md`](NOTICE-来源说明.md)。工作流思想来自 MiniAiWorkflow 的协作框架，以及一套 Unity 架构课程的分层思路，再迁移到游戏剧情解说与考据；本仓库不包含那两份原始材料。
+许可是 MIT，详见 [`LICENSE`](LICENSE) 与 [`NOTICE-来源说明.md`](NOTICE-来源说明.md)（[EN](NOTICE-来源说明.en.md) · [RU](NOTICE-来源说明.ru.md)）。协作规则见 [`AGENTS.md`](AGENTS.md)（[EN](AGENTS.en.md) · [RU](AGENTS.ru.md)），技能入口见 [`SKILL.md`](SKILL.md)（[EN](SKILL.en.md) · [RU](SKILL.ru.md)）。工作流思想来自 MiniAiWorkflow 的协作框架，以及一套 Unity 架构课程的分层思路，再迁移到游戏剧情解说与考据；本仓库不包含那两份原始材料。
 
 ## 它能做什么
 
@@ -27,7 +27,7 @@ Turn game plots, PVs, web pages, and screenshots into carefully sourced story co
 - **交给其他 AI 工具**：可以生成给 IMA、DeepSeek、豆包、文心等使用的交接说明。这不是这些软件的官方插件，也不能自动写回它们的笔记。
 - **校验与日志**：可用脚本检查工作流文档和样例是否完整。对话备份与使用日志默认关闭，需你明确开启。
 
-更完整的功能说明在 [`使用指南.md`](使用指南.md)，当前版本条目在 [`VERSION.md`](VERSION.md)。英文说明见 [`README.en.md`](README.en.md)，俄文说明见 [`README.ru.md`](README.ru.md)。
+更完整的功能说明在 [`使用指南.md`](使用指南.md)（另有 [English](使用指南.en.md) · [Русский](使用指南.ru.md)），当前版本条目在 [`VERSION.md`](VERSION.md)。英文说明见 [`README.en.md`](README.en.md)，俄文说明见 [`README.ru.md`](README.ru.md)。
 
 ## 它不会做的事
 
@@ -49,8 +49,8 @@ git clone https://github.com/xiangliang404/GameStoryProductionWorkflow.git
 
 ### 2. 第一次打开
 
-1. 先读 [`新手引导.md`](新手引导.md)，了解能做什么、不能做什么。
-2. 再按 [`启动工作流.md`](启动工作流.md) 开工。走完引导不等于项目已经就绪。
+1. 先读 [`新手引导.md`](新手引导.md)（[EN](新手引导.en.md) · [RU](新手引导.ru.md)），了解能做什么、不能做什么。
+2. 再按 [`启动工作流.md`](启动工作流.md)（[EN](启动工作流.en.md) · [RU](启动工作流.ru.md)）开工。走完引导不等于项目已经就绪。
 3. 每一次新对话开始前，会先问你是否开启对话备份与日志（默认关闭；开启或拒绝都算已经回答）。
 4. 然后请你输入自己的日常习惯与流程，再选定一个方案，或按你自己写的流程执行。未选定前，工作流不会默默替你选。
 5. 接着选择这次的使用方向，例如剧情解说、PV 解读、考据、全文整理、按记忆检索、散图归属、封面建议等。可以单选或多选，但多选也不会放开解说引用禁令。
@@ -59,7 +59,7 @@ git clone https://github.com/xiangliang404/GameStoryProductionWorkflow.git
 
 ### 3. 按你手头的材料开始
 
-打开 [`使用指南.md`](使用指南.md) 里的开场情形表，对照自己现在有什么：只有 PV 网址、有剧情网址、有截图、要维护整章剧情、要检索一句记不清的原文，或要给封面出建议，都会指向对应步骤。
+打开 [`使用指南.md`](使用指南.md)（或 [EN](使用指南.en.md) / [RU](使用指南.ru.md)）里的开场情形表，对照自己现在有什么：只有 PV 网址、有剧情网址、有截图、要维护整章剧情、要检索一句记不清的原文，或要给封面出建议，都会指向对应步骤。
 
 常用脚本在 `scripts/` 目录。例如检查这份工作流是否完整：
 

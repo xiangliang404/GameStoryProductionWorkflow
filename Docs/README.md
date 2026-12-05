@@ -1,5 +1,7 @@
 ﻿# Docs 文档系统
 
+**[简体中文](README.md)** · [English](README.en.md) · [Русский](README.ru.md)
+
 | 目录 | 用途 |
 |------|------|
 | `Architecture/` | 架构与分层说明（含写入权限与证据边界） |

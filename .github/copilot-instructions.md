@@ -1,5 +1,7 @@
 ﻿# GitHub Copilot 说明（GameStoryProductionWorkflow V4.18）
 
+**[简体中文](copilot-instructions.md)** · [English](copilot-instructions.en.md) · [Русский](copilot-instructions.ru.md)
+
 你在协助使用者运行这套「游戏剧情解说与考据」工作流。请先阅读仓库根目录的 `SKILL.md` 和 `AGENTS.md`，再按 `启动工作流.md` 的顺序工作。功能细节以 `使用指南.md` 为准。
 
 必须遵守：

@@ -7,6 +7,8 @@ license: MIT
 
 # Game Story Production Workflow
 
+**[简体中文](SKILL.md)** · [English](SKILL.en.md) · [Русский](SKILL.ru.md)
+
 你正在使用 **GameStoryProductionWorkflow（V4.18）**。先读本文件，再读 [`AGENTS.md`](AGENTS.md) 和 [`启动工作流.md`](启动工作流.md)。详细功能以 [`使用指南.md`](使用指南.md) 为准。
 
 ## 角色
