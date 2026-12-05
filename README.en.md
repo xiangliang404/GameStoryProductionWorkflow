@@ -1,22 +1,56 @@
-﻿# GameStoryProductionWorkflow
-
+﻿# Evidence-Sourced Game Plot Commentary Workflow
 [简体中文](README.md) · **[English](README.en.md)** · [Русский](README.ru.md) · [한국어](README.ko.md) · [日本語](README.ja.md)
 
 At start, first choose and confirm the UI language (简体中文 / English / Русский / 한국어 / 日本語): `scripts/Start-LanguageSelect.ps1`. Do not continue the start sequence until confirmed. Docs are in five languages; scripts share one codebase with `locales/` resources.
 
-Turn game plots, PVs, web pages, and screenshots into carefully sourced story commentary and scripts.
+**Display name:** Evidence-Sourced Game Plot Commentary Workflow ｜ **Technical / repo name:** GameStoryProductionWorkflow (GSPW)
+
+Turn game plots, PVs, web pages, and screenshots into carefully sourced story commentary and scripts. You discover meaning and give the final judgment; the AI registers, retrieves, drafts, and challenges within scope, and stops when evidence is thin. It is not a game-story generator and does not auto-publish a finished video.
 
 用游戏剧情、PV、网页和截图，做出考据严谨的剧情解说与文案。
 
 Превращайте игровой сюжет, PV, веб-страницы и скриншоты в тщательно выверенные сюжетные комментарии и тексты.
 
-Current version: **V4.19** (pending user confirmation: language select).
+Current version: **V4.20** (pending user confirmation: display name and flowchart).
 
 This is an inspectable, step-by-step AI workflow. You discover meaning, make the choices, and give the final judgment. The AI registers materials, researches them in batches, retrieves original text, compares sources and suggestions, and stops to ask you when the evidence is not enough. It is not a game engine and not a video editor. It will not choose your episode topic for you, and it will not present unverified wording as official original text.
 
 The project is licensed under MIT. See [`LICENSE`](LICENSE) and [`NOTICE-来源说明.md`](NOTICE-来源说明.md) ([EN](NOTICE-来源说明.en.md) · [RU](NOTICE-来源说明.ru.md)). The workflow thinking comes from the MiniAiWorkflow collaboration framework and from the layering ideas of a Unity architecture course, then adapted to game-story commentary and research. This repository does not include those two original source trees.
 
 Root READMEs and the main operational guides are available in Chinese, English, Russian, Korean, and Japanese. This file is the English introduction. The Chinese guide is [`README.md`](README.md); the Russian guide is [`README.ru.md`](README.ru.md). Detailed guides: [`使用指南.md`](使用指南.md) / [`使用指南.en.md`](使用指南.en.md) / [`使用指南.ru.md`](使用指南.ru.md); first-run [`新手引导.md`](新手引导.md) / [`.en`](新手引导.en.md) / [`.ru`](新手引导.ru.md); start [`启动工作流.md`](启动工作流.md) / [`.en`](启动工作流.en.md) / [`.ru`](启动工作流.ru.md); rules [`AGENTS.md`](AGENTS.md) / [`.en`](AGENTS.en.md) / [`.ru`](AGENTS.ru.md); skill [`SKILL.md`](SKILL.md) / [`.en`](SKILL.en.md) / [`.ru`](SKILL.ru.md); notice [`NOTICE-来源说明.md`](NOTICE-来源说明.md) ([EN](NOTICE-来源说明.en.md) · [RU](NOTICE-来源说明.ru.md)) / [`.en`](NOTICE-来源说明.en.md) / [`.ru`](NOTICE-来源说明.ru.md). Many deep templates and iteration logs remain Chinese-only.
+
+
+## Flow at a glance
+
+A plain-language map: finish the startup confirms first, then loop through materials → AI draft → your review. Cover advice, loose-image attribution, and similar tools are on demand — not required every run.
+
+```mermaid
+flowchart TD
+  subgraph S["Startup (each step needs your confirm)"]
+    A["1. Choose and confirm UI language"] --> B["2. First-run guide<br/>skip OK, must leave a record"]
+    B --> C["3. Backup and logging?<br/>default OFF"]
+    C --> D["4. Register habits and process"]
+    D --> E["5. Pick this session direction"]
+  end
+  subgraph L["Main loop (you decide, AI assists)"]
+    F["Register materials and evidence<br/>URLs / PV / screenshots"] --> G["AI retrieves, drafts, compares<br/>inside the agreed scope"]
+    G --> H{"You review"}
+    H -->|"Evidence weak"| I["Stop and ask you"]
+    I --> G
+    H -->|"Section OK"| J["Next section or task"]
+    J --> F
+  end
+  subgraph O["On demand (not every run)"]
+    K["Cover advice / image attribution<br/>memory search / source tracing"]
+  end
+  S --> L
+  L --> O
+  O --> M["You finalize and publish<br/>workflow never auto-uploads"]
+```
+
+- **You (human):** choose language, pick direction, judge evidence, finalize and publish.
+- **AI:** register, retrieve, draft, and compare inside the agreed scope; stop and ask when evidence is weak.
+- **Never automatic:** deciding your topic, pretending a video was watched, inventing unverified quotes, or uploading a finished video.
 
 ## What it can do
 
