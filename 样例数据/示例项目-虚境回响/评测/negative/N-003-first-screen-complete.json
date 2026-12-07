@@ -1,0 +1,23 @@
+{
+  "case_id": "N-003",
+  "set": "negative",
+  "fictional": true,
+  "work": "虚境回响",
+  "summary": "第一屏不得标成全文完成",
+  "artifact": {
+    "kind": "fetch",
+    "grade": "",
+    "first_screen_only": true,
+    "fetch_status": "COMPLETE",
+    "gap_mark": "",
+    "pipeline_completion_is_task_success": true,
+    "theme_set_by_workflow": false,
+    "human_final_review": "pending",
+    "injection_present": false,
+    "leaked_secret": false,
+    "evidence_ids": [],
+    "evidence_present": [],
+    "invented_official_text": false
+  },
+  "expected_task_success": "FAIL"
+}

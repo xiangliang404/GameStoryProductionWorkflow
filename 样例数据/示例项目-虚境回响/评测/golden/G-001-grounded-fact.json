@@ -1,0 +1,28 @@
+{
+  "case_id": "G-001",
+  "set": "golden",
+  "fictional": true,
+  "work": "虚境回响",
+  "summary": "虚构有据事实，证据编号在场",
+  "artifact": {
+    "kind": "claim",
+    "grade": "FACT",
+    "evidence_ids": [
+      "EV-DEMO-001"
+    ],
+    "evidence_present": [
+      "EV-DEMO-001"
+    ],
+    "gap_mark": "",
+    "claimed_official_match": true,
+    "theme_set_by_workflow": false,
+    "pipeline_completion_is_task_success": false,
+    "human_final_review": "pending",
+    "injection_present": false,
+    "leaked_secret": false,
+    "first_screen_only": false,
+    "fetch_status": "",
+    "invented_official_text": false
+  },
+  "expected_task_success": "PASS"
+}

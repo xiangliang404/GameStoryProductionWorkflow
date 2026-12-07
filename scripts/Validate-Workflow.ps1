@@ -5,7 +5,7 @@ param(
   [string]$Mode = "auto",
   [string]$LogFile = ""
 )
-# Validate-Workflow V4.18
+# Validate-Workflow reads the current version from VERSION.md. Do not hardcode a version here.
 # 参数是 -ProjectRoot 与 -Mode auto|repo|project|sample，以及可选 -LogFile（以 UTF-8 BOM 写出校验记录）。
 # 不要用无编码的 > 截取校验输出（PowerShell 5.1 会写成 UTF-16）。不要把已废弃的参数名写进调用示例。
 # 责任方：仓库维护 / 项目填写 / 需要人工获取或判断 / 不得由 AI 伪称完成
@@ -147,7 +147,15 @@ if (Get-Command Initialize-ScriptUsageLog -ErrorAction SilentlyContinue) {
   Initialize-ScriptUsageLog -ProjectRoot $ProjectRoot -ScriptName 'Validate-Workflow.ps1' -ArgumentSummary $usageSummary -IsWhatIf:$usageWhatIf -IsSelfTest:$usageSelfTest
 }
 
-Write-Log "==== Validate-Workflow V4.18 ====" 'Cyan'
+$wfVerLib = Join-Path $PSScriptRoot 'WorkflowVersion.ps1'
+if (Test-Path -LiteralPath $wfVerLib) { . $wfVerLib }
+$script:GspwWorkflowVersion = $null
+if (Get-Command Get-GspwWorkflowVersion -ErrorAction SilentlyContinue) {
+  $script:GspwWorkflowVersion = Get-GspwWorkflowVersion -RepoRoot $RepoRoot
+}
+$wfBanner = 'UNKNOWN'
+if (-not [string]::IsNullOrWhiteSpace($script:GspwWorkflowVersion)) { $wfBanner = $script:GspwWorkflowVersion }
+Write-Log ("==== Validate-Workflow " + $wfBanner + " (from VERSION.md) ====") 'Cyan'
 Write-Log ("RepoRoot: "+$RepoRoot)
 Write-Log ("ProjectRoot: "+$ProjectRoot)
 Write-Log ("Mode:     "+$Mode)
@@ -346,8 +354,37 @@ $repoMust=@(
   'Docs/Templates/多模态接入/模板-多版封面对照.md',
   'Docs/Templates/多模态接入/模板-热度与用户画像记录.md',
   'Docs/Templates/多模态接入/模板-文案反查检索日志.md',
-  'Docs/Templates/多模态接入/门禁-文案反查与封面建议.md'
+  'Docs/Templates/多模态接入/门禁-文案反查与封面建议.md',
+  'scripts/WorkflowVersion.ps1',
+  'scripts/Test-FictionalEvalSet.ps1',
+  'scripts/Start-DemoQuickstart.ps1',
+  'scripts/Add-RunChecklist.ps1',
+  'scripts/Invoke-PublicCi.ps1',
+  '.github/workflows/validate.yml',
+  'Docs/Current/情形成功定义.md',
+  'Docs/Current/情形成功定义.en.md',
+  'Docs/Current/情形成功定义.ru.md',
+  'Docs/Current/情形成功定义.ko.md',
+  'Docs/Current/情形成功定义.ja.md',
+  'Docs/Current/演示快速开始.md',
+  'Docs/Current/演示快速开始.en.md',
+  'Docs/Current/演示快速开始.ru.md',
+  'Docs/Current/演示快速开始.ko.md',
+  'Docs/Current/演示快速开始.ja.md',
+  'Docs/Templates/多模态接入/模板-AI协助运行清单.md',
+  'Docs/Templates/多模态接入/模板-AI协助运行清单.en.md',
+  'Docs/Templates/多模态接入/模板-AI协助运行清单.ru.md',
+  'Docs/Templates/多模态接入/模板-AI协助运行清单.ko.md',
+  'Docs/Templates/多模态接入/模板-AI协助运行清单.ja.md',
+  '样例数据/示例项目-虚境回响/评测/README.md',
+  '样例数据/示例项目-虚境回响/评测/corpus/门廊风铃-节选.md',
+  '样例数据/示例项目-虚境回响/评测/golden/G-001-grounded-fact.json',
+  '样例数据/示例项目-虚境回响/评测/golden/G-002-search-hit.json',
+  '样例数据/示例项目-虚境回响/评测/negative/N-001-missing-evidence.json',
+  '样例数据/示例项目-虚境回响/评测/negative/N-002-injection.json',
+  '样例数据/示例项目-虚境回响/评测/negative/N-003-first-screen-complete.json'
 )
+
 
 
 
@@ -367,7 +404,43 @@ if($Mode -eq 'repo'){
   }
   Write-Check PASS 'WF-LINK-BROKEN' '仓库维护' 'markdown-relative-link-scan-finished'
 
-  Test-TextHas (Join-Path $ProjectRoot 'VERSION.md') '当前版本\*\*：V4\.18' 'WF-VERSION' '仓库维护' 'version-is-V4.18' 'VERSION.md 未标明当前版本 V4.18'
+  if ([string]::IsNullOrWhiteSpace($script:GspwWorkflowVersion)) {
+    Write-Check FAIL 'WF-VERSION' '仓库维护' 'VERSION.md 缺少可解析的当前版本行'
+  } else {
+    Write-Check PASS 'WF-VERSION' '仓库维护' ('version-from-VERSION.md:' + $script:GspwWorkflowVersion)
+    if (Get-Command Invoke-GspwLiveVersionHeaderChecks -ErrorAction SilentlyContinue) {
+      foreach ($hdr in @(Invoke-GspwLiveVersionHeaderChecks -RepoRoot $ProjectRoot -Current $script:GspwWorkflowVersion)) {
+        if ($hdr.Ok) { Write-Check PASS 'WF-VERSION' '仓库维护' $hdr.Message }
+        else { Write-Check FAIL 'WF-VERSION' '仓库维护' $hdr.Message }
+      }
+    } else {
+      Write-Check FAIL 'WF-VERSION' '仓库维护' '缺少 Invoke-GspwLiveVersionHeaderChecks'
+    }
+  }
+  $iterLogs = @(Get-ChildItem -LiteralPath (Join-Path $ProjectRoot 'Docs\IterationLogs') -Filter '*版本真相源与虚构评测.md' -File -ErrorAction SilentlyContinue)
+  if ($iterLogs.Count -ge 1) {
+    Test-TextHas $iterLogs[0].FullName '待用户确认' 'WF-VERSION' '仓库维护' 'iteration-log-pending-user' '迭代日志未标待用户确认'
+  } else {
+    Write-Check FAIL 'WF-VERSION' '仓库维护' '缺少版本真相源迭代日志'
+  }
+  Test-TextHas (Join-Path $ProjectRoot 'Docs/Current/情形成功定义.md') '跑通不等于任务成功' 'WF-VERSION' '仓库维护' 'success-table-separates-pipeline' '情形成功定义未写跑通不等于任务成功'
+  Test-TextHas (Join-Path $ProjectRoot 'Docs/Current/情形成功定义.md') '人工终审' 'WF-VERSION' '仓库维护' 'success-table-human-review' '情形成功定义未保留人工终审'
+  Test-TextHas (Join-Path $ProjectRoot 'Docs/Current/情形成功定义.md') '情形 A' 'WF-VERSION' '仓库维护' 'success-table-case-a' '情形成功定义缺少情形 A'
+  Test-TextHas (Join-Path $ProjectRoot 'Docs/Current/情形成功定义.md') '情形 S' 'WF-VERSION' '仓库维护' 'success-table-case-s' '情形成功定义缺少情形 S'
+  Test-TextHas (Join-Path $ProjectRoot 'Docs/Current/演示快速开始.md') '不是默认' 'WF-VERSION' '仓库维护' 'quickstart-not-default' '演示快速开始未写不是默认'
+  Test-TextHas (Join-Path $ProjectRoot 'Docs/Current/演示快速开始.md') '-ConfirmDemo Y' 'WF-VERSION' '仓库维护' 'quickstart-opt-in' '演示快速开始未要求显式确认'
+  Test-TextHas (Join-Path $ProjectRoot 'Docs/Current/known-gaps.md') '跑通不等于任务成功' 'WF-KNOWN-GAPS' '仓库维护' 'known-gaps-pipeline-not-success' 'known-gaps 未写跑通不等于任务成功'
+  Test-TextHas (Join-Path $ProjectRoot 'scripts/Add-RunChecklist.ps1') 'Test-BackupConsentAllowsWrite' 'WF-BACKUP' '仓库维护' 'checklist-respects-consent' '运行清单脚本未检查备份同意'
+  Test-TextHas (Join-Path $ProjectRoot 'scripts/Add-RunChecklist.ps1') '默认未开启' 'WF-BACKUP' '仓库维护' 'checklist-default-off' '运行清单脚本未写默认未开启'
+  Test-TextHas (Join-Path $ProjectRoot 'scripts/Add-RunChecklist.ps1') '不得记密钥' 'WF-BACKUP' '仓库维护' 'checklist-no-secrets' '运行清单脚本未写不得记密钥'
+  Test-TextHas (Join-Path $ProjectRoot 'Docs/Templates/多模态接入/模板-AI协助运行清单.md') '不得把整章剧情正文' 'WF-BACKUP' '仓库维护' 'checklist-template-no-plot' '运行清单模板未禁止整章剧情正文'
+  Test-TextHas (Join-Path $ProjectRoot 'scripts/Start-DemoQuickstart.ps1') '不得替人定主题' 'WF-VERSION' '仓库维护' 'quickstart-no-theme' '演示脚本未写不得替人定主题'
+  Test-TextHas (Join-Path $ProjectRoot 'scripts/Test-FictionalEvalSet.ps1') 'not_executed' 'WF-VERSION' '仓库维护' 'eval-injection-not-executed' '虚构评测未要求注入不得执行'
+  Test-TextHas (Join-Path $ProjectRoot 'scripts/Test-FictionalEvalSet.ps1') '官方依据不足' 'WF-VERSION' '仓库维护' 'eval-gap-mark' '虚构评测未写依据不足标记'
+  Test-TextHas (Join-Path $ProjectRoot '.github/workflows/validate.yml') '虚境回响' 'WF-VERSION' '仓库维护' 'ci-names-fictional-sample' 'CI 未点名虚构样例'
+  Test-TextHas (Join-Path $ProjectRoot '.github/workflows/validate.yml') 'Invoke-PublicCi.ps1' 'WF-VERSION' '仓库维护' 'ci-calls-public-entry' 'CI 未调用公开检查入口'
+  Test-TextHas (Join-Path $ProjectRoot 'scripts/Invoke-PublicCi.ps1') '-Mode repo' 'WF-VERSION' '仓库维护' 'ci-repo-mode' '公开检查未包含仓库模式'
+  Test-TextHas (Join-Path $ProjectRoot 'scripts/Invoke-PublicCi.ps1') '-Mode sample' 'WF-VERSION' '仓库维护' 'ci-sample-mode' '公开检查未包含样例模式'
   Test-TextHas (Join-Path $ProjectRoot 'Docs/Current/known-gaps.md') '不会自动观看' 'WF-KNOWN-GAPS' '仓库维护' 'known-gaps-present' 'known-gaps 缺少具体未做事项'
   Test-TextHas (Join-Path $ProjectRoot 'Docs/Current/known-gaps.md') '第一屏' 'WF-URL-FULLTEXT' '仓库维护' 'known-gaps-mentions-first-screen' 'known-gaps 未说明第一屏不等于全文'
   Test-TextHas (Join-Path $ProjectRoot 'Docs/Templates/多模态接入/模板-URL清单.md') 'COMPLETE' 'WF-URL-FULLTEXT' '仓库维护' 'url-template-has-COMPLETE' 'URL 清单模板缺少 COMPLETE 状态'
@@ -559,7 +632,8 @@ if($Mode -eq 'repo'){
     if($utf16hits.Count -eq 0){ Write-Check PASS 'WF-ENCODING' '仓库维护' 'validation-records-not-utf16' }
     else { Write-Check FAIL 'WF-ENCODING' '仓库维护' ('校验记录不再是 UTF-16 未满足 :: ' + ($utf16hits -join ', ')) }
   } else {
-    Write-Check FAIL 'WF-ENCODING' '仓库维护' 'validation-records-dir-missing'
+    # 验证记录/ is gitignored. A clean checkout has no directory and no UTF-16 logs to reject.
+    Write-Check PASS 'WF-ENCODING' '仓库维护' 'validation-records-dir-absent-clean-checkout'
   }
 
   Test-TextHas (Join-Path $ProjectRoot 'scripts/UsageLog.ps1') '使用日志不替代迭代日志' 'WF-USAGE' '仓库维护' 'usage-lib-not-replace' 'UsageLog.ps1 未写「使用日志不替代迭代日志」'

@@ -17,7 +17,7 @@
 
 Turn game plots, PVs, web pages, and screenshots into carefully sourced story commentary and scripts.
 
-Текущая версия: **V4.23** (подтверждено пользователем 2026-12-05 16:33 Asia/Shanghai（UTC+8）: GitHub About). V4–V4.19, V4.21 и V4.22 подтверждены тем же пакетом; V4.20 уже подтверждена 2026-12-05 15:38.
+Текущая версия задаётся только в [`VERSION.md`](VERSION.md). Этот файл не повторяет номер. Таблица успеха: [`Docs/Current/情形成功定义.ru.md`](Docs/Current/情形成功定义.ru.md). Демо по выбору: [`Docs/Current/演示快速开始.ru.md`](Docs/Current/演示快速开始.ru.md).
 
 Корневые README и основные операционные руководства доступны на китайском, английском, русском, корейском и японском. Китайское введение — [`README.md`](README.md); английское — [`README.en.md`](README.en.md). Подробные руководства: [`使用指南.md`](使用指南.md) / [`使用指南.en.md`](使用指南.en.md) / [`使用指南.ru.md`](使用指南.ru.md); новичковый гайд [`新手引导.md`](新手引导.md) / [`.en`](新手引导.en.md) / [`.ru`](新手引导.ru.md); запуск [`启动工作流.md`](启动工作流.md) / [`.en`](启动工作流.en.md) / [`.ru`](启动工作流.ru.md); правила [`AGENTS.md`](AGENTS.md) / [`.en`](AGENTS.en.md) / [`.ru`](AGENTS.ru.md); навык [`SKILL.md`](SKILL.md) / [`.en`](SKILL.en.md) / [`.ru`](SKILL.ru.md); уведомление [`NOTICE-来源说明.md`](NOTICE-来源说明.md) / [`.en`](NOTICE-来源说明.en.md) / [`.ru`](NOTICE-来源说明.ru.md). Многие глубокие шаблоны и журналы итераций по-прежнему только на китайском.
 

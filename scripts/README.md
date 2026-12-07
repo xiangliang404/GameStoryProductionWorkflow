@@ -1,4 +1,6 @@
-﻿# scripts（V4.14）
+﻿# scripts
+
+当前版本以 [`../VERSION.md`](../VERSION.md) 为准。本文件不另写版本号。
 
 **[简体中文](README.md)** · [English](README.en.md) · [Русский](README.ru.md) · [한국어](README.ko.md) · [日本語](README.ja.md)
 
@@ -51,3 +53,9 @@ V4.17 增加情形 R「散图分类与归属文档」：按需使用，不是每
 V4.18 增加情形 S「文案反查与封面建议」：按需使用，不是每次启动都要问的步骤。脚本：CoverAdvice.ps1、Register-CoverAdviceBatch.ps1（`-Mode CopyReverse|CoverCompare|Both|Auto` `-CopyFile` `-CopyText` `-CoverDir` `-Keywords` `-BatchId` `-HintText` `-WhatIf` `-SelfTest` `-OpenPanel`）、Set-CoverAdvicePick.ps1（确认这个封面 / 确认这条设定 / 换一个查询）。脚本不调用模型，不访问网络；只出清单与建议骨架。完成封面建议不等于已校对，不等于可引用进成片，也不等于已制作封面。不得编造官方原文。不得编造角色形象或官方配色。证据不足标未确认或待补。热度只记录实际看到的公开可见指标。工作流不剪辑、不导出成品封面。运行登记不得自动启动使用日志会话。本面板不是 Unity/IMA 官方插件。
 - `Start-ContentPolicy.ps1` / `ContentPolicy.ps1` — 情形 T：内容策略。默认拒绝明日方舟/终末地及明确别名；`-ShowStatus` / `-CheckText` / `-Unlock` / `-Relock` / `-SelfTest`。口令不入库。会话状态在 `logs/`。
 - `Start-IntegrityCheck.ps1` / `Integrity.ps1` / `Update-IntegrityManifest.ps1` — 关键文件 SHA256 清单核对与更新。不是 DRM。
+
+- `WorkflowVersion.ps1` — 从 VERSION.md 读取当前版本。本脚本不写死版本号。可 `-SelfTest`。
+- `Invoke-PublicCi.ps1` — 公开检查入口：`-Target repo|sample|eval|quickstart|checklist`。只覆盖仓库与虚构样例。不写验证记录。
+- `Test-FictionalEvalSet.ps1` — 虚构黄金集与负向集。不调用模型，不访问网络。
+- `Start-DemoQuickstart.ps1` — 显式演示。未加 `-ConfirmDemo Y` 不开始。不替代正式启动链。可 `-SelfTest`。
+- `Add-RunChecklist.ps1` — 仅在备份与日志已开启时写最小运行清单。默认未开启。不得记密钥。不得把整章剧情正文写入。可 `-SelfTest`。

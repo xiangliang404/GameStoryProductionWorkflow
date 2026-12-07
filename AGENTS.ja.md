@@ -3,10 +3,10 @@ title: ゲームストーリー解説ワークフロー規則
 type: rule
 status: active
 domain: game-story-video-production
-version: V4.19
+version_source: VERSION.md
 ---
 
-# AI / 人の協働規則（憲法）V4.19
+# AI / 人の協働規則（憲法）
 
 [简体中文](AGENTS.md) · [English](AGENTS.en.md) · [Русский](AGENTS.ru.md) · [한국어](AGENTS.ko.md) · **[日本語](AGENTS.ja.md)**
 
@@ -23,5 +23,7 @@ version: V4.19
 ## 核心禁止（要約）
 
 開いていない資料を確認済みと言わない。解説引用は短い抜粋+位置のみ。自動アップロード・IMA 自動書き戻し禁止。秘密鍵記録禁止。手順完了 ≠ 完成版引用可 ≠ テーマ決定。
+
+現行バージョンは `VERSION.md` だけが定義する。手順を走り切っても課題成功ではない。情形 A–S の測れる成功文は `Docs/Current/情形成功定义.md` にあり、人の最終審査は残す。テーマを代わりに決めない。架空のゴールデン／ネガティブ集は見本「虚境回响」の傍らだけに置く。デモのクイックスタートは明示的な選択であり、既定の経路ではなく、言語確認・初心者ガイド・バックアップ同意・習慣・方向選択を飛ばさない。バックアップとログは既定でオフ。最小実行チェックリストはオンのあとだけ書き、秘密・解除材料・劇情本文を記録しない。開放型エージェントではなく、自動アップロードもしない。
 
 Content policy (V4.21 pending): refuse clear Arknights/Endfield aliases immediately; unlock via `scripts/Start-ContentPolicy.ps1`. Integrity manifest is advisory, not DRM.

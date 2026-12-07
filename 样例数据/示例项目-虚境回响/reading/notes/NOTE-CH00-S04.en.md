@@ -68,3 +68,7 @@ Excerpts or locates
 | As of section date | Remark | Possibilities of contamination at first sight (self-censorship) |
 |---------------|------|------|--------------------------|
 | No (should always be no: content only in this column)
+
+## 10. 复读补注
+
+见中文初看笔记的复读补注。本译文不把后见写入初看栏，也不定主题。
