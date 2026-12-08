@@ -3,10 +3,10 @@ title: 게임 스토리 해설 워크플로 규칙
 type: rule
 status: active
 domain: game-story-video-production
-version: V4.19
+version_source: VERSION.md
 ---
 
-# AI / 사람 협업 규칙（헌법）V4.19
+# AI / 사람 협업 규칙（헌법）
 
 [简体中文](AGENTS.md) · [English](AGENTS.en.md) · [Русский](AGENTS.ru.md) · **[한국어](AGENTS.ko.md)** · [日本語](AGENTS.ja.md)
 
@@ -23,5 +23,7 @@ version: V4.19
 ## 핵심 금지（요약）
 
 열지 않은 자료를 확인했다고 주장 금지. 해설 인용은 짧은 발췌+위치만. 자동 업로드·IMA 자동 되쓰기 금지. 비밀키 기록 금지. 완료 단계 ≠ 成片 인용 가능 ≠ 주제 결정.
+
+현재 버전은 `VERSION.md`만 정한다. 파이프라인을 끝낸 것은 과제 성공이 아니다. 상황 A–S의 측정 가능한 성공 문장은 `Docs/Current/情形成功定义.md`에 있고, 사람 최종 심사는 남긴다. 주제를 대신 정하지 않는다. 허구 골든/네거티브 세트는 표본 「虚境回响」 옆에만 둔다. 데모 빠른 시작은 명시적 선택이며 기본 경로가 아니고, 언어 확인·초보 안내·백업 동의·습관·방향 선택을 건너뛰지 않는다. 백업과 로그는 기본 꺼짐이다. 최소 실행 목록은 켠 뒤에만 쓰며, 비밀·잠금 해제 자료·줄거리 본문을 적지 않는다. 열린 에이전트가 아니고 자동 업로드하지 않는다.
 
 Content policy (V4.21 pending): refuse clear Arknights/Endfield aliases immediately; unlock via `scripts/Start-ContentPolicy.ps1`. Integrity manifest is advisory, not DRM.

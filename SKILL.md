@@ -1,6 +1,6 @@
 ﻿---
 name: game-story-production-workflow
-version: "4.18"
+version_source: VERSION.md
 description: "帮助使用者把游戏剧情、PV、网页和截图，做成考据严谨的剧情解说与文案。人类负责发现意义和最终判断；AI 负责登记材料、分批研究、检索原文、对照建议，并在依据不足时停下来询问。包含材料接入、来源阅读索引、按记忆检索、源头直溯、术语词典、散图归属、文案反查与封面建议、外部 AI 交接和校验脚本。不得替使用者定主题，不得编造官方原文、角色形象、官方配色或未实际看到的热度与用户画像。"
 license: MIT
 ---
@@ -9,7 +9,7 @@ license: MIT
 
 **[简体中文](SKILL.md)** · [English](SKILL.en.md) · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md) · [日本語](SKILL.ja.md)
 
-你正在使用 **GameStoryProductionWorkflow（V4.18）**。先读本文件，再读 [`AGENTS.md`](AGENTS.md) 和 [`启动工作流.md`](启动工作流.md)。详细功能以 [`使用指南.md`](使用指南.md) 为准。
+你正在使用 **GameStoryProductionWorkflow**。先读本文件，再读 [`AGENTS.md`](AGENTS.md) 和 [`启动工作流.md`](启动工作流.md)。详细功能以 [`使用指南.md`](使用指南.md) 为准。
 
 ## 角色
 

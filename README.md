@@ -17,7 +17,7 @@ Turn game plots, PVs, web pages, and screenshots into carefully sourced story co
 
 Превращайте игровой сюжет, PV, веб-страницы и скриншоты в тщательно выверенные сюжетные комментарии и тексты.
 
-当前版本 **V4.23**（已确认：用户于 2026-12-05 16:33 Asia/Shanghai（UTC+8） 确认 GitHub About / 简介）。V4–V4.19、V4.21、V4.22 亦于同时确认；V4.20 此前已于 2026-12-05 15:38 确认展示名与流程图。
+当前版本以 [`VERSION.md`](VERSION.md) 为准。本文件不另写版本号。情形成功定义见 [`Docs/Current/情形成功定义.md`](Docs/Current/情形成功定义.md)。可选演示见 [`Docs/Current/演示快速开始.md`](Docs/Current/演示快速开始.md)（不是默认，不替代正式启动顺序）。
 
 这是一份可检查、可逐步执行的 AI 工作流：你负责发现意义、做选择和最终判断；AI 负责登记材料、分批研究、检索原文、对照建议，并在依据不足时停下来问你。它不是游戏引擎，也不是剪辑软件，不会替你定视频主题，也不会把没有核对过的内容写成官方原文。
 
@@ -96,12 +96,12 @@ flowchart TD
 git clone https://github.com/xiangliang404/GameStoryProductionWorkflow.git
 ```
 
-仓库主要在 Windows 上使用，脚本面向 PowerShell 5.1。克隆后请直接打开本仓库文件夹，不要去改它旁边可能存在的 `MiniAiWorkflow-main` 或「框架搭建」等原始材料。
+仓库主要在 Windows 上使用，脚本面向 Windows PowerShell 5.1。说明、技能和模板可以在其他系统上只读查看；要运行脚本，需要 Windows，或与 5.1 兼容的 PowerShell。本仓库不把全部脚本改写成跨平台程序。克隆后请直接打开本仓库文件夹，不要去改它旁边可能存在的 `MiniAiWorkflow-main` 或「框架搭建」等原始材料。案例秀（仅虚构）见 [`Docs/Current/案例秀.md`](Docs/Current/案例秀.md)。模板按「我手头有什么」见 [`Docs/Templates/README.md`](Docs/Templates/README.md)。
 
 ### 2. 第一次打开
 
-1. 先读 [`新手引导.md`](新手引导.md)（[EN](新手引导.en.md) · [RU](新手引导.ru.md)），了解能做什么、不能做什么。
-2. 再按 [`启动工作流.md`](启动工作流.md)（[EN](启动工作流.en.md) · [RU](启动工作流.ru.md)）开工。走完引导不等于项目已经就绪。
+1. 先读 [`新手引导.md`](新手引导.md)（[EN](新手引导.en.md) · [RU](新手引导.ru.md)），了解能做什么、不能做什么。第一次导入也从这里开始。
+2. 再按 [`启动工作流.md`](启动工作流.md)（[EN](启动工作流.en.md) · [RU](启动工作流.ru.md)）开工。走完引导不等于项目已经就绪。开场情形表包括情形 I（原文整理）、情形 J（来源阅读索引）、情形 K（使用日志）、情形 L（方向选择）、情形 M（源头直溯）、情形 N（工作区增量读取）、情形 O（对话备份）、情形 P（日常习惯）、情形 Q（按记忆检索）和情形 S（文案反查与封面建议）。各情形怎样才算成功见 [`Docs/Current/情形成功定义.md`](Docs/Current/情形成功定义.md)。跑通不等于任务成功，仍须人工终审。
 3. 每一次新对话开始前，会先问你是否开启对话备份与日志（默认关闭；开启或拒绝都算已经回答）。
 4. 然后请你输入自己的日常习惯与流程，再选定一个方案，或按你自己写的流程执行。未选定前，工作流不会默默替你选。
 5. 接着选择这次的使用方向，例如剧情解说、PV 解读、考据、全文整理、按记忆检索、散图归属、封面建议等。可以单选或多选，但多选也不会放开解说引用禁令。
@@ -130,7 +130,7 @@ git clone https://github.com/xiangliang404/GameStoryProductionWorkflow.git
 
 如果你在 GitHub、Cursor 或 VS Code 里打开了本仓库，并启用了 GitHub Copilot 或其他编程助手：
 
-- 请先让它阅读根目录的 [`SKILL.md`](SKILL.md) 和 [`AGENTS.md`](AGENTS.md)。
+- 请先让它阅读根目录的 [`SKILL.md`](SKILL.md) 和 [`AGENTS.md`](AGENTS.md)。一页说明见 [`Docs/Current/集成说明.md`](Docs/Current/集成说明.md)。IMA 交接仍是人工粘贴，不是官方插件。
 - GitHub Copilot 还会读取 [`.github/copilot-instructions.md`](.github/copilot-instructions.md)。
 - 然后按 [`启动工作流.md`](启动工作流.md) 的顺序工作：先引导，再询问备份，再登记习惯与方向，不要跳过确认，不要替你定主题。
 

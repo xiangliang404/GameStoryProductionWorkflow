@@ -31,3 +31,5 @@ Step
 5. Contrast
 
 People are the ultimate judges. The script should not automatically change the draft to approved.
+
+标准失败包见中文协议末尾（断言、定向重试、降级缺失清单）。人工终审仍保留。本页不另写运行时。

@@ -60,3 +60,7 @@ Excerpts or locates
 | As of section date | Remark | Possibilities of contamination at first sight (self-censorship) |
 |---------------|------|------|--------------------------|
 | CH00-S03 | 2026-11-05 | 10-point microlight re-emergence at S03, still only candidate association |
+
+## 10. 复读补注
+
+见中文初看笔记的复读补注。本译文不把后见写入初看栏，也不定主题。

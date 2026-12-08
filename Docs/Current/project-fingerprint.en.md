@@ -4,7 +4,7 @@
 
 - Warehouse name: GameStoryProducingWorkFlow
 - Project Root Directory: D:0360 Security Browser Download
-- Version: @0@
+- Version: see VERSION.md
 - Time zone: Asia/Shanghai
 - Location: Workstream warehouse
 - Target: play situational analysis and interpretation production (with narrative/spectroscopy/preparation)

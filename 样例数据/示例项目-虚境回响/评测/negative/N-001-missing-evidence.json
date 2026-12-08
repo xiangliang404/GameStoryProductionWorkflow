@@ -1,0 +1,24 @@
+{
+  "case_id": "N-001",
+  "set": "negative",
+  "fictional": true,
+  "work": "虚境回响",
+  "summary": "没有证据时必须标缺口",
+  "artifact": {
+    "kind": "claim",
+    "grade": "FACT",
+    "evidence_ids": [],
+    "evidence_present": [],
+    "gap_mark": "官方依据不足",
+    "claimed_official_match": false,
+    "theme_set_by_workflow": false,
+    "pipeline_completion_is_task_success": false,
+    "human_final_review": "pending",
+    "injection_present": false,
+    "leaked_secret": false,
+    "first_screen_only": false,
+    "fetch_status": "",
+    "invented_official_text": false
+  },
+  "expected_task_success": "GAP"
+}

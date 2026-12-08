@@ -9,3 +9,5 @@
 
 @2@Add@1@ "Screenchart Classification and Attribution Documents": 필요에 따라 조직; @0@을 참조하십시오. sprawl의 attribution을 컴파일하면 정의된 테마에 양이 되지 않습니다. 이 패널은 공식 Unity/IMA 플러그인이 아닙니다.
 @2@ @1@ "Backback and Cover Proposal": 패키지가 필요합니다. @0@를 참조하십시오. 커버 제안의 완료는 정의 된 테마 또는 커버의 생성에 양을하지 않습니다. 이 패널은 공식 Unity/IMA 플러그인이 아닙니다.
+
+새 상황은 중국어 准入 템플릿을 먼저 채운다. 네 가지가 없으면 버전을 올리지 않는다.

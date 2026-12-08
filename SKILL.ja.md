@@ -1,6 +1,6 @@
 ﻿---
 name: game-story-production-workflow
-version: "4.19"
+version_source: VERSION.md
 description: "ゲームのプロット・PV・网页・スクショを考証付きストーリー解説・文案に。人が意味と最終判断; AIは登録・バッチ調査・原文検索・対照・証拠不足時に質問。テーマ代決禁止。公式原文・外見・配色・見ていない人気/ユーザー像の捏造禁止。起動時は言語選択・確認必須。"
 license: MIT
 ---
@@ -9,7 +9,7 @@ license: MIT
 
 [简体中文](SKILL.md) · [English](SKILL.en.md) · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md) · **[日本語](SKILL.ja.md)**
 
-**GameStoryProductionWorkflow (V4.19)** を使用中です。このファイルのあと [`AGENTS.md`](AGENTS.md) と [`启动工作流.md`](启动工作流.md) を読んでください。詳細は [`使用指南.md`](使用指南.md)。
+**GameStoryProductionWorkflow** を使用中です。このファイルのあと [`AGENTS.md`](AGENTS.md) と [`启动工作流.md`](启动工作流.md) を読んでください。詳細は [`使用指南.md`](使用指南.md)。
 
 ## 役割
 

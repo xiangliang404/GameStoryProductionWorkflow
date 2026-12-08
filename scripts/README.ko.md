@@ -1,4 +1,6 @@
-﻿# scripts（V4.19）
+﻿# scripts
+
+현재 버전은 [`../VERSION.md`](../VERSION.md)에만 있습니다.
 
 [简体中文](README.md) · [English](README.en.md) · [Русский](README.ru.md) · **[한국어](README.ko.md)** · [日本語](README.ja.md)
 

@@ -4,7 +4,7 @@
 
 - 仓库名称：GameStoryProductionWorkflow
 - 项目根目录：D:\360安全浏览器下载\专高五\GameStoryProductionWorkflow
-- 版本：V4.16
+- 版本：见 VERSION.md
 - 时区：Asia/Shanghai
 - 定位：工作流仓库
 - 目标：游戏剧情解析与解说制作（含解说文案/分镜/发布准备）

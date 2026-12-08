@@ -1,6 +1,6 @@
 ﻿---
 name: game-story-production-workflow
-version: "4.19"
+version_source: VERSION.md
 description: "게임 플롯·PV·웹·스크린샷을 고증된 스토리 해설·문안으로. 사람이 의미와 최종 판단; AI는 등록·배치 조사·원문 검색·대조·증거 부족 시 질문. 주제 대행 금지. 공식 원문·외형·배색·보지 않은 인기/유저상 날조 금지. 시작 시 언어 선택·확인 필수."
 license: MIT
 ---
@@ -9,7 +9,7 @@ license: MIT
 
 [简体中文](SKILL.md) · [English](SKILL.en.md) · [Русский](SKILL.ru.md) · **[한국어](SKILL.ko.md)** · [日本語](SKILL.ja.md)
 
-**GameStoryProductionWorkflow (V4.19)** 를 사용 중입니다. 이 파일을 읽은 뒤 [`AGENTS.md`](AGENTS.md)와 [`启动工作流.md`](启动工作流.md)를 보세요. 세부 기능은 [`使用指南.md`](使用指南.md).
+**GameStoryProductionWorkflow** 를 사용 중입니다. 이 파일을 읽은 뒤 [`AGENTS.md`](AGENTS.md)와 [`启动工作流.md`](启动工作流.md)를 보세요. 세부 기능은 [`使用指南.md`](使用指南.md).
 
 ## 역할
 

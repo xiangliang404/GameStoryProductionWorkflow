@@ -1,0 +1,37 @@
+# Public CI: repository self-check plus the fictional sample only.
+# Fictional sample: 虚境回响
+# Does not read real plot, logs/, or 验证记录/. Does not upload artifacts.
+name: validate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  repo-and-fictional-sample:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Repository self-check
+        shell: powershell
+        run: .\scripts\Invoke-PublicCi.ps1 -Target repo
+
+      - name: Fictional sample
+        shell: powershell
+        run: .\scripts\Invoke-PublicCi.ps1 -Target sample
+
+      - name: Fictional golden and negative set
+        shell: powershell
+        run: .\scripts\Invoke-PublicCi.ps1 -Target eval
+
+      - name: Opt-in demo quickstart self-test
+        shell: powershell
+        run: .\scripts\Invoke-PublicCi.ps1 -Target quickstart
+
+      - name: Opt-in run checklist self-test
+        shell: powershell
+        run: .\scripts\Invoke-PublicCi.ps1 -Target checklist

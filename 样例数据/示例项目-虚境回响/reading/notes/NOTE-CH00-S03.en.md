@@ -56,3 +56,7 @@ Excerpts or locates
 #10 Reread Supplement
 
 (none)
+
+## 10. 复读补注
+
+见中文初看笔记的复读补注。本译文不把后见写入初看栏，也不定主题。

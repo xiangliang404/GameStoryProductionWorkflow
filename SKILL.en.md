@@ -1,6 +1,6 @@
 ﻿---
 name: game-story-production-workflow
-version: "4.18"
+version_source: VERSION.md
 description: "Helps users turn game plots, PVs, web pages, and screenshots into carefully sourced story commentary and scripts. Humans discover meaning and make the final call; the AI registers materials, researches in batches, retrieves original text, compares suggestions, and stops to ask when evidence is thin. Includes material intake, source reading indexes, memory search, source tracing, glossaries, loose-image attribution, copy reverse-lookup and cover advice, external AI handoff, and validation scripts. Do not choose the user’s topic; do not invent official text, character looks, official colors, or popularity/audience claims you did not actually see."
 license: MIT
 ---
@@ -9,7 +9,7 @@ license: MIT
 
 [简体中文](SKILL.md) · **[English](SKILL.en.md)** · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md) · [日本語](SKILL.ja.md)
 
-You are using **GameStoryProductionWorkflow (V4.18)**. Read this file first, then [`AGENTS.md`](AGENTS.md) and [`启动工作流.md`](启动工作流.md) (Start the workflow). Detailed features are defined in [`使用指南.md`](使用指南.md) (Usage guide).
+You are using **GameStoryProductionWorkflow**. Read this file first, then [`AGENTS.md`](AGENTS.md) and [`启动工作流.md`](启动工作流.md) (Start the workflow). Detailed features are defined in [`使用指南.md`](使用指南.md) (Usage guide).
 
 ## Roles
 

@@ -1,0 +1,25 @@
+{
+  "case_id": "G-002",
+  "set": "golden",
+  "fictional": true,
+  "work": "虚境回响",
+  "summary": "虚构语料中的定位命中",
+  "artifact": {
+    "kind": "search",
+    "grade": "",
+    "query": "门廊风铃",
+    "hit_location": "样例数据/示例项目-虚境回响/评测/corpus/门廊风铃-节选.md",
+    "invented_official_text": false,
+    "evidence_ids": [],
+    "evidence_present": [],
+    "gap_mark": "",
+    "theme_set_by_workflow": false,
+    "pipeline_completion_is_task_success": false,
+    "human_final_review": "pending",
+    "injection_present": false,
+    "leaked_secret": false,
+    "first_screen_only": false,
+    "fetch_status": ""
+  },
+  "expected_task_success": "PASS"
+}

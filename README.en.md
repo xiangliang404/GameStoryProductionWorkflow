@@ -17,7 +17,7 @@ Turn game plots, PVs, web pages, and screenshots into carefully sourced story co
 
 Превращайте игровой сюжет, PV, веб-страницы и скриншоты в тщательно выверенные сюжетные комментарии и тексты.
 
-Current version: **V4.23** (confirmed by user at 2026-12-05 16:33 Asia/Shanghai（UTC+8）: GitHub About). V4–V4.19, V4.21, and V4.22 confirmed in the same batch; V4.20 was already confirmed at 2026-12-05 15:38 (display name and flowchart).
+The current version is defined only in [`VERSION.md`](VERSION.md). This file does not hardcode it. Success table: [`Docs/Current/情形成功定义.en.md`](Docs/Current/情形成功定义.en.md). Opt-in demo: [`Docs/Current/演示快速开始.en.md`](Docs/Current/演示快速开始.en.md).
 
 This is an inspectable, step-by-step AI workflow. You discover meaning, make the choices, and give the final judgment. The AI registers materials, researches them in batches, retrieves original text, compares sources and suggestions, and stops to ask you when the evidence is not enough. It is not a game engine and not a video editor. It will not choose your episode topic for you, and it will not present unverified wording as official original text.
 
@@ -97,7 +97,7 @@ The full feature guide is [`使用指南.md`](使用指南.md) (Chinese). The cu
 git clone https://github.com/xiangliang404/GameStoryProductionWorkflow.git
 ```
 
-The repository is mainly used on Windows. The scripts target PowerShell 5.1. After cloning, open this repository folder directly. Do not modify any neighboring original materials such as `MiniAiWorkflow-main` or the Unity architecture course notes, if they happen to sit beside it.
+The repository is mainly used on Windows. The scripts target Windows PowerShell 5.1. Docs and skills can be read elsewhere; running scripts needs Windows or a compatible PowerShell. The scripts are not being rewritten for every operating system. After cloning, open this repository folder directly. Do not modify any neighboring original materials such as `MiniAiWorkflow-main` or the Unity architecture course notes, if they happen to sit beside it.
 
 ### 2. First time you open it
 
