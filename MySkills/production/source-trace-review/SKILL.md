@@ -42,3 +42,23 @@
 .\scripts\Invoke-SourceTrace.ps1 -WhatIf -ProjectRoot "你的项目目录" -TraceId "TR-001" -BasisFile "作品依据.md" -ResearchFile "考据.md" -ScriptFile "视频文案.md"
 .\scripts\Invoke-SourceTrace.ps1 -ProjectRoot "你的项目目录" -TraceId "TR-001" -ImportDir "上传目录"
 ```
+
+## 标准失败包
+
+人仍终审。本包把已经写过的禁令收成一块，供这次作业结束时填写。它不是新的运行时，不自动重试，不自动上传，不调用模型，不得替人定主题。跑通不等于任务成功。
+
+### 断言
+
+FACT/CANON 的官方符合必须有 evidence_ids。没有证据不得声称官方符合。
+
+### 定向重试
+
+缺证据时只回已有台账和来源阅读索引再对一次定位。不另写爬虫，不调用模型，不编造官方原文。
+
+### 降级缺失清单
+
+标「官方依据不足」或「溯源缺失/待补」。意义倾向保持建议，不得替人定主题。
+
+### 人工终审
+
+保持待人复核。不得把本包写成已通过、已核对或可引用进成片。

@@ -1,0 +1,159 @@
+{
+  "schema": "gspw-case-admission/v1",
+  "human_final_review": "pending",
+  "rule": "缺成功定义、门禁模板、Validate 码或 known-gaps 则不准升版",
+  "cases": [
+    {
+      "id": "A",
+      "success_phrase": "已看镜头有合法时间码",
+      "gate": "Docs/Templates/多模态接入/门禁-PV解读.md",
+      "validate_code": "WF-TIMECODE",
+      "known_gaps_phrase": "不会自动观看",
+      "human_final_review": "pending"
+    },
+    {
+      "id": "B",
+      "success_phrase": "第一屏不得标 COMPLETE",
+      "gate": "Docs/Templates/多模态接入/门禁-文本获取完整.md",
+      "validate_code": "WF-URL-FULLTEXT",
+      "known_gaps_phrase": "第一屏不等于全文",
+      "human_final_review": "pending"
+    },
+    {
+      "id": "C",
+      "success_phrase": "未读部分不得写成已读",
+      "gate": "Docs/Templates/阅读与解读/门禁-解读.md",
+      "validate_code": "WF-TEMPLATE-SEPARATION",
+      "known_gaps_phrase": "不保证一次处理完整的数十万字",
+      "human_final_review": "pending"
+    },
+    {
+      "id": "D",
+      "success_phrase": "身份未知保持未知",
+      "gate": "Docs/Templates/多模态接入/门禁-图片解读.md",
+      "validate_code": "门禁-图片解读.md",
+      "known_gaps_phrase": "选段截图再多",
+      "human_final_review": "pending"
+    },
+    {
+      "id": "E",
+      "success_phrase": "冲突并排保留",
+      "gate": "Docs/Templates/多模态接入/门禁-多模态融合.md",
+      "validate_code": "门禁-多模态融合.md",
+      "known_gaps_phrase": "跨模态冲突必须并排保留",
+      "human_final_review": "pending"
+    },
+    {
+      "id": "F",
+      "success_phrase": "不得冒充全文",
+      "gate": "Docs/Templates/多模态接入/门禁-选段截图转写.md",
+      "validate_code": "WF-EXCERPT",
+      "known_gaps_phrase": "不得把选段标成全文",
+      "human_final_review": "pending"
+    },
+    {
+      "id": "G",
+      "success_phrase": "不自动写回",
+      "gate": "Docs/Templates/多模态接入/模板-外部AI交接指令卡.md",
+      "validate_code": "WF-HANDOFF",
+      "known_gaps_phrase": "不能自动写回 IMA",
+      "human_final_review": "pending"
+    },
+    {
+      "id": "H",
+      "success_phrase": "首末行核验",
+      "gate": "Docs/Templates/多模态接入/门禁-剧情全文汇编完整.md",
+      "validate_code": "WF-COMPILE",
+      "known_gaps_phrase": "才能标已校对完整",
+      "human_final_review": "pending"
+    },
+    {
+      "id": "I",
+      "success_phrase": "失败页可见",
+      "gate": "Docs/Templates/多模态接入/门禁-整章剧情原文整理.md",
+      "validate_code": "WF-CHAPTER",
+      "known_gaps_phrase": "走完下载不等于已校对完整",
+      "human_final_review": "pending"
+    },
+    {
+      "id": "J",
+      "success_phrase": "一条链接对应一段节选",
+      "gate": "Docs/Templates/多模态接入/门禁-来源阅读索引.md",
+      "validate_code": "WF-INDEX",
+      "known_gaps_phrase": "走完提取不等于已校对",
+      "human_final_review": "pending"
+    },
+    {
+      "id": "K",
+      "success_phrase": "思考过程未留存",
+      "gate": "Docs/Templates/多模态接入/门禁-使用日志.md",
+      "validate_code": "WF-USAGE",
+      "known_gaps_phrase": "使用日志不替代迭代日志",
+      "human_final_review": "pending"
+    },
+    {
+      "id": "L",
+      "success_phrase": "方向由人选定",
+      "gate": "Docs/Templates/多模态接入/门禁-方向选择.md",
+      "validate_code": "WF-DIRECTION",
+      "known_gaps_phrase": "读完后先选方向再开始",
+      "human_final_review": "pending"
+    },
+    {
+      "id": "M",
+      "success_phrase": "evidence_ids",
+      "gate": "Docs/Templates/多模态接入/门禁-源头直溯.md",
+      "validate_code": "WF-TRACE",
+      "known_gaps_phrase": "官方依据不足",
+      "human_final_review": "pending"
+    },
+    {
+      "id": "N",
+      "success_phrase": "不得当作已定论",
+      "gate": "Docs/Templates/多模态接入/门禁-术语知识库.md",
+      "validate_code": "WF-GLOSSARY",
+      "known_gaps_phrase": "AI 草稿不得当作已核准",
+      "human_final_review": "pending"
+    },
+    {
+      "id": "O",
+      "success_phrase": "不含密钥与整章正文",
+      "gate": "Docs/Templates/多模态接入/门禁-对话备份与日志.md",
+      "validate_code": "WF-CONSENT",
+      "known_gaps_phrase": "对话备份与日志默认未开启",
+      "human_final_review": "pending"
+    },
+    {
+      "id": "P",
+      "success_phrase": "人工步骤",
+      "gate": "Docs/Templates/多模态接入/门禁-习惯与流程方案.md",
+      "validate_code": "WF-HABIT",
+      "known_gaps_phrase": "人工步骤 / 工作流暂无对应模块",
+      "human_final_review": "pending"
+    },
+    {
+      "id": "Q",
+      "success_phrase": "本地未命中",
+      "gate": "Docs/Templates/多模态接入/门禁-按记忆检索.md",
+      "validate_code": "WF-SEARCH",
+      "known_gaps_phrase": "本地未命中",
+      "human_final_review": "pending"
+    },
+    {
+      "id": "R",
+      "success_phrase": "NEED_CONFIRM",
+      "gate": "Docs/Templates/多模态接入/门禁-散图分类与归属.md",
+      "validate_code": "WF-ATTR",
+      "known_gaps_phrase": "本地/网络均未确认",
+      "human_final_review": "pending"
+    },
+    {
+      "id": "S",
+      "success_phrase": "不默选成片封面",
+      "gate": "Docs/Templates/多模态接入/门禁-文案反查与封面建议.md",
+      "validate_code": "WF-COVER",
+      "known_gaps_phrase": "不得编造角色形象或官方配色",
+      "human_final_review": "pending"
+    }
+  ]
+}

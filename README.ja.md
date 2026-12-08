@@ -78,3 +78,5 @@ git clone https://github.com/xiangliang404/GameStoryProductionWorkflow.git
 個人の使用ログと本機の検証記録はアップロードしていません。
 
 > V4.22 confirmed at 2026-12-05 16:33 Asia/Shanghai（UTC+8）. Disclaimer: [`声明.ja.md`](声明.ja.md).
+
+スクリプトは Windows PowerShell 5.1 向けです。文書とスキルは他のシステムでも読み取り専用で読めます。実行には Windows または互換 PowerShell が必要です。

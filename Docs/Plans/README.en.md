@@ -9,3 +9,5 @@ The plan file name must be @@0@, including the current round target, scope, non-
 
 @2@Add@1@ "Screenchart Classification and Attribution Documents": organized as required; see @0@. Completing the attribution of the sprawl does not amount to a defined theme. This panel is not an official Unity/IMA plugin.
 @2@ Add @1@ "Backback and Cover Proposal": package as required; see @0@. The completion of the cover proposal does not amount to a defined theme or to the creation of a cover. This panel is not an official Unity/IMA plugin.
+
+New cases use the Chinese admission template. Missing success definition, gate, Validate check, or known-gaps blocks a version bump.

@@ -149,6 +149,8 @@ if (Get-Command Initialize-ScriptUsageLog -ErrorAction SilentlyContinue) {
 
 $wfVerLib = Join-Path $PSScriptRoot 'WorkflowVersion.ps1'
 if (Test-Path -LiteralPath $wfVerLib) { . $wfVerLib }
+$admitLib = Join-Path $PSScriptRoot 'CaseAdmission.ps1'
+if (Test-Path -LiteralPath $admitLib) { . $admitLib }
 $script:GspwWorkflowVersion = $null
 if (Get-Command Get-GspwWorkflowVersion -ErrorAction SilentlyContinue) {
   $script:GspwWorkflowVersion = Get-GspwWorkflowVersion -RepoRoot $RepoRoot
@@ -382,7 +384,15 @@ $repoMust=@(
   '样例数据/示例项目-虚境回响/评测/golden/G-002-search-hit.json',
   '样例数据/示例项目-虚境回响/评测/negative/N-001-missing-evidence.json',
   '样例数据/示例项目-虚境回响/评测/negative/N-002-injection.json',
-  '样例数据/示例项目-虚境回响/评测/negative/N-003-first-screen-complete.json'
+  '样例数据/示例项目-虚境回响/评测/negative/N-003-first-screen-complete.json',
+  'scripts/CaseAdmission.ps1',
+  'Docs/Templates/多模态接入/模板-标准失败包.md',
+  'Docs/Current/案例秀.md',
+  'Docs/Current/集成说明.md',
+  'Docs/Plans/模板-新情形准入.md',
+  'Docs/Current/情形准入登记.json',
+  'Docs/IterationLogs/2026-12-08-V4.25-失败包与情形准入.md',
+  '样例数据/示例项目-虚境回响/案例秀/README.md'
 )
 
 
@@ -441,6 +451,11 @@ if($Mode -eq 'repo'){
   Test-TextHas (Join-Path $ProjectRoot '.github/workflows/validate.yml') 'Invoke-PublicCi.ps1' 'WF-VERSION' '仓库维护' 'ci-calls-public-entry' 'CI 未调用公开检查入口'
   Test-TextHas (Join-Path $ProjectRoot 'scripts/Invoke-PublicCi.ps1') '-Mode repo' 'WF-VERSION' '仓库维护' 'ci-repo-mode' '公开检查未包含仓库模式'
   Test-TextHas (Join-Path $ProjectRoot 'scripts/Invoke-PublicCi.ps1') '-Mode sample' 'WF-VERSION' '仓库维护' 'ci-sample-mode' '公开检查未包含样例模式'
+  if (Get-Command Test-GspwCaseAdmission -ErrorAction SilentlyContinue) {
+    Test-GspwCaseAdmission
+  } else {
+    Write-Check FAIL 'WF-CASE-ADMISSION' '仓库维护' '缺少情形准入检查，不准升版'
+  }
   Test-TextHas (Join-Path $ProjectRoot 'Docs/Current/known-gaps.md') '不会自动观看' 'WF-KNOWN-GAPS' '仓库维护' 'known-gaps-present' 'known-gaps 缺少具体未做事项'
   Test-TextHas (Join-Path $ProjectRoot 'Docs/Current/known-gaps.md') '第一屏' 'WF-URL-FULLTEXT' '仓库维护' 'known-gaps-mentions-first-screen' 'known-gaps 未说明第一屏不等于全文'
   Test-TextHas (Join-Path $ProjectRoot 'Docs/Templates/多模态接入/模板-URL清单.md') 'COMPLETE' 'WF-URL-FULLTEXT' '仓库维护' 'url-template-has-COMPLETE' 'URL 清单模板缺少 COMPLETE 状态'

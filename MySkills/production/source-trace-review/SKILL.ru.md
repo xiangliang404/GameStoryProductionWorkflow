@@ -42,3 +42,5 @@
 .\scripts\Invoke-SourceTrace.ps1 -WhatIf -ProjectRoot "你的项目目录" -TraceId "TR-001" -BasisFile "作品依据.md" -ResearchFile "考据.md" -ScriptFile "视频文案.md"
 .\scripts\Invoke-SourceTrace.ps1 -ProjectRoot "你的项目目录" -TraceId "TR-001" -ImportDir "上传目录"
 ```
+
+标准失败包见中文协议末尾（断言、定向重试、降级缺失清单）。人工终审仍保留。本页不另写运行时。

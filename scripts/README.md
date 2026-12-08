@@ -59,3 +59,4 @@ V4.18 增加情形 S「文案反查与封面建议」：按需使用，不是每
 - `Test-FictionalEvalSet.ps1` — 虚构黄金集与负向集。不调用模型，不访问网络。
 - `Start-DemoQuickstart.ps1` — 显式演示。未加 `-ConfirmDemo Y` 不开始。不替代正式启动链。可 `-SelfTest`。
 - `Add-RunChecklist.ps1` — 仅在备份与日志已开启时写最小运行清单。默认未开启。不得记密钥。不得把整章剧情正文写入。可 `-SelfTest`。
+- `CaseAdmission.ps1` — 由 `Validate-Workflow.ps1` 点源。新情形缺成功定义、门禁模板、Validate 码或 known-gaps 则不准升版。不单独写版本号。

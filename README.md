@@ -96,7 +96,7 @@ flowchart TD
 git clone https://github.com/xiangliang404/GameStoryProductionWorkflow.git
 ```
 
-仓库主要在 Windows 上使用，脚本面向 PowerShell 5.1。克隆后请直接打开本仓库文件夹，不要去改它旁边可能存在的 `MiniAiWorkflow-main` 或「框架搭建」等原始材料。
+仓库主要在 Windows 上使用，脚本面向 Windows PowerShell 5.1。说明、技能和模板可以在其他系统上只读查看；要运行脚本，需要 Windows，或与 5.1 兼容的 PowerShell。本仓库不把全部脚本改写成跨平台程序。克隆后请直接打开本仓库文件夹，不要去改它旁边可能存在的 `MiniAiWorkflow-main` 或「框架搭建」等原始材料。案例秀（仅虚构）见 [`Docs/Current/案例秀.md`](Docs/Current/案例秀.md)。模板按「我手头有什么」见 [`Docs/Templates/README.md`](Docs/Templates/README.md)。
 
 ### 2. 第一次打开
 
@@ -130,7 +130,7 @@ git clone https://github.com/xiangliang404/GameStoryProductionWorkflow.git
 
 如果你在 GitHub、Cursor 或 VS Code 里打开了本仓库，并启用了 GitHub Copilot 或其他编程助手：
 
-- 请先让它阅读根目录的 [`SKILL.md`](SKILL.md) 和 [`AGENTS.md`](AGENTS.md)。
+- 请先让它阅读根目录的 [`SKILL.md`](SKILL.md) 和 [`AGENTS.md`](AGENTS.md)。一页说明见 [`Docs/Current/集成说明.md`](Docs/Current/集成说明.md)。IMA 交接仍是人工粘贴，不是官方插件。
 - GitHub Copilot 还会读取 [`.github/copilot-instructions.md`](.github/copilot-instructions.md)。
 - 然后按 [`启动工作流.md`](启动工作流.md) 的顺序工作：先引导，再询问备份，再登记习惯与方向，不要跳过确认，不要替你定主题。
 

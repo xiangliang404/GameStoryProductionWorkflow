@@ -97,7 +97,7 @@ The full feature guide is [`使用指南.md`](使用指南.md) (Chinese). The cu
 git clone https://github.com/xiangliang404/GameStoryProductionWorkflow.git
 ```
 
-The repository is mainly used on Windows. The scripts target PowerShell 5.1. After cloning, open this repository folder directly. Do not modify any neighboring original materials such as `MiniAiWorkflow-main` or the Unity architecture course notes, if they happen to sit beside it.
+The repository is mainly used on Windows. The scripts target Windows PowerShell 5.1. Docs and skills can be read elsewhere; running scripts needs Windows or a compatible PowerShell. The scripts are not being rewritten for every operating system. After cloning, open this repository folder directly. Do not modify any neighboring original materials such as `MiniAiWorkflow-main` or the Unity architecture course notes, if they happen to sit beside it.
 
 ### 2. First time you open it
 

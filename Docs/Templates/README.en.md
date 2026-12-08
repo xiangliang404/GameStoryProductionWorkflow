@@ -35,3 +35,5 @@ See [@0@] (read and interpret/README.md)
 @@add the template "Stamps - Dialogue Backup Agreed Record" "Standards - Dialogue Backup Entry" and "Doors Off - Dialogue Backup and Log". Default open. Use a log instead of an iterative log. This panel is not an official Unity/IMA plugin.
 @1@ Add @ @0@@ "The routines and processes program": Please enter the routines and processes after the backup query has been answered, then select the scheme or follow the process I myself entered. The completion of customary registration or the selection of programmes does not amount to a defined theme. This panel is not an official Unity/IMA plugin.
 @1@ Add @ @0@ @ "Retrieving by memory, scoring, asking for confirmation": use as needed, not every start-up. The completion of the search is not the same as proofreading, nor can it be quoted as a film. The official language cannot be made up. This panel is not an official Unity/IMA plugin.
+
+What you already have: see the Chinese [README.md](README.md) section 我手头有什么. Chinese gates are authoritative.

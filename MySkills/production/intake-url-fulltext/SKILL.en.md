@@ -90,3 +90,5 @@ When a person uploads or pastes missing paragraphs:
 2. Fill in @0@: The last end and the beginning of the supplement must be matchable and the source and time written.
 3. Text after spelling is written to @0@ (or a new raw/past combination, which still does not cover original raw).
 4. ** Rerun completeness check** before adoption becomes @0@.
+
+标准失败包见中文协议末尾（断言、定向重试、降级缺失清单）。人工终审仍保留。本页不另写运行时。
