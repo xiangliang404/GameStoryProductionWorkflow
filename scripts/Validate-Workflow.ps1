@@ -429,7 +429,8 @@ if($Mode -eq 'repo'){
   }
   $iterLogs = @(Get-ChildItem -LiteralPath (Join-Path $ProjectRoot 'Docs\IterationLogs') -Filter '*版本真相源与虚构评测.md' -File -ErrorAction SilentlyContinue)
   if ($iterLogs.Count -ge 1) {
-    Test-TextHas $iterLogs[0].FullName '待用户确认' 'WF-VERSION' '仓库维护' 'iteration-log-pending-user' '迭代日志未标待用户确认'
+    Test-TextHas $iterLogs[0].FullName '已确认' 'WF-VERSION' '仓库维护' 'iteration-log-user-confirmed' 'V4.24 迭代日志未标已确认'
+    Test-TextHas $iterLogs[0].FullName '2026-12-08 Asia/Shanghai' 'WF-VERSION' '仓库维护' 'iteration-log-confirm-date' 'V4.24 迭代日志未写确认日期'
   } else {
     Write-Check FAIL 'WF-VERSION' '仓库维护' '缺少版本真相源迭代日志'
   }

@@ -149,10 +149,10 @@ function Test-GspwCaseAdmission {
   $logs = @(Get-ChildItem -LiteralPath (Join-Path $ProjectRoot 'Docs/IterationLogs') -Filter '*失败包与情形准入.md' -File -ErrorAction SilentlyContinue)
   if ($logs.Count -ge 1) {
     $logText = Get-Utf8 $logs[0].FullName
-    if (($null -ne $logText) -and ($logText -match '待用户确认')) {
-      Write-Check PASS 'WF-CASE-ADMISSION' '仓库维护' 'v425-log-pending-user'
+    if (($null -ne $logText) -and ($logText -match '已确认') -and ($logText -match '2026-12-08 Asia/Shanghai')) {
+      Write-Check PASS 'WF-CASE-ADMISSION' '仓库维护' 'v425-log-user-confirmed'
     } else {
-      Write-Check FAIL 'WF-CASE-ADMISSION' '仓库维护' 'V4.25 迭代日志未标待用户确认'
+      Write-Check FAIL 'WF-CASE-ADMISSION' '仓库维护' 'V4.25 迭代日志未标用户确认'
     }
   } else {
     Write-Check FAIL 'WF-CASE-ADMISSION' '仓库维护' '缺少 V4.25 迭代日志'
